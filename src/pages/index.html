@@ -22,7 +22,11 @@
 {% block main %}
 <section class="hero">
 <div class="hero-title">
+{% if photo %}
+<img class="ringed" src="{{ photo }}" alt="Kenneth Mensah" width="480" height="600" fetchpriority="high">
+{% else %}
 {{ adinkra.symbol("adinkrahene", 112, "Adinkrahene, the chief of the adinkra symbols") }}
+{% endif %}
 <h1>Hi, I’m Kenneth. <em lang="ak">Akwaaba.</em></h1>
 </div>
 <p class="lead">I’m a senior software engineer in London. I build applied AI, and the secure platforms it runs on, mostly for regulated finance.</p>
