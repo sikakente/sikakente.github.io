@@ -10,6 +10,7 @@ Pages live in src/pages, posts in content/posts, and shared details (topics,
 project status, links) in src/site.toml. See README.md.
 """
 
+import hashlib
 import re
 import sys
 import tomllib
@@ -44,6 +45,11 @@ def scrollable(html):
 def code(source, language):
     formatter = HtmlFormatter(cssclass="code", wrapcode=True)
     return scrollable(highlight(source.strip("\n"), get_lexer_by_name(language), formatter))
+
+
+def asset(path):
+    """Add a fingerprint, so browsers never pair a new page with an old file."""
+    return f"{path}?v={hashlib.sha256((ROOT / path.lstrip('/')).read_bytes()).hexdigest()[:8]}"
 
 
 def slugify(text):
@@ -110,6 +116,7 @@ def render():
         lstrip_blocks=True,
         undefined=StrictUndefined,
     )
+    env.filters["asset"] = asset
     env.filters["day"] = day
     env.filters["code"] = lambda source, language: code(str(source), language)
     env.filters["rfc822"] = lambda d: format_datetime(datetime.combine(d, time(9), timezone.utc))

@@ -23,7 +23,7 @@
 <section class="hero">
 <div class="hero-title">
 {% if home_photo %}
-<img class="ringed" src="{{ home_photo }}" alt="Kenneth Mensah" width="720" height="720" fetchpriority="high">
+<img class="ringed" src="{{ home_photo | asset }}" alt="Kenneth Mensah" width="720" height="720" fetchpriority="high">
 {% else %}
 {{ adinkra.symbol("adinkrahene", 112, "Adinkrahene, the chief of the adinkra symbols") }}
 {% endif %}

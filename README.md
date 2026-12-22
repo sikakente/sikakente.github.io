@@ -55,7 +55,7 @@ uses a square one, `assets/img/kenneth-home.jpg`.
 | Page text | `src/pages/` |
 | Project status, topics, planned posts, contact links | `src/site.toml` |
 | Diagrams | `src/diagrams/` |
-| Look and feel | `assets/site.css` |
+| Look and feel | `assets/site.css`, then run `python build.py` |
 | Adinkra symbols | `src/templates/symbols.html` |
 | Kente strip | `tools/art.py` |
 

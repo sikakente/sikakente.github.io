@@ -1,7 +1,7 @@
 {% extends "templates/project.html" %}
 {% import "diagrams/docflow.html" as d %}
 {% block head %}
-<script src="/assets/replay.js" defer></script>
+<script src="{{ "/assets/replay.js" | asset }}" defer></script>
 {% endblock %}
 {% block case %}
 <section aria-labelledby="problem">

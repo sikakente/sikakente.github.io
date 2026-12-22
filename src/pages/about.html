@@ -14,7 +14,7 @@
 
 <section aria-label="Introduction" class="intro{% if photo %} with-photo{% endif %}">
 {% if photo %}
-<img src="{{ photo }}" alt="Kenneth Mensah" width="480" height="600">
+<img src="{{ photo | asset }}" alt="Kenneth Mensah" width="480" height="600">
 {% endif %}
 <div>
 <p>I build applied AI, and the secure platforms it runs on. My work is forward-deployed: at Rothesay I sit with actuaries, pricing and operations teams and build what they need.</p>

@@ -30,7 +30,7 @@
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}: writing" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{{ "/assets/site.css" | asset }}">
 {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{{ section }}{% endblock %}">
