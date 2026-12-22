@@ -1,83 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Writing | Kenneth Mensah</title>
-<meta name="description" content="Kenneth Mensah, senior software engineer in London building applied AI and the secure platforms it runs on.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231F6B4A' stroke-width='4'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F7F3EA}
-a{color:#1F6B4A;text-decoration:none}a:hover{color:#164F37}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
-.kente-line{background:repeating-linear-gradient(90deg,#E0A800 0 36px,#1B1A17 36px 40px,#1F6B4A 40px 76px,#1B1A17 76px 80px,#B3202B 80px 116px,#1B1A17 116px 120px)}
-</style>
-<style>@media print{nav,button,.kente-line{display:none!important}}</style>
+<meta name="description" content="Notes by Kenneth Mensah on AI infrastructure, security and building software in regulated finance.">
+<link rel="canonical" href="https://kennethmensah.com/writing.html">
+<meta property="og:url" content="https://kennethmensah.com/writing.html">
+<meta property="og:site_name" content="Kenneth Mensah">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Writing | Kenneth Mensah">
+<meta property="og:description" content="Notes by Kenneth Mensah on AI infrastructure, security and building software in regulated finance.">
+<meta property="og:image" content="https://kennethmensah.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kenneth Mensah. Applied AI, and the secure platforms it runs on.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<div style="background: #F7F3EA; color: #1B1A17; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.7">
-<div class="kente-line" style="height: 4px"></div>
-<div style="max-width: 760px; margin: 0 auto; padding: 0 28px">
-
-<nav aria-label="Main" style="padding: 28px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 15px">
-<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="#1F6B4A" stroke-width="4" aria-hidden="true"><circle cx="24" cy="24" r="20"></circle><circle cx="24" cy="24" r="13"></circle><circle cx="24" cy="24" r="6"></circle></svg><span class="serif" style="font-size: 22px">Kenneth Mensah</span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="writing.html" style="color: #1B1A17; font-weight: 500">Writing</a><a href="projects.html" style="color: #5E584D">Projects</a><a href="about.html" style="color: #5E584D">About</a><a href="cv.html" style="color: #5E584D">CV</a></div>
+<body class="writing">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="symbol symbol-adinkrahene" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g></svg><span>Kenneth Mensah</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/writing.html" aria-current="page">Writing</a></li>
+<li><a href="/projects.html">Projects</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/cv.html">CV</a></li>
+</ul>
 </nav>
-<section id="top" style="padding: 48px 0 32px">
-<h1 class="serif" style="margin: 0; font-size: clamp(48px, 6vw, 68px); line-height: 1">Writing</h1>
-<p style="margin: 20px 0 0; font-size: 19px; color: #3D3830">Everything I've written, grouped by topic. I write for the engineer I was three years ago, and for anyone trying to make sense of AI without the jargon.</p>
-<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="#ai-infra" style="padding: 6px 14px; border: 1px solid #D8CFBC; border-radius: 999px; font-size: 14px; color: #1B1A17">AI infrastructure &amp; security</a>
-<a href="#applied-ai" style="padding: 6px 14px; border: 1px solid #D8CFBC; border-radius: 999px; font-size: 14px; color: #1B1A17">Applied AI in finance</a>
-<a href="#craft" style="padding: 6px 14px; border: 1px solid #D8CFBC; border-radius: 999px; font-size: 14px; color: #1B1A17">System design, told as stories</a>
-<a href="#notes" style="padding: 6px 14px; border: 1px solid #D8CFBC; border-radius: 999px; font-size: 14px; color: #1B1A17">How AI works</a>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<header class="page-head">
+<div>
+<h1>Writing</h1>
+<p class="lead">Notes on AI infrastructure, security and building software in regulated finance.</p>
+</div>
+<figure class="emblem">
+<svg class="symbol symbol-nea-onnim" viewBox="0 0 24 24" width="88" height="88" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.05"><path d="M1 1.5h7.5v7M1 5h7.5M12 1v7.5M15.5 8.5v-7H23M15.5 5H23M1 22.5h7.5v-7M1 19h7.5M12 23v-7.5M15.5 15.5v7H23M15.5 19H23"/><path d="M1.5 8.5h21v7h-21zM5 8.5v7M8.5 8.5v7M15.5 8.5v7M19 8.5v7M8.5 12h7"/></g></svg>
+<figcaption><i lang="ak">Nea onnim no<br>sua a, ohu</i><br>Who does not know can know from learning</figcaption>
+</figure>
+
+</header>
+
+<section aria-labelledby="latest">
+<h2 id="latest" class="visually-hidden">Latest</h2>
+<article class="feature">
+<p class="meta"><time datetime="2026-12-16">16 Dec 2026</time>, on LinkedIn</p>
+<h3><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/">We put secret scanning into our devcontainer image. Then the agents walked out of the container.</a></h3>
+</article>
+</section>
+
+<section aria-labelledby="contents">
+<h2 id="contents">Contents</h2>
+<p>Everything here falls under four topics. Linked titles are published; the rest are what I plan to write next.</p>
+<div class="contents">
+<section id="ai-infra" aria-labelledby="ai-infra-title">
+<h3 id="ai-infra-title">AI infrastructure and security</h3>
+<p class="meta">Serving models yourself, and keeping secrets, data and clusters safe while you do.</p>
+<ul>
+<li class="published"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/">We put secret scanning into our devcontainer image. Then the agents walked out of the container.</a> <time datetime="2026-12-16">16 Dec 2026</time></li>
+<li>Terraform planning controls</li>
+<li>Terraform plan analysis with AI</li>
+<li>How to build a PCI DSS environment for card data</li>
+<li>Creating a private certificate authority for an organisation</li>
+<li>Migrating to Argo CD</li>
+</ul>
+</section>
+<section id="applied-ai" aria-labelledby="applied-ai-title">
+<h3 id="applied-ai-title">Applied AI in finance</h3>
+<p class="meta">Using LLMs in a regulated business: what they are good for, what they cost, and how to watch them.</p>
+<ul>
+<li>Why do businesses care about AI?</li>
+<li>Managing AI cost</li>
+<li>Dashboards in the age of AI</li>
+<li>Observability in agents</li>
+<li>Are MCPs still worth it?</li>
+<li>Creative uses of AI</li>
+</ul>
+</section>
+<section id="craft" aria-labelledby="craft-title">
+<h3 id="craft-title">System design, told as stories</h3>
+<p class="meta">Making systems faster and old code easier to change, explained through everyday life.</p>
+<ul>
+<li>Performance optimisation</li>
+<li>Profiling</li>
+<li>Parallelisation</li>
+<li>Reporting</li>
+<li>AI in legacy code</li>
+<li>Spec-driven development in legacy code</li>
+<li>Code modernisation with AI</li>
+<li>Should you rewrite to Rust now that you have AI?</li>
+</ul>
+</section>
+<section id="how-ai-works" aria-labelledby="how-ai-works-title">
+<h3 id="how-ai-works-title">How AI works</h3>
+<p class="meta">The building blocks of modern AI, explained with everyday analogies.</p>
+<ul>
+<li>Attention in LLMs</li>
+<li>Quantisation</li>
+<li>Embedding models</li>
+<li>Vector databases</li>
+</ul>
+</section>
 </div>
 </section>
-<section id="ai-infra" style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 30px">AI infrastructure &amp; security</h2>
-<p style="margin: 4px 0 8px; color: #5E584D; font-size: 15px">Serving models yourself, and keeping secrets, data and clusters safe while you do.</p>
-<a href="https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/" style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #1B1A17"><span style="flex: 0 0 96px; font-size: 14px; color: #5E584D">16 Dec 2026</span><span style="flex: 1 1 360px; font-weight: 500">We put secret scanning into our devcontainer image. Then the agents walked out of the container. <span style="font-weight: 400; color: #5E584D">· LinkedIn ↗</span></span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Terraform planning controls</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Terraform plan analysis with AI</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">How to build a PCI DSS environment for card data</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Creating a private certificate authority for an organisation</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Migrating to Argo CD</span></div>
+
+<section class="follow" aria-labelledby="follow">
+<h2 id="follow">Follow along</h2>
+<p>I post on LinkedIn. You can also subscribe to the RSS feed, which lists every post wherever it is published.</p>
+<p class="actions"><a class="button gold" href="https://www.linkedin.com/in/kennethmmensah/">Follow on LinkedIn</a> <a href="/feed.xml">RSS feed</a></p>
 </section>
-<section id="applied-ai" style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 30px">Applied AI in finance</h2>
-<p style="margin: 4px 0 8px; color: #5E584D; font-size: 15px">What it takes to put LLMs in front of policyholders, auditors and actuaries.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Why do businesses care about AI?</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Managing AI cost</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Dashboards in the age of AI</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Observability in agents</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Are MCPs still worth it?</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Creative uses of AI</span></div>
-</section>
-<section id="craft" style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 30px">System design, told as stories</h2>
-<p style="margin: 4px 0 8px; color: #5E584D; font-size: 15px">Engineering ideas explained through everyday life, drafts from the book.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Performance optimisation</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Profiling</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Parallelisation</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Reporting</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">AI in legacy code</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Spec-driven development in legacy code</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Code modernisation with AI</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Should you rewrite to Rust now that you have AI?</span></div>
-</section>
-<section id="notes" style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 30px">How AI works</h2>
-<p style="margin: 4px 0 8px; color: #5E584D; font-size: 15px">The building blocks of modern AI, explained with everyday analogies.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Attention in LLMs</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Quantisation</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Embedding models</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid #E5DCC9; color: #5E584D"><span style="flex: 0 0 110px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap">Coming soon</span><span style="flex: 1 1 360px">Vector databases</span></div>
-</section>
-<div style="margin-top: 24px; padding: 22px; background: #1F6B4A; color: #F7F3EA; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><span style="flex: 1 1 260px; font-size: 16px; line-height: 1.5"><strong>New posts every week.</strong> Notes on AI infrastructure, security and building in regulated finance.</span><a href="https://www.linkedin.com/in/kennethmmensah/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; background: #E0A800; color: #1B1A17; font-size: 15px; font-weight: 600">Follow on LinkedIn</a></div>
-<footer style="padding: 24px 0 48px; border-top: 1px solid #D8CFBC; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #5E584D"><span>© 2026 Kenneth Mensah</span><span>London · rooted in Ghana</span></footer>
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:kenneth.mensah62@gmail.com">kenneth.mensah62@gmail.com</a></p>
 </div>
+<ul class="footer-links">
+<li><a href="https://github.com/sikakente" rel="me">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/kennethmmensah/" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© Kenneth Mensah. London, rooted in Ghana.</p>
 </div>
+</footer>
 </body>
 </html>

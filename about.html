@@ -1,83 +1,135 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>About | Kenneth Mensah</title>
-<meta name="description" content="Kenneth Mensah, senior software engineer in London building applied AI and the secure platforms it runs on.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231F6B4A' stroke-width='4'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F7F3EA}
-a{color:#1F6B4A;text-decoration:none}a:hover{color:#164F37}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
-.kente-line{background:repeating-linear-gradient(90deg,#E0A800 0 36px,#1B1A17 36px 40px,#1F6B4A 40px 76px,#1B1A17 76px 80px,#B3202B 80px 116px,#1B1A17 116px 120px)}
-</style>
-<style>@media print{nav,button,.kente-line{display:none!important}}</style>
+<meta name="description" content="Kenneth Mensah is a software engineer in London who grew up in Ghana. He builds applied AI, teaches, cooks, cycles and volunteers.">
+<link rel="canonical" href="https://kennethmensah.com/about.html">
+<meta property="og:url" content="https://kennethmensah.com/about.html">
+<meta property="og:site_name" content="Kenneth Mensah">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="About | Kenneth Mensah">
+<meta property="og:description" content="Kenneth Mensah is a software engineer in London who grew up in Ghana. He builds applied AI, teaches, cooks, cycles and volunteers.">
+<meta property="og:image" content="https://kennethmensah.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kenneth Mensah. Applied AI, and the secure platforms it runs on.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<div style="background: #F7F3EA; color: #1B1A17; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.7">
-<div class="kente-line" style="height: 4px"></div>
-<div style="max-width: 760px; margin: 0 auto; padding: 0 28px">
-
-<nav aria-label="Main" style="padding: 28px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 15px">
-<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="#1F6B4A" stroke-width="4" aria-hidden="true"><circle cx="24" cy="24" r="20"></circle><circle cx="24" cy="24" r="13"></circle><circle cx="24" cy="24" r="6"></circle></svg><span class="serif" style="font-size: 22px">Kenneth Mensah</span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="writing.html" style="color: #5E584D">Writing</a><a href="projects.html" style="color: #5E584D">Projects</a><a href="#top" style="color: #1B1A17; font-weight: 500">About</a><a href="cv.html" style="color: #5E584D">CV</a></div>
+<body class="about">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="symbol symbol-adinkrahene" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g></svg><span>Kenneth Mensah</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/writing.html">Writing</a></li>
+<li><a href="/projects.html">Projects</a></li>
+<li><a href="/about.html" aria-current="page">About</a></li>
+<li><a href="/cv.html">CV</a></li>
+</ul>
 </nav>
-
-<section id="top" style="padding: 48px 0 40px">
-<h1 class="serif" style="margin: 0; font-size: clamp(48px, 6vw, 68px); line-height: 1">About</h1>
-<p style="margin: 32px 0 0; font-size: 20px; line-height: 1.6">I'm Kenneth Mensah. I'm a software engineer and a teacher at heart, and I like building things that make complicated parts of life feel manageable.</p>
-</section>
-
-<section style="padding: 36px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0 0 20px; font-size: 34px">The scenic route</h2>
-<div style="display: flex; flex-direction: column; gap: 18px; color: #3D3830">
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><span style="flex: 0 0 110px; font-size: 14px; color: #5E584D; padding-top: 3px">Ghana</span><p style="margin: 0; flex: 1 1 380px">Mfantsipim School, then Ashesi University, where I studied Management Information Systems and graduated Summa Cum Laude. In my final years I taught algorithms and data structures to 60 students, and mentored student teams building Internet of Things projects.</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><span style="flex: 0 0 110px; font-size: 14px; color: #5E584D; padding-top: 3px">2015 — 16</span><p style="margin: 0; flex: 1 1 380px">A summer analysing insurance data in Ohio, then a summer at Bank of America in Chester, England.</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><span style="flex: 0 0 110px; font-size: 14px; color: #5E584D; padding-top: 3px">2017 — 21</span><p style="margin: 0; flex: 1 1 380px">Back to Bank of America full time: automation and analytics in Chester, leading a small team across two time zones, then finance systems in London as an AVP.</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><span style="flex: 0 0 110px; font-size: 14px; color: #5E584D; padding-top: 3px">2021 — 23</span><p style="margin: 0; flex: 1 1 380px">Duffel. I learned Elixir to build airline integrations, then moved to platform engineering and helped take the company to PCI DSS Level 1.</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><span style="flex: 0 0 110px; font-size: 14px; color: #5E584D; padding-top: 3px">2023 —</span><p style="margin: 0; flex: 1 1 380px">Rothesay. I sit with actuaries, pricing and operations teams and build what they need: pension payroll, document AI, and the security tooling around it.</p></div>
-</div>
-</section>
-
-<section style="padding: 36px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0 0 8px; font-size: 34px">Beyond work</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 40px; margin-top: 20px">
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<header class="page-head">
 <div>
-<h3 class="serif" style="margin: 0 0 4px; font-size: 26px">In the kitchen</h3>
-<p style="margin: 0; color: #3D3830">I cook Ghanaian and Chinese food, and I take it seriously. Ask me for a recommendation and you'll probably end up invited to dinner.</p>
+<h1>About</h1>
+<p class="lead">I’m Kenneth Mensah, a software engineer in London, by way of Ghana and Chester.</p>
 </div>
+<figure class="emblem">
+<svg class="symbol symbol-nkyinkyim" viewBox="0 0 24 24" width="88" height="88" aria-hidden="true"><path fill="currentColor" d="M2 1h20v2.8H5.1v1h16.9v6.6H5.1v1H22V23h-3.1v-4h-2.5v4h-3.1v-4h-2.6v4H7.6v-4H5.1v4H2v-6.8h16.9v-1H2V8.6h16.9v-1H2z"/></svg>
+<figcaption><i lang="ak">Nkyinkyim</i><br>Twisting, for initiative and versatility</figcaption>
+</figure>
+
+</header>
+
+<section aria-label="Introduction" class="intro">
 <div>
-<h3 class="serif" style="margin: 0 0 4px; font-size: 26px">Teaching through stories</h3>
-<p style="margin: 0; color: #3D3830">I'm sketching a book and course that teach system design through analogies from everyday life, the way I wish I'd learned it.</p>
-<h3 class="serif" style="margin: 28px 0 4px; font-size: 26px">Staying moving</h3>
-<p style="margin: 0; color: #3D3830">I cycle to work, and most mornings start with two kettlebells.</p>
-</div>
+<p>I build applied AI, and the secure platforms it runs on. My work is forward-deployed: at Rothesay I sit with actuaries, pricing and operations teams and build what they need.</p>
+<p>Teaching has run alongside the engineering from the start. I taught algorithms and data structures at Ashesi, and today I train actuaries and analysts to use AI, and engineers to build with it.</p>
 </div>
 </section>
 
-<section style="padding: 36px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0 0 8px; font-size: 34px">Giving back</h2>
-<p style="margin: 0 0 16px; color: #3D3830">Some of the best days of my year happen away from my desk. I volunteer with:</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-<div style="padding: 16px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; font-weight: 600">CogX<span style="display: block; font-weight: 400; font-size: 14px; color: #5E584D">AI conference</span></div>
-<div style="padding: 16px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; font-weight: 600">Chester Coding Club<span style="display: block; font-weight: 400; font-size: 14px; color: #5E584D">Coding</span></div>
-<div style="padding: 16px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; font-weight: 600">Canal &amp; River Trust<span style="display: block; font-weight: 400; font-size: 14px; color: #5E584D">Waterways</span></div>
-<div style="padding: 16px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; font-weight: 600">Magic Breakfast<span style="display: block; font-weight: 400; font-size: 14px; color: #5E584D">Charity</span></div>
-</div>
-<h3 class="serif" style="margin: 28px 0 4px; font-size: 26px">Speaking</h3>
-<p style="margin: 0; color: #3D3830">I spoke at DevCon, Bank of America's first tech conference.</p>
+<section aria-labelledby="beyond">
+<h2 id="beyond">Beyond work</h2>
+<ul class="rows">
+<li><h3>In the kitchen</h3><p>I cook Ghanaian and Chinese food.</p></li>
+<li><h3>On the move</h3><p>I cycle to work and train with kettlebells.</p></li>
+<li><h3>Teaching through stories</h3><p>I want to write a book, and build a course, that make system design fun by teaching it through analogies from other disciplines and everyday life.</p></li>
+</ul>
 </section>
 
-<section style="padding: 36px 0 72px; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0 0 8px; font-size: 34px">Say hello</h2>
-<p style="margin: 0; color: #3D3830">I'm always happy to talk about AI infrastructure, regulated systems, or the best way to cook jollof. <a href="mailto:kenneth.mensah62@gmail.com" style="font-weight: 500">kenneth.mensah62@gmail.com</a></p>
+<section aria-labelledby="giving">
+<h2 id="giving">Giving back</h2>
+<p>I volunteer with <strong>CogX</strong>, the AI conference; <strong>Chester Coding Club</strong>; the <strong>Canal &amp; River Trust</strong>, which looks after waterways in England and Wales; and <strong>Magic Breakfast</strong>, which provides school breakfasts for children at risk of hunger.</p>
+<p>I also spoke at DevCon, Bank of America’s first tech conference.</p>
 </section>
 
-<footer style="padding: 24px 0 48px; border-top: 1px solid #D8CFBC; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #5E584D"><span>© 2026 Kenneth Mensah</span><span>London · rooted in Ghana</span></footer>
+<section aria-labelledby="route">
+<h2 id="route">The scenic route</h2>
+<figure class="wide-figure">
+<svg class="diagram wide route" viewBox="0 0 760 218" role="img" aria-labelledby="ro-t">
+<title id="ro-t">Kenneth’s route: Ghana, Ohio in 2015, Chester in 2016, back to Ghana later that year, Chester again in 2017, and London from 2020.</title>
+<path class="band" d="M20 26H740V142H20"/>
+<g class="stop"><circle cx="20" cy="26" r="13"/><circle class="dot" cx="20" cy="26" r="4.500"/><text class="h" x="7" y="69">Ghana</text><text class="s" x="7" y="88">where I grew up</text></g>
+<g class="stop"><circle cx="290" cy="26" r="13"/><circle class="dot" cx="290" cy="26" r="4.500"/><text class="h" x="277" y="69">Ohio</text><text class="s" x="277" y="88">summer 2015</text></g>
+<g class="stop"><circle cx="560" cy="26" r="13"/><circle class="dot" cx="560" cy="26" r="4.500"/><text class="h" x="547" y="69">Chester</text><text class="s" x="547" y="88">summer 2016</text></g>
+
+<g class="stop"><circle cx="560" cy="142" r="13"/><circle class="dot" cx="560" cy="142" r="4.500"/><text class="h" x="547" y="185">Ghana</text><text class="s" x="547" y="204">back to teach, 2016</text></g>
+<g class="stop"><circle cx="290" cy="142" r="13"/><circle class="dot" cx="290" cy="142" r="4.500"/><text class="h" x="277" y="185">Chester</text><text class="s" x="277" y="204">back to work, 2017</text></g>
+<g class="stop last"><circle cx="20" cy="142" r="13"/><circle class="dot" cx="20" cy="142" r="4.500"/><text class="h" x="7" y="185">London</text><text class="s" x="7" y="204">since 2020</text></g>
+
+</svg>
+<svg class="diagram narrow route" viewBox="0 0 340 330" role="img" aria-labelledby="ron-t">
+<title id="ron-t">Kenneth’s route: Ghana, Ohio, Chester, Ghana, Chester, and London since 2020.</title>
+<path class="band" d="M20 26H325V142H20V258H200"/>
+<g class="stop"><circle cx="20" cy="26" r="13"/><circle class="dot" cx="20" cy="26" r="4.500"/><text class="h" x="7" y="69">Ghana</text><text class="s" x="7" y="88">where I grew up</text></g>
+<g class="stop"><circle cx="200" cy="26" r="13"/><circle class="dot" cx="200" cy="26" r="4.500"/><text class="h" x="187" y="69">Ohio</text><text class="s" x="187" y="88">summer 2015</text></g>
+
+<g class="stop"><circle cx="200" cy="142" r="13"/><circle class="dot" cx="200" cy="142" r="4.500"/><text class="h" x="187" y="185">Chester</text><text class="s" x="187" y="204">summer 2016</text></g>
+<g class="stop"><circle cx="56" cy="142" r="13"/><circle class="dot" cx="56" cy="142" r="4.500"/><text class="h" x="43" y="185">Ghana</text><text class="s" x="43" y="204">back to teach, 2016</text></g>
+
+<g class="stop"><circle cx="56" cy="258" r="13"/><circle class="dot" cx="56" cy="258" r="4.500"/><text class="h" x="43" y="301">Chester</text><text class="s" x="43" y="320">back to work, 2017</text></g>
+<g class="stop last"><circle cx="200" cy="258" r="13"/><circle class="dot" cx="200" cy="258" r="4.500"/><text class="h" x="187" y="301">London</text><text class="s" x="187" y="320">since 2020</text></g>
+
+</svg>
+
+</figure>
+<ol class="rows timeline">
+<li><span>Ghana</span><p>Mfantsipim School, then Ashesi University, where I studied Management Information Systems and graduated summa cum laude.</p></li>
+<li><span>2015</span><p>A summer in Ohio, as a data analyst on a research project for Progressive Insurance.</p></li>
+<li><span>2016</span><p>A summer at Bank of America, then a year as a faculty intern at Ashesi, teaching algorithms and data structures to 60 students and mentoring two teams building Internet of Things projects.</p></li>
+<li><span>2017</span><p>Back to Bank of America full time: automation and analytics in Chester, then finance systems in London as an AVP from 2020.</p></li>
+<li><span>2021</span><p>Duffel. Airline integrations in Elixir first, then site reliability engineering on the platform behind PCI DSS Level 1.</p></li>
+<li><span>2023</span><p>Rothesay, the UK’s largest pensions insurance specialist. Pension payroll, document AI, and the security tooling around them.</p></li>
+</ol>
+</section>
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:kenneth.mensah62@gmail.com">kenneth.mensah62@gmail.com</a></p>
 </div>
+<ul class="footer-links">
+<li><a href="https://github.com/sikakente" rel="me">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/kennethmmensah/" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© Kenneth Mensah. London, rooted in Ghana.</p>
 </div>
+</footer>
 </body>
 </html>

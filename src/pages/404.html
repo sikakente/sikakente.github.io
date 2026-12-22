@@ -1,0 +1,14 @@
+{% extends "templates/base.html" %}
+{% import "templates/macros.html" as m %}
+{% block title %}Page not found | {{ site.name }}{% endblock %}
+{% block canonical %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}lost{% endblock %}
+{% block main %}
+<header class="page-head">
+<div>
+<h1>There’s no page here</h1>
+<p class="lead">The address may have changed. Go back to the <a href="/">home page</a>, or try <a href="/writing.html">writing</a>, <a href="/projects.html">projects</a>, <a href="/about.html">about</a> or the <a href="/cv.html">CV</a>.</p>
+</div>
+{{ m.emblem("sankofa", "Sankofa", "Go back and get it") }}
+</header>
+{% endblock %}

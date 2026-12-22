@@ -1,0 +1,52 @@
+{% extends "templates/base.html" %}
+{% import "templates/macros.html" as m %}
+{% block title %}Writing | {{ site.name }}{% endblock %}
+{% block description %}Notes by Kenneth Mensah on AI infrastructure, security and building software in regulated finance.{% endblock %}
+{% block main %}
+<header class="page-head">
+<div>
+<h1>Writing</h1>
+<p class="lead">Notes on AI infrastructure, security and building software in regulated finance.</p>
+</div>
+{{ m.emblem("nea-onnim", "Nea onnim no<br>sua a, ohu" | safe, "Who does not know can know from learning") }}
+</header>
+
+{% if posts %}
+<section aria-labelledby="latest">
+<h2 id="latest" class="visually-hidden">Latest</h2>
+{% set latest = posts[0] %}
+<article class="feature">
+<p class="meta"><time datetime="{{ latest.date }}">{{ latest.date | day }}</time>, {% if latest.external %}on LinkedIn{% else %}{{ latest.minutes }} minute read{% endif %}</p>
+<h3><a href="{{ latest.url }}">{{ latest.title }}</a></h3>
+{% if latest.summary %}<p>{{ latest.summary }}</p>{% endif %}
+</article>
+</section>
+{% endif %}
+
+<section aria-labelledby="contents">
+<h2 id="contents">Contents</h2>
+<p>Everything here falls under four topics. Linked titles are published; the rest are what I plan to write next.</p>
+<div class="contents">
+{% for topic in topics %}
+<section id="{{ topic.id }}" aria-labelledby="{{ topic.id }}-title">
+<h3 id="{{ topic.id }}-title">{{ topic.title }}</h3>
+<p class="meta">{{ topic.description }}</p>
+<ul>
+{% for post in posts if post.topic.id == topic.id %}
+<li class="published"><a href="{{ post.url }}">{{ post.title }}</a> <time datetime="{{ post.date }}">{{ post.date | day }}</time></li>
+{% endfor %}
+{% for title in topic.planned %}
+<li>{{ title }}</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+</div>
+</section>
+
+<section class="follow" aria-labelledby="follow">
+<h2 id="follow">Follow along</h2>
+<p>I post on LinkedIn. You can also subscribe to the RSS feed, which lists every post wherever it is published.</p>
+<p class="actions"><a class="button gold" href="{{ site.linkedin }}">Follow on LinkedIn</a> <a href="/feed.xml">RSS feed</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "templates/base.html" %}
+{% import "templates/macros.html" as m %}
+{% block title %}Projects | {{ site.name }}{% endblock %}
+{% block description %}Open-source AI systems by Kenneth Mensah, and the work he has shipped at Rothesay, Duffel and Bank of America.{% endblock %}
+{% block main %}
+<header class="page-head">
+<div>
+<h1>Projects</h1>
+<p class="lead">What I build in the open to learn, and what I’ve shipped at work.</p>
+</div>
+{{ m.emblem("ananse-ntontan", "Ananse ntontan", "The spider’s web, for wisdom and creativity") }}
+</header>
+
+<section aria-labelledby="open">
+<h2 id="open">In the open</h2>
+<ul class="project-list">
+{% for project in projects %}
+<li>
+<h3><a href="/projects/{{ project.id }}.html">{{ project.id }}</a></h3>
+<p>{{ project.line }}</p>
+<p class="meta">{{ project.stack }}</p>
+<p class="status">{{ project.status }}</p>
+</li>
+{% endfor %}
+</ul>
+</section>
+
+<section aria-labelledby="work">
+<h2 id="work">At work</h2>
+<h3 class="employer">Rothesay <span>2023 to now</span></h3>
+<ul class="rows work">
+<li>
+<h4>Document AI for policyholders</h4>
+<div><p>An LLM pipeline that processes documents, answers policyholder queries and handles death notifications.</p></div>
+</li>
+<li>
+<h4>AI for engineering teams</h4>
+<div><p>AI code review, plus agent skills that triage secret-scanning findings and codify how we test.</p></div>
+</li>
+<li>
+<h4>Teaching AI</h4>
+<div><p>I’ve trained actuaries and analysts to use AI, and taught engineers LLM pipelines, RAG, agents and MCP.</p></div>
+</li>
+<li>
+<h4>Pension payroll</h4>
+<div><p>Cut the payroll engine’s runtime by 60%, and shipped GMP equalisation in a payroll service that an external client also uses.</p></div>
+</li>
+<li>
+<h4>Liability cashflows</h4>
+<div><p>Brought the processing in-house, which removed a critical vendor dependency.</p></div>
+</li>
+<li>
+<h4>Secret scanning</h4>
+<div><p>Rolled out across 150+ repositories, in CI and in developer environments, as security champion.</p></div>
+</li>
+</ul>
+
+<h3 class="employer">Duffel <span>2021 to 2023</span></h3>
+<ul class="rows work">
+<li>
+<h4>PCI DSS Level 1</h4>
+<div><p>The GKE infrastructure behind it, with network policies isolating card-data traffic.</p></div>
+</li>
+<li>
+<h4>GitOps across clusters</h4>
+<div><p>Argo CD, Atlantis and Terraform, plus a contribution to the open-source pgbouncer exporter in Go.</p></div>
+</li>
+<li>
+<h4>Airline integrations</h4>
+<div><p>Built Spirit Airlines (85 destinations) and led Hawaiian Airlines (16 gateway cities), in Elixir.</p></div>
+</li>
+</ul>
+
+<h3 class="employer">Bank of America <span>2017 to 2021</span></h3>
+<ul class="rows work">
+<li>
+<h4>Patching 70,000+ servers</h4>
+<div><p>Led three engineers across two time zones on real-time analytics for automated patching. The dashboard cut automation downtime by 20%.</p></div>
+</li>
+<li>
+<h4>Remote workflow tool</h4>
+<div><p>A tool for running workflows remotely, in Python, TypeScript and React.</p></div>
+</li>
+<li>
+<h4>Finance systems</h4>
+<div><p>End-of-day trade reporting and reconciliation, and oversight services whose load times I cut by 50%.</p></div>
+</li>
+</ul>
+</section>
+{% endblock %}

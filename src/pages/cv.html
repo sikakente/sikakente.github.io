@@ -1,0 +1,82 @@
+{% extends "templates/base.html" %}
+{% block title %}CV | {{ site.name }}{% endblock %}
+{% block description %}CV of Kenneth Mensah, senior software engineer in London: applied AI, AI infrastructure and security at Rothesay, Duffel and Bank of America.{% endblock %}
+{% macro job(company, dates, role) %}
+<article class="job">
+<header><h3>{{ company }}</h3><p class="dates">{{ dates }}</p><p class="role">{{ role }}</p></header>
+<ul>
+{{ caller() }}
+</ul>
+</article>
+{% endmacro %}
+{% block main %}
+<header class="cv-head">
+<div>
+<h1>Kenneth Mensah</h1>
+<p class="lead">Senior software engineer: applied AI, AI infrastructure and security</p>
+<p class="contact"><span>London</span> <a href="mailto:{{ site.email }}">{{ site.email }}</a> <a href="{{ site.linkedin }}">linkedin.com/in/kennethmmensah</a> <a href="{{ site.github }}">github.com/sikakente</a> <a class="print-only" href="{{ site.url }}">kennethmensah.com</a></p>
+</div>
+<a class="button no-print" href="{{ site.cv_pdf }}">Download PDF</a>
+</header>
+
+<section aria-labelledby="summary">
+<h2 id="summary">Summary</h2>
+<p>Over ten years of engineering, most of it in regulated financial services. I work forward-deployed, embedded with the teams who use what I build, and ship applied AI alongside the platforms and security it depends on. Strongest in Python; also TypeScript, Java, Go and Elixir.</p>
+</section>
+
+<section aria-labelledby="skills">
+<h2 id="skills">Skills</h2>
+<dl class="cv-facts">
+<div><dt>Languages</dt><dd>Python, TypeScript, Java, Go, Elixir, SQL; Rust in docflow-rs</dd></div>
+<div><dt>AI</dt><dd>LLM pipelines, RAG, agents, MCP</dd></div>
+<div><dt>Platform</dt><dd>Kubernetes, Terraform, Argo CD, Atlantis, Flux, GCP, AWS, Prometheus, Grafana</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="experience">
+<h2 id="experience">Experience</h2>
+{% call job("Rothesay", "Oct 2023 to present", "Senior Business Engineer") %}
+<li>Forward-deployed with actuarial, pricing and operations teams on the systems behind £4bn+ a year in pension payments to about 1M policyholders.</li>
+<li>Built an LLM document-processing pipeline that answers policyholder queries and handles death notifications.</li>
+<li>Built AI code review, and AI-agent skills that triage secret-scanning findings and codify testing practice.</li>
+<li>Trained actuaries and analysts to use AI; taught engineers LLM pipelines, RAG, agents and MCP.</li>
+<li>Cut payroll engine runtime by 60%, and shipped GMP equalisation in a payroll service also used by an external client.</li>
+<li>Brought liability cashflow processing in-house, removing a critical vendor dependency.</li>
+<li>Rolled out secret scanning across 150+ repositories as security champion.</li>
+<li>Kept an £8.5bn pension buy-in, the Rothesay Radius launch and a business separation on track.</li>
+{% endcall %}
+{% call job("Duffel", "Nov 2021 to Jun 2023", "Senior Software Engineer, backend then SRE") %}
+<li>Built the GKE infrastructure behind PCI DSS Level 1, isolating card-data traffic with network policies.</li>
+<li>Moved delivery to multi-cluster GitOps with Argo CD, Atlantis and Terraform; contributed to the open-source pgbouncer exporter (Go).</li>
+<li>Built the Spirit Airlines integration (85 destinations) and led Hawaiian Airlines (16 gateway cities) in Elixir and Phoenix; cut route validation errors by 25%.</li>
+{% endcall %}
+{% call job("Bank of America Merrill Lynch", "Jul 2017 to Nov 2021", "AVP, Software Engineer II (London, from Jun 2020), previously Technology Analyst (Chester)") %}
+<li>Led three engineers across two time zones on real-time analytics for automated patching of 70,000+ servers; the dashboard cut automation downtime by 20%.</li>
+<li>Built a remote workflow execution tool in Python, TypeScript and React.</li>
+<li>Built end-of-day trade reporting and reconciliation, and finance oversight services with load times cut by 50%.</li>
+{% endcall %}
+{% call job("Earlier", "2015 to 2017", "Ashesi University, Bank of America, Progressive Insurance") %}
+<li>Faculty intern at Ashesi, teaching algorithms and data structures to 60 students; technical mentor to two IoT student teams.</li>
+<li>Summer analyst at Bank of America (2016); data analyst research consultant for Progressive Insurance, via the College of Wooster, Ohio (2015).</li>
+{% endcall %}
+</section>
+
+<section aria-labelledby="open-source">
+<h2 id="open-source">Open source</h2>
+<ul class="cv-projects">
+<li><a href="{{ site.url }}/projects/docflow-rs.html">docflow-rs</a>: event-sourced document processing in Rust, in active development.</li>
+<li><a href="{{ site.url }}/projects/rag-patterns.html">rag-patterns</a>: simple RAG, GraphRAG and agentic RAG on AWS, with one evaluation harness.</li>
+<li><a href="{{ site.url }}/projects/vllm-on-k8s.html">vllm-on-k8s</a>: self-hosted LLM inference on GKE, autoscaled on queue depth.</li>
+</ul>
+</section>
+
+<section aria-labelledby="more">
+<h2 id="more">Education and more</h2>
+<dl class="cv-facts">
+<div><dt>Degree</dt><dd>BSc Management Information Systems, Ashesi University, Ghana. Summa cum laude, GPA 3.97</dd></div>
+<div><dt>Certification</dt><dd>AWS Certified Developer</dd></div>
+<div><dt>Speaking</dt><dd>DevCon, Bank of America’s first tech conference</dd></div>
+<div><dt>Volunteering</dt><dd>CogX, Chester Coding Club, Canal &amp; River Trust, Magic Breakfast</dd></div>
+</dl>
+</section>
+{% endblock %}

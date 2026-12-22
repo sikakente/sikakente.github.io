@@ -1,63 +1,160 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Projects | Kenneth Mensah</title>
-<meta name="description" content="Kenneth Mensah, senior software engineer in London building applied AI and the secure platforms it runs on.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231F6B4A' stroke-width='4'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F7F3EA}
-a{color:#1F6B4A;text-decoration:none}a:hover{color:#164F37}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
-.kente-line{background:repeating-linear-gradient(90deg,#E0A800 0 36px,#1B1A17 36px 40px,#1F6B4A 40px 76px,#1B1A17 76px 80px,#B3202B 80px 116px,#1B1A17 116px 120px)}
-</style>
-<style>@media print{nav,button,.kente-line{display:none!important}}</style>
+<meta name="description" content="Open-source AI systems by Kenneth Mensah, and the work he has shipped at Rothesay, Duffel and Bank of America.">
+<link rel="canonical" href="https://kennethmensah.com/projects.html">
+<meta property="og:url" content="https://kennethmensah.com/projects.html">
+<meta property="og:site_name" content="Kenneth Mensah">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Projects | Kenneth Mensah">
+<meta property="og:description" content="Open-source AI systems by Kenneth Mensah, and the work he has shipped at Rothesay, Duffel and Bank of America.">
+<meta property="og:image" content="https://kennethmensah.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kenneth Mensah. Applied AI, and the secure platforms it runs on.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<div style="background: #F7F3EA; color: #1B1A17; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.7">
-<div class="kente-line" style="height: 4px"></div>
-<div style="max-width: 760px; margin: 0 auto; padding: 0 28px">
-
-<nav aria-label="Main" style="padding: 28px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 15px">
-<a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="#1F6B4A" stroke-width="4" aria-hidden="true"><circle cx="24" cy="24" r="20"></circle><circle cx="24" cy="24" r="13"></circle><circle cx="24" cy="24" r="6"></circle></svg><span class="serif" style="font-size: 22px">Kenneth Mensah</span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="writing.html" style="color: #5E584D">Writing</a><a href="projects.html" style="color: #1B1A17; font-weight: 500">Projects</a><a href="about.html" style="color: #5E584D">About</a><a href="cv.html" style="color: #5E584D">CV</a></div>
+<body class="projects">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="symbol symbol-adinkrahene" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g></svg><span>Kenneth Mensah</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/writing.html">Writing</a></li>
+<li><a href="/projects.html" aria-current="page">Projects</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/cv.html">CV</a></li>
+</ul>
 </nav>
-<section id="top" style="padding: 48px 0 32px">
-<h1 class="serif" style="margin: 0; font-size: clamp(48px, 6vw, 68px); line-height: 1">Projects</h1>
-<p style="margin: 20px 0 0; font-size: 19px; color: #3D3830">Things I've built in the open, at work, and away from the keyboard.</p>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<header class="page-head">
+<div>
+<h1>Projects</h1>
+<p class="lead">What I build in the open to learn, and what I’ve shipped at work.</p>
+</div>
+<figure class="emblem">
+<svg class="symbol symbol-ananse-ntontan" viewBox="0 0 24 24" width="88" height="88" aria-hidden="true"><g fill="currentColor"><path transform="rotate(0.0 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/><path transform="rotate(51.43 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/><path transform="rotate(102.86 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/><path transform="rotate(154.29 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/><path transform="rotate(205.71 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/><path transform="rotate(257.14 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/><path transform="rotate(308.57 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/></g><circle cx="12" cy="12" r="3.05" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+<figcaption><i lang="ak">Ananse ntontan</i><br>The spider’s web, for wisdom and creativity</figcaption>
+</figure>
+
+</header>
+
+<section aria-labelledby="open">
+<h2 id="open">In the open</h2>
+<ul class="project-list">
+<li>
+<h3><a href="/projects/docflow-rs.html">docflow-rs</a></h3>
+<p>Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.</p>
+<p class="meta">Rust, axum, Postgres, S3</p>
+<p class="status">Ingest and the event log work. Model extraction is next.</p>
+</li>
+<li>
+<h3><a href="/projects/rag-patterns.html">rag-patterns</a></h3>
+<p>Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.</p>
+<p class="meta">Python, LangChain, LangGraph, AWS</p>
+<p class="status">Code, tests and AWS infrastructure are done. The first scored run is still to come.</p>
+</li>
+<li>
+<h3><a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a></h3>
+<p>Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
+<p class="meta">vLLM, GKE, Helm, KEDA, Terraform</p>
+<p class="status">Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
+</li>
+</ul>
 </section>
-<section style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 32px">In the open</h2>
-<p style="margin: 4px 0 16px; color: #5E584D; font-size: 15px">Side projects on GitHub, built to learn and to share what I find.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">AI infrastructure</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">vllm-on-k8s</h3><p style="margin: 0; color: #3D3830; font-size: 16px">Self-hosted vLLM inference on Kubernetes, with published benchmarks, for teams whose data has to stay on their own infrastructure.</p><a href="https://github.com/sikakente/vllm-on-k8s" style="font-size: 15px; font-weight: 500">View on GitHub →</a></article>
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Applied AI</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">rag-patterns</h3><p style="margin: 0; color: #3D3830; font-size: 16px">Simple RAG, GraphRAG and agentic RAG built side by side on AWS with LangChain and LangGraph, so you can compare them on the same data.</p><a href="https://github.com/sikakente/rag-patterns" style="font-size: 15px; font-weight: 500">View on GitHub →</a></article>
-</div>
+
+<section aria-labelledby="work">
+<h2 id="work">At work</h2>
+<h3 class="employer">Rothesay <span>2023 to now</span></h3>
+<ul class="rows work">
+<li>
+<h4>Document AI for policyholders</h4>
+<div><p>An LLM pipeline that processes documents, answers policyholder queries and handles death notifications.</p></div>
+</li>
+<li>
+<h4>AI for engineering teams</h4>
+<div><p>AI code review, plus agent skills that triage secret-scanning findings and codify how we test.</p></div>
+</li>
+<li>
+<h4>Teaching AI</h4>
+<div><p>I’ve trained actuaries and analysts to use AI, and taught engineers LLM pipelines, RAG, agents and MCP.</p></div>
+</li>
+<li>
+<h4>Pension payroll</h4>
+<div><p>Cut the payroll engine’s runtime by 60%, and shipped GMP equalisation in a payroll service that an external client also uses.</p></div>
+</li>
+<li>
+<h4>Liability cashflows</h4>
+<div><p>Brought the processing in-house, which removed a critical vendor dependency.</p></div>
+</li>
+<li>
+<h4>Secret scanning</h4>
+<div><p>Rolled out across 150+ repositories, in CI and in developer environments, as security champion.</p></div>
+</li>
+</ul>
+
+<h3 class="employer">Duffel <span>2021 to 2023</span></h3>
+<ul class="rows work">
+<li>
+<h4>PCI DSS Level 1</h4>
+<div><p>The GKE infrastructure behind it, with network policies isolating card-data traffic.</p></div>
+</li>
+<li>
+<h4>GitOps across clusters</h4>
+<div><p>Argo CD, Atlantis and Terraform, plus a contribution to the open-source pgbouncer exporter in Go.</p></div>
+</li>
+<li>
+<h4>Airline integrations</h4>
+<div><p>Built Spirit Airlines (85 destinations) and led Hawaiian Airlines (16 gateway cities), in Elixir.</p></div>
+</li>
+</ul>
+
+<h3 class="employer">Bank of America <span>2017 to 2021</span></h3>
+<ul class="rows work">
+<li>
+<h4>Patching 70,000+ servers</h4>
+<div><p>Led three engineers across two time zones on real-time analytics for automated patching. The dashboard cut automation downtime by 20%.</p></div>
+</li>
+<li>
+<h4>Remote workflow tool</h4>
+<div><p>A tool for running workflows remotely, in Python, TypeScript and React.</p></div>
+</li>
+<li>
+<h4>Finance systems</h4>
+<div><p>End-of-day trade reporting and reconciliation, and oversight services whose load times I cut by 50%.</p></div>
+</li>
+</ul>
 </section>
-<section style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 32px">At work</h2>
-<p style="margin: 4px 0 16px; color: #5E584D; font-size: 15px">Systems I built for regulated businesses. Details stay with the employer; the outcomes are mine to share.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Rothesay · applied AI</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">Document AI for policyholders</h3><p style="margin: 0; color: #3D3830; font-size: 16px">An LLM pipeline that answers policyholder queries and handles death notifications.</p></article>
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Rothesay · applied AI</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">AI code review and agent skills</h3><p style="margin: 0; color: #3D3830; font-size: 16px">AI code review for engineering teams, and agent skills that triage secret-scanning findings and codify testing practice.</p></article>
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Rothesay · core systems</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">Pension payroll engine</h3><p style="margin: 0; color: #3D3830; font-size: 16px">60% faster, GMP equalisation shipped, and also used by an external fee-paying client.</p></article>
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Rothesay · security</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">Secret scanning across 150+ repos</h3><p style="margin: 0; color: #3D3830; font-size: 16px">As security champion, rolled out gitleaks across CI and developer environments.</p></article>
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Duffel · platform</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">PCI DSS Level 1 on GKE</h3><p style="margin: 0; color: #3D3830; font-size: 16px">Card-data isolation with network policies, then multi-cluster GitOps with Argo CD, Atlantis and Terraform.</p></article>
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:kenneth.mensah62@gmail.com">kenneth.mensah62@gmail.com</a></p>
 </div>
-</section>
-<section style="padding: 32px 0; border-top: 1px solid #D8CFBC">
-<h2 class="serif" style="margin: 0; font-size: 32px">Beyond code</h2>
-<p style="margin: 4px 0 16px; color: #5E584D; font-size: 15px">What I do outside my day job.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Volunteering</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">Giving back</h3><p style="margin: 0; color: #3D3830; font-size: 16px">CogX AI conference, Chester Coding Club, Canal &amp; River Trust and Magic Breakfast.</p></article>
-<article style="padding: 22px; background: #FFFCF5; border: 1px solid #E5DCC9; border-radius: 6px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E584D; letter-spacing: 0.04em; text-transform: uppercase">Speaking</span><h3 class="serif" style="margin: 0; font-size: 26px; line-height: 1.15">DevCon at Bank of America</h3><p style="margin: 0; color: #3D3830; font-size: 16px">A speaker at Bank of America's first tech conference.</p></article>
+<ul class="footer-links">
+<li><a href="https://github.com/sikakente" rel="me">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/kennethmmensah/" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© Kenneth Mensah. London, rooted in Ghana.</p>
 </div>
-</section>
-<footer style="padding: 24px 0 48px; border-top: 1px solid #D8CFBC; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #5E584D"><span>© 2026 Kenneth Mensah</span><span>London · rooted in Ghana</span></footer>
-</div>
-</div>
+</footer>
 </body>
 </html>
