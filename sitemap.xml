@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://kennethmensah.com/about.html</loc></url>
+<url><loc>https://kennethmensah.com/cv.html</loc></url>
+<url><loc>https://kennethmensah.com/</loc></url>
+<url><loc>https://kennethmensah.com/projects/docflow-rs.html</loc></url>
+<url><loc>https://kennethmensah.com/projects/rag-patterns.html</loc></url>
+<url><loc>https://kennethmensah.com/projects/vllm-on-k8s.html</loc></url>
+<url><loc>https://kennethmensah.com/projects.html</loc></url>
+<url><loc>https://kennethmensah.com/writing.html</loc></url>
+</urlset>

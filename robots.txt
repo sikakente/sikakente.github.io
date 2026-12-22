@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /src/
+Disallow: /content/
+
+Sitemap: https://kennethmensah.com/sitemap.xml

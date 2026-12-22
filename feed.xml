@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Kenneth Mensah</title>
+<link>https://kennethmensah.com/writing.html</link>
+<description>Notes on AI infrastructure, security and building software in regulated finance.</description>
+<language>en-gb</language>
+<atom:link href="https://kennethmensah.com/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>We put secret scanning into our devcontainer image. Then the agents walked out of the container.</title>
+<link>https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/</link>
+<guid>https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/</guid>
+<pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+<category>AI infrastructure and security</category>
+</item>
+</channel>
+</rss>
