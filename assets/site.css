@@ -161,7 +161,7 @@ section > p + p, section > h2 + p, .prose p { margin-top: .9rem; }
 .hero-title { display: flex; align-items: center; gap: 1.75rem; }
 .hero-title .symbol { flex: none; color: var(--green); }
 /* The portrait sits at the centre of Adinkrahene's rings. */
-.ringed { flex: none; width: 9.5rem; height: 9.5rem; margin: 1.5rem; object-fit: cover; object-position: 50% 13%; border-radius: 50%; box-shadow: 0 0 0 .375rem var(--paper), 0 0 0 .75rem var(--green), 0 0 0 1.125rem var(--paper), 0 0 0 1.5rem var(--green); }
+.ringed { flex: none; width: 9.5rem; height: 9.5rem; margin: 1.5rem; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 .375rem var(--paper), 0 0 0 .75rem var(--green), 0 0 0 1.125rem var(--paper), 0 0 0 1.5rem var(--green); }
 .hero-title:has(.ringed) { gap: 1.25rem; }
 .hero .lead { margin-top: 2rem; }
 .hero em { color: var(--muted); }

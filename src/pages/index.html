@@ -22,8 +22,8 @@
 {% block main %}
 <section class="hero">
 <div class="hero-title">
-{% if photo %}
-<img class="ringed" src="{{ photo }}" alt="Kenneth Mensah" width="480" height="600" fetchpriority="high">
+{% if home_photo %}
+<img class="ringed" src="{{ home_photo }}" alt="Kenneth Mensah" width="720" height="720" fetchpriority="high">
 {% else %}
 {{ adinkra.symbol("adinkrahene", 112, "Adinkrahene, the chief of the adinkra symbols") }}
 {% endif %}

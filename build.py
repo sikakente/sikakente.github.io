@@ -27,6 +27,7 @@ from pygments.lexers import get_lexer_by_name
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "content/posts"
 PHOTO = "assets/img/kenneth.jpg"
+HOME_PHOTO = "assets/img/kenneth-home.jpg"
 WORDS_PER_MINUTE = 220
 POST_FIELDS = {"title", "topic", "summary", "external", "draft"}
 
@@ -112,7 +113,8 @@ def render():
     env.filters["day"] = day
     env.filters["code"] = lambda source, language: code(str(source), language)
     env.filters["rfc822"] = lambda d: format_datetime(datetime.combine(d, time(9), timezone.utc))
-    env.globals.update(config, posts=posts, photo=(ROOT / PHOTO).exists() and f"/{PHOTO}")
+    env.globals.update(config, posts=posts, photo=(ROOT / PHOTO).exists() and f"/{PHOTO}",
+                       home_photo=(ROOT / HOME_PHOTO).exists() and f"/{HOME_PHOTO}")
 
     out = {}
     for page in sorted((ROOT / "src/pages").rglob("*.html")):

@@ -45,7 +45,8 @@ and leave the body empty. The existing LinkedIn post is an example.
 ## Add a photo
 
 Save a portrait as `assets/img/kenneth.jpg` (4:5, about 960 by 1200 pixels) and
-run `python build.py`. It appears on the home and About pages.
+run `python build.py`. It appears on the About page. The home page
+uses a square one, `assets/img/kenneth-home.jpg`.
 
 ## Change something else
 
