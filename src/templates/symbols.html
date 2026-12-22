@@ -1,0 +1,19 @@
+{# Adinkra symbols, drawn on a 24 x 24 grid.
+   Names and meanings checked against csdt.org and adinkrasymbols.org. #}
+{% macro symbol(name, size=48, label=None) -%}
+<svg class="symbol symbol-{{ name }}" viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}>
+{%- if name == 'adinkrahene' -%}
+<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g>
+{%- elif name == 'ananse-ntontan' -%}
+<g fill="currentColor">{% for i in range(7) %}<path transform="rotate({{ (i * 360 / 7) | round(2) }} 12 12)" d="M9.9 1.3q2.1-.6 4.2 0q.75.25.5 1.1L13.05 9.2h-2.1L9.4 2.4q-.25-.85.5-1.1z"/>{% endfor %}</g><circle cx="12" cy="12" r="3.05" fill="none" stroke="currentColor" stroke-width="1.5"/>
+{%- elif name == 'nea-onnim' -%}
+<g fill="none" stroke="currentColor" stroke-width="1.05"><path d="M1 1.5h7.5v7M1 5h7.5M12 1v7.5M15.5 8.5v-7H23M15.5 5H23M1 22.5h7.5v-7M1 19h7.5M12 23v-7.5M15.5 15.5v7H23M15.5 19H23"/><path d="M1.5 8.5h21v7h-21zM5 8.5v7M8.5 8.5v7M15.5 8.5v7M19 8.5v7M8.5 12h7"/></g>
+{%- elif name == 'nkyinkyim' -%}
+<path fill="currentColor" d="M2 1h20v2.8H5.1v1h16.9v6.6H5.1v1H22V23h-3.1v-4h-2.5v4h-3.1v-4h-2.6v4H7.6v-4H5.1v4H2v-6.8h16.9v-1H2V8.6h16.9v-1H2z"/>
+{%- elif name == 'eban' -%}
+<path fill="currentColor" fill-rule="evenodd" d="M12 1l1.4 1.4q2.3 1 3.4 3.4l1.4 1.4q2.4 1.1 3.4 3.4L23 12l-1.4 1.4q-1 2.3-3.4 3.4l-1.4 1.4q-1.1 2.4-3.4 3.4L12 23l-1.4-1.4q-2.3-1-3.4-3.4l-1.4-1.4q-2.4-1.1-3.4-3.4L1 12l1.4-1.4q1-2.3 3.4-3.4l1.4-1.4q1.1-2.4 3.4-3.4z{% for x, y in [(12, 7.15), (16.85, 12), (12, 16.85), (7.15, 12)] %}M{{ x }} {{ y - 3.45 }}q1.15 2.3 3.45 3.45q-2.3 1.15-3.45 3.45q-1.15-2.3-3.45-3.45q2.3-1.15 3.45-3.45z{% endfor %}"/>
+{%- elif name == 'sankofa' -%}
+<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 17.6C10.600 14.300 4 10 4 5.900 4 3.300 6 1.900 8 1.900 10.300 1.900 12 3.700 12 5.700 12 7.500 10.700 8.500 9.300 8.500 7.900 8.500 7 7.500 7.100 6.400 7.200 5.500 8 5 8.700 5.200"/><path d="M12 17.6C13.400 14.300 20 10 20 5.900 20 3.300 18 1.900 16 1.900 13.700 1.900 12 3.700 12 5.700 12 7.500 13.300 8.500 14.700 8.500 16.100 8.500 17 7.500 16.900 6.400 16.800 5.500 16 5 15.300 5.200"/><path d="M11.900 17C11.700 19.300 10.300 20.300 9 20.100 7.500 19.900 6.900 18.400 7.600 17.400 8.200 16.600 9.300 16.800 9.500 17.500M12.100 17C12.300 19.300 13.700 20.300 15 20.100 16.500 19.900 17.100 18.400 16.400 17.400 15.800 16.600 14.700 16.800 14.500 17.500"/></g><path fill="currentColor" d="M12 18.500l1.300 1.600 2.200.5-1.500.9-2 1.900-2-1.900-1.500-.9 2.200-.5z"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
