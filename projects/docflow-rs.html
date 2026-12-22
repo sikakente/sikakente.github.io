@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>docflow-rs | Kenneth Mensah</title>
+<meta name="description" content="Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.">
+<link rel="canonical" href="https://kennethmensah.com/projects/docflow-rs.html">
+<meta property="og:url" content="https://kennethmensah.com/projects/docflow-rs.html">
+<meta property="og:site_name" content="Kenneth Mensah">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="docflow-rs | Kenneth Mensah">
+<meta property="og:description" content="Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.">
+<meta property="og:image" content="https://kennethmensah.com/assets/img/og-docflow-rs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="docflow-rs, by Kenneth Mensah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/replay.js" defer></script>
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="symbol symbol-adinkrahene" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g></svg><span>Kenneth Mensah</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/writing.html">Writing</a></li>
+<li><a href="/projects.html" aria-current="true">Projects</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/cv.html">CV</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<article>
+<header class="page-head">
+<div>
+<p class="crumb"><a href="/projects.html">Projects</a></p>
+<h1>docflow-rs</h1>
+<p class="lead">Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.</p>
+<p class="actions"><a class="button" href="https://github.com/sikakente/docflow-rs">Code on GitHub</a> <span class="meta">Rust, axum, Postgres, S3. MIT licence.</span></p>
+<p class="status"><a href="#status">Status</a>: Ingest and the event log work. Model extraction is next.</p>
+</div>
+</header>
+<svg class="diagram-defs" width="0" height="0" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.500 1.500 8.500 5 1.500 8.500" fill="none" stroke="context-stroke" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>Most document pipelines are a classifier, an OCR service, some regular expressions and a queue holding them together. When one goes wrong it is hard to say why. A job says “completed” while a page quietly failed, and nobody can explain where an extracted value came from.</p>
+<p>I wanted a pipeline that can answer two questions about any document, at any time: what happened to it, and why do we believe this value?</p>
+</section>
+
+<section aria-labelledby="approach">
+<h2 id="approach">The approach</h2>
+<p>Every step writes what it did to one append-only log. Nothing else holds the truth about a document.</p>
+<figure class="wide-figure">
+<svg class="diagram wide" viewBox="0 0 760 392" role="img" aria-labelledby="df-t df-d">
+<title id="df-t">How a document moves through docflow-rs</title>
+<desc id="df-d">Ingest stores the file, then appends an event to the Postgres event log. Extract, reconcile and review follow, and each appends its own events to the same log. Status is worked out by replaying the log.</desc>
+<path class="bracket planned" d="M200 32v-9h360v9"/>
+<text class="s note " x="380" y="14" text-anchor="middle">Restate checkpoints each of these steps and retries with backoff</text>
+<g class="node ">
+<rect x="1" y="44" width="158" height="82" rx="3"/>
+<text class="t" x="80.0" y="74.5">Ingest</text>
+<text class="s" x="80.0" y="92.5">check type and size,</text><text class="s" x="80.0" y="109.5">return an id</text></g>
+
+<g class="node planned">
+<rect x="200" y="44" width="160" height="82" rx="3"/>
+<text class="t" x="280.0" y="74.5">Extract</text>
+<text class="s" x="280.0" y="92.5">one pass of a vision-</text><text class="s" x="280.0" y="109.5">language model</text></g>
+
+<g class="node planned">
+<rect x="400" y="44" width="160" height="82" rx="3"/>
+<text class="t" x="480.0" y="74.5">Reconcile</text>
+<text class="s" x="480.0" y="92.5">check the values</text><text class="s" x="480.0" y="109.5">against rules</text></g>
+
+<g class="node planned">
+<rect x="600" y="44" width="159" height="82" rx="3"/>
+<text class="t" x="679.5" y="74.5">Review</text>
+<text class="s" x="679.5" y="92.5">a person settles</text><text class="s" x="679.5" y="109.5">unsure fields</text></g>
+
+<path class="arrow planned" d="M160 85h36" marker-end="url(#tip)"/><path class="arrow planned" d="M361 85h35" marker-end="url(#tip)"/><path class="arrow planned" d="M561 85h35" marker-end="url(#tip)"/>
+<path class="arrow " d="M42 127v49" marker-end="url(#tip)"/><g class="step"><circle cx="42" cy="150" r="10"/><text x="42" y="154.5">1</text></g>
+<g class="node store ">
+<rect x="1" y="180" width="130" height="58" rx="3"/>
+<text class="t" x="66.0" y="207.0">File store</text>
+<text class="s" x="66.0" y="225.0">keyed by SHA-256</text></g>
+
+<path class="arrow " d="M147 127v163" marker-end="url(#tip)"/><g class="step"><circle cx="147" cy="150" r="10"/><text x="147" y="154.5">2</text></g>
+<text class="s note event" x="157" y="214" text-anchor="start">uploaded</text>
+<path class="arrow planned" d="M280 127v163" marker-end="url(#tip)"/>
+<text class="s note event" x="290" y="196" text-anchor="start">classified</text><text class="s note event" x="290" y="214" text-anchor="start">field extracted</text><text class="s note event" x="290" y="232" text-anchor="start">extraction completed</text>
+<path class="arrow planned" d="M480 127v163" marker-end="url(#tip)"/>
+<text class="s note event" x="490" y="205" text-anchor="start">processing failed,</text><text class="s note " x="490" y="223" text-anchor="start">if any step breaks</text>
+<path class="arrow planned" d="M680 127v163" marker-end="url(#tip)"/>
+<text class="s note event" x="690" y="214" text-anchor="start">reviewed</text>
+<g class="log"><rect x="1" y="294" width="758" height="50" rx="3"/><text class="t" x="20" y="325">Event log in Postgres</text><text class="s" x="740" y="324" text-anchor="end">append-only: updates and deletes are rejected</text></g>
+<text class="s note key" x="1" y="376" text-anchor="start">Status is never stored. It is worked out by replaying the log.</text>
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 640" role="img" aria-labelledby="dfn-t">
+<title id="dfn-t">How a document moves through docflow-rs: ingest, extract, reconcile and review each append events to one log.</title>
+<g class="log"><rect x="292" y="1" width="47" height="590" rx="3"/><text class="t" transform="translate(322 300) rotate(-90)" text-anchor="middle">Event log in Postgres, append-only</text></g>
+<g class="node ">
+<rect x="1" y="1" width="172" height="78" rx="3"/>
+<text class="t" x="87.0" y="29.5">Ingest</text>
+<text class="s" x="87.0" y="47.5">check type and size,</text><text class="s" x="87.0" y="64.5">return an id</text></g>
+
+<path class="arrow " d="M174 40h113" marker-end="url(#tip)"/><g class="step"><circle cx="192" cy="40" r="10"/><text x="192" y="44.5">2</text></g><text class="s note event" x="246" y="32" text-anchor="middle">uploaded</text>
+<path class="arrow " d="M40 80v36" marker-end="url(#tip)"/><g class="step"><circle cx="40" cy="96" r="10"/><text x="40" y="100.5">1</text></g>
+<g class="node store ">
+<rect x="1" y="120" width="128" height="58" rx="3"/>
+<text class="t" x="65.0" y="147.0">File store</text>
+<text class="s" x="65.0" y="165.0">keyed by SHA-256</text></g>
+
+<path class="arrow planned" d="M152 80v132" marker-end="url(#tip)"/>
+<g class="node planned">
+<rect x="1" y="216" width="172" height="78" rx="3"/>
+<text class="t" x="87.0" y="244.5">Extract</text>
+<text class="s" x="87.0" y="262.5">one pass of a vision-</text><text class="s" x="87.0" y="279.5">language model</text></g>
+
+<path class="arrow planned" d="M174 268h113" marker-end="url(#tip)"/>
+<text class="s note event" x="230" y="228" text-anchor="middle">classified</text><text class="s note event" x="230" y="244" text-anchor="middle">field extracted</text><text class="s note event" x="230" y="260" text-anchor="middle">completed</text>
+<path class="arrow planned" d="M87 295v43" marker-end="url(#tip)"/>
+<g class="node planned">
+<rect x="1" y="342" width="172" height="78" rx="3"/>
+<text class="t" x="87.0" y="370.5">Reconcile</text>
+<text class="s" x="87.0" y="388.5">check the values</text><text class="s" x="87.0" y="405.5">against rules</text></g>
+
+<path class="arrow planned" d="M174 388h113" marker-end="url(#tip)"/><text class="s note event" x="230" y="362" text-anchor="middle">processing</text><text class="s note event" x="230" y="378" text-anchor="middle">failed</text>
+<path class="arrow planned" d="M87 421v43" marker-end="url(#tip)"/>
+<g class="node planned">
+<rect x="1" y="468" width="172" height="78" rx="3"/>
+<text class="t" x="87.0" y="496.5">Review</text>
+<text class="s" x="87.0" y="514.5">a person settles</text><text class="s" x="87.0" y="531.5">unsure fields</text></g>
+
+<path class="arrow planned" d="M174 508h113" marker-end="url(#tip)"/><text class="s note event" x="230" y="498" text-anchor="middle">reviewed</text>
+<text class="s note " x="1" y="576" text-anchor="start">Restate checkpoints extract and</text><text class="s note " x="1" y="593" text-anchor="start">reconcile, and retries them.</text>
+<text class="s note key" x="1" y="628" text-anchor="start">Status is worked out by replaying the log.</text>
+</svg>
+
+<figcaption>Solid boxes are built and tested. Dashed boxes are designed, and next to be built.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="replay">
+<h2 id="replay">One document, replayed</h2>
+<p>This is the idea the whole design rests on. The status in the right-hand column is never saved. It is computed from the events above it, so a failure can’t hide behind a “completed” flag, and a retry that works clears the failure by itself.</p>
+<div class="replay" data-replay>
+<table>
+<caption class="visually-hidden">Events for one receipt, and the status worked out after each</caption>
+<thead><tr><th scope="col">Event</th><th scope="col">What happened</th><th scope="col">Status after it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Uploaded</b> receipt.png</td><td data-state="received">Received</td></tr>
+<tr><td>2</td><td><b>Processing failed</b> in classification: model timed out</td><td data-state="failed">Failed</td></tr>
+<tr><td>3</td><td><b>Classified</b> as a receipt</td><td data-state="classified">Classified</td></tr>
+<tr><td>4</td><td><b>Field extracted</b> total, 97% confident</td><td data-state="classified">Classified</td></tr>
+<tr><td>5</td><td><b>Field extracted</b> date, 42% confident</td><td data-state="classified">Classified</td></tr>
+<tr><td>6</td><td><b>Extraction completed</b></td><td data-state="review">Needs review: date</td></tr>
+<tr><td>7</td><td><b>Field reviewed</b> date, confirmed by a person</td><td data-state="ready">Ready</td></tr>
+</tbody>
+</table>
+</div>
+<p class="meta">An example using the project’s real event types and status rules, with a 90% threshold for approving a field automatically.</p>
+</section>
+
+<section aria-labelledby="decisions">
+<h2 id="decisions">Decisions that shaped it</h2>
+<h3>The database enforces “append-only”</h3>
+<p>A trigger in Postgres rejects updates and deletes on the events table, so the rule holds even if the code has a bug. Each write also says which event it expects to follow. If two writers race, one gets a conflict instead of silently overwriting the other.</p>
+<h3>The file is stored before the event</h3>
+<p>An upload goes to object storage first, under its SHA-256 hash, and only then into the log. An event can therefore never point at a missing file. If the second step fails, the worst case is an unused file, and the next upload of the same bytes reuses it.</p>
+<h3>One model pass, not three systems</h3>
+<p>The plan is to send the page image to a vision-language model once, with a JSON schema for the answer, rather than chain a classifier, an OCR service and a set of formatters. The schema is generated from the Rust types, so the prompt and the code can’t drift apart.</p>
+<h3>Confidence has to be earned</h3>
+<p>A model’s own confidence score is not well calibrated. The evaluation harness will measure accuracy for each field on public datasets, and the threshold for skipping human review will come from that data.</p>
+<h3>The core does no input or output</h3>
+<p>The domain rules live in a crate that never touches the network or the disk. Storage sits behind traits with in-memory stand-ins, so most tests need no Docker. A separate CI job runs the storage tests against real Postgres and object storage.</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<p>With Rust and Docker installed, this starts the stack, uploads a file and reads its state back.</p>
+<div class="code"><pre tabindex="0"><span></span><code>make<span class="w"> </span>env<span class="w">    </span><span class="c1"># writes .env with generated local passwords</span>
+make<span class="w"> </span>up<span class="w">     </span><span class="c1"># starts Postgres and object storage</span>
+make<span class="w"> </span>run<span class="w">    </span><span class="c1"># starts the API on localhost:8080</span>
+
+curl<span class="w"> </span>-F<span class="w"> </span><span class="nv">file</span><span class="o">=</span>@receipt.png<span class="w"> </span>localhost:8080/documents
+curl<span class="w"> </span>localhost:8080/documents/&lt;id&gt;
+</code></pre></div>
+</section>
+<section aria-labelledby="status">
+<div class="section-head"><h2 id="status">What works today</h2><span class="meta">21 December 2026</span></div>
+<ul class="stages">
+<li class="done"><span>Done</span> Upload a PNG, JPEG or PDF, checked by its actual bytes and stored by its hash</li>
+<li class="done"><span>Done</span> An append-only event log in Postgres, with each document’s state worked out from it</li>
+<li class="to-do"><span>To do</span> Classification and field extraction with a vision-language model</li>
+<li class="to-do"><span>To do</span> Durable processing, reconciliation rules and human review</li>
+<li class="to-do"><span>To do</span> An evaluation harness on public datasets, and tracing</li>
+</ul>
+<p>The code is developed against public datasets and synthetic documents marked as specimens. It contains no real personal data. The reasoning behind each choice is written up in the <a href="https://github.com/sikakente/docflow-rs/tree/main/docs/adr">decision records</a>, and the <a href="https://github.com/sikakente/docflow-rs/blob/main/docs/roadmap.md">roadmap</a> lists what comes next.</p>
+</section>
+</article>
+<nav class="others" aria-label="Other projects">
+<h2>Other projects</h2>
+<ul class="rows">
+<li>
+<h3><a href="/projects/rag-patterns.html">rag-patterns</a></h3>
+<div>
+<p>Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.</p>
+<p class="meta">Code, tests and AWS infrastructure are done. The first scored run is still to come.</p>
+</div>
+</li>
+
+<li>
+<h3><a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a></h3>
+<div>
+<p>Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
+<p class="meta">Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
+</div>
+</li>
+
+</ul>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:kenneth.mensah62@gmail.com">kenneth.mensah62@gmail.com</a></p>
+</div>
+<ul class="footer-links">
+<li><a href="https://github.com/sikakente" rel="me">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/kennethmmensah/" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© Kenneth Mensah. London, rooted in Ghana.</p>
+</div>
+</footer>
+</body>
+</html>

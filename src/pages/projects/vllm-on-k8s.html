@@ -1,0 +1,64 @@
+{% extends "templates/project.html" %}
+{% import "diagrams/vllm.html" as d %}
+{% block case %}
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>Some teams can’t send their data to someone else’s model. The alternative is to run an open model yourself, and then the questions change. How many people can one GPU serve? What happens when a queue builds up? What does it cost, per million tokens?</p>
+<p>This project is a complete setup for answering those questions with measurements: the cluster, the model server, the autoscaling, the dashboards and the load tests.</p>
+</section>
+
+<section aria-labelledby="approach">
+<h2 id="approach">How it scales</h2>
+<p>A busy GPU sits near 100% whether or not anyone is waiting, so utilisation is a poor signal for adding capacity. The length of the queue is a better one: if requests are waiting, people are waiting.</p>
+<figure class="wide-figure">
+{{ d.scaling() }}
+<figcaption>Two autoscalers work together. KEDA decides how many copies of the model to run, and the cluster autoscaler finds each one a GPU.</figcaption>
+</figure>
+<p>The scaling rule itself is short:</p>
+{% filter code("yaml") %}
+triggers:
+  - type: prometheus
+    metricType: AverageValue
+    metadata:
+      query: sum(vllm:num_requests_waiting)  # labels trimmed
+      threshold: "5"
+{% endfilter %}
+</section>
+
+<section aria-labelledby="cold">
+<h2 id="cold">What a cold start is made of</h2>
+<p>Scaling from zero is the price of not paying for idle GPUs. The benchmark times the whole sequence, and records whether a new node had to be created first.</p>
+<ol class="sequence">
+<li>Create a GPU node and install its driver, if none is free</li>
+<li>Pull the vLLM image</li>
+<li>Download the model weights, unless they are cached</li>
+<li>Load the weights onto the GPU and set aside memory for requests in flight</li>
+<li>Pass the readiness check</li>
+<li>Stream the first token</li>
+</ol>
+</section>
+
+<section aria-labelledby="decisions">
+<h2 id="decisions">Decisions that shaped it</h2>
+<h3>Spot L4 GPUs</h3>
+<p>An L4 has 24 GB of memory, enough for models of around seven billion parameters in 16-bit, at a much lower hourly price than an A100 or H100. The GPU pool can shrink to zero nodes, which leaves only a small CPU pool to pay for when nothing is deployed.</p>
+<h3>Probes that allow for slow loading</h3>
+<p>A startup probe gives each pod up to 15 minutes to download and load its model before the health checks begin. Without it, Kubernetes would kill a pod that was only slow, then start it again from the beginning.</p>
+<h3>The chart refuses a broken setup</h3>
+<p>Caching the model on a disk that only one pod can use, while allowing two pods, would fail at the worst moment: when load is rising. The Helm chart rejects that combination when you install it, and says what to change.</p>
+<h3>Numbers come from code</h3>
+<p>Throughput, time to first token, cold start and cost per million tokens are all written into the README by a script that reads the raw results. Nothing in that table is typed by hand.</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<p>You need a Google Cloud project with L4 quota. GPU nodes cost money while they exist, so finish with the last line.</p>
+{% filter code("sh") %}
+make cluster-up PROJECT_ID=my-project REGION=europe-west4 ZONE=europe-west4-a
+make addons         # Prometheus, Grafana and KEDA
+make deploy         # Qwen2.5-1.5B on one L4
+make bench
+make cluster-down
+{% endfilter %}
+</section>
+{% endblock %}

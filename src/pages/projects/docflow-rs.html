@@ -1,0 +1,73 @@
+{% extends "templates/project.html" %}
+{% import "diagrams/docflow.html" as d %}
+{% block head %}
+<script src="/assets/replay.js" defer></script>
+{% endblock %}
+{% block case %}
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>Most document pipelines are a classifier, an OCR service, some regular expressions and a queue holding them together. When one goes wrong it is hard to say why. A job says “completed” while a page quietly failed, and nobody can explain where an extracted value came from.</p>
+<p>I wanted a pipeline that can answer two questions about any document, at any time: what happened to it, and why do we believe this value?</p>
+</section>
+
+<section aria-labelledby="approach">
+<h2 id="approach">The approach</h2>
+<p>Every step writes what it did to one append-only log. Nothing else holds the truth about a document.</p>
+<figure class="wide-figure">
+{% set done = namespace(ingest=project.stages[0].done and project.stages[1].done, extract=project.stages[2].done, workflow=project.stages[3].done) %}
+{{ d.diagram(done) }}
+<figcaption>Solid boxes are built and tested. Dashed boxes are designed, and next to be built.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="replay">
+<h2 id="replay">One document, replayed</h2>
+<p>This is the idea the whole design rests on. The status in the right-hand column is never saved. It is computed from the events above it, so a failure can’t hide behind a “completed” flag, and a retry that works clears the failure by itself.</p>
+<div class="replay" data-replay>
+<table>
+<caption class="visually-hidden">Events for one receipt, and the status worked out after each</caption>
+<thead><tr><th scope="col">Event</th><th scope="col">What happened</th><th scope="col">Status after it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Uploaded</b> receipt.png</td><td data-state="received">Received</td></tr>
+<tr><td>2</td><td><b>Processing failed</b> in classification: model timed out</td><td data-state="failed">Failed</td></tr>
+<tr><td>3</td><td><b>Classified</b> as a receipt</td><td data-state="classified">Classified</td></tr>
+<tr><td>4</td><td><b>Field extracted</b> total, 97% confident</td><td data-state="classified">Classified</td></tr>
+<tr><td>5</td><td><b>Field extracted</b> date, 42% confident</td><td data-state="classified">Classified</td></tr>
+<tr><td>6</td><td><b>Extraction completed</b></td><td data-state="review">Needs review: date</td></tr>
+<tr><td>7</td><td><b>Field reviewed</b> date, confirmed by a person</td><td data-state="ready">Ready</td></tr>
+</tbody>
+</table>
+</div>
+<p class="meta">An example using the project’s real event types and status rules, with a 90% threshold for approving a field automatically.</p>
+</section>
+
+<section aria-labelledby="decisions">
+<h2 id="decisions">Decisions that shaped it</h2>
+<h3>The database enforces “append-only”</h3>
+<p>A trigger in Postgres rejects updates and deletes on the events table, so the rule holds even if the code has a bug. Each write also says which event it expects to follow. If two writers race, one gets a conflict instead of silently overwriting the other.</p>
+<h3>The file is stored before the event</h3>
+<p>An upload goes to object storage first, under its SHA-256 hash, and only then into the log. An event can therefore never point at a missing file. If the second step fails, the worst case is an unused file, and the next upload of the same bytes reuses it.</p>
+<h3>One model pass, not three systems</h3>
+<p>The plan is to send the page image to a vision-language model once, with a JSON schema for the answer, rather than chain a classifier, an OCR service and a set of formatters. The schema is generated from the Rust types, so the prompt and the code can’t drift apart.</p>
+<h3>Confidence has to be earned</h3>
+<p>A model’s own confidence score is not well calibrated. The evaluation harness will measure accuracy for each field on public datasets, and the threshold for skipping human review will come from that data.</p>
+<h3>The core does no input or output</h3>
+<p>The domain rules live in a crate that never touches the network or the disk. Storage sits behind traits with in-memory stand-ins, so most tests need no Docker. A separate CI job runs the storage tests against real Postgres and object storage.</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<p>With Rust and Docker installed, this starts the stack, uploads a file and reads its state back.</p>
+{% filter code("sh") %}
+make env    # writes .env with generated local passwords
+make up     # starts Postgres and object storage
+make run    # starts the API on localhost:8080
+
+curl -F file=@receipt.png localhost:8080/documents
+curl localhost:8080/documents/<id>
+{% endfilter %}
+</section>
+{% endblock %}
+{% block after_status %}
+<p>The code is developed against public datasets and synthetic documents marked as specimens. It contains no real personal data. The reasoning behind each choice is written up in the <a href="{{ site.github }}/docflow-rs/tree/main/docs/adr">decision records</a>, and the <a href="{{ site.github }}/docflow-rs/blob/main/docs/roadmap.md">roadmap</a> lists what comes next.</p>
+{% endblock %}

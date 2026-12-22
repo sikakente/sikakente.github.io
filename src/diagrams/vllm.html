@@ -1,0 +1,46 @@
+{% import "diagrams/kit.html" as k %}
+{% macro queue(x, y, n, kind="") %}<g class="queue {{ kind }}">{% for i in range(n) %}<rect x="{{ x + i * 13 }}" y="{{ y }}" width="8" height="18"/>{% endfor %}</g>{% endmacro %}
+{% macro scaling() %}
+<svg class="diagram wide" viewBox="0 0 760 420" role="img" aria-labelledby="vs-t vs-d">
+<title id="vs-t">How vllm-on-k8s scales on queue length</title>
+<desc id="vs-d">Clients send requests through a Kubernetes service to a vLLM pod on a spot L4 GPU node. Prometheus reads how many requests are waiting. KEDA adds a replica when the average passes five. The new pod has no free GPU, so the cluster autoscaler adds a node.</desc>
+{{ k.node(1, 62, 104, 66, "Clients", ["OpenAI API"]) }}
+{{ k.arrow("M106 95h40") }}
+{{ k.node(150, 62, 104, 66, "Service", ["in Kubernetes"]) }}
+<rect class="region" x="310" y="24" width="449" height="164" rx="3"/>{{ k.note(326, 46, "Spot L4 GPU nodes, from none up to two", "start") }}
+{{ k.arrow("M255 95h71") }}
+{{ k.node(330, 62, 186, 104, "", []) }}<text class="t node-title" x="423" y="92">vLLM pod</text>{{ queue(378, 106, 7) }}{{ k.note(423, 150, "requests waiting") }}
+{{ k.node(556, 62, 186, 104, "", [], "added") }}<text class="t node-title" x="649" y="92">vLLM pod</text>{{ queue(630, 106, 3) }}{{ k.note(649, 150, "added under load") }}
+<path class="arrow added" d="M202 62C202 4 330 4 480 6 590 7 640 16 647 58" marker-end="url(#tip)"/>
+{{ k.arrow("M380 167C380 230 230 210 216 296") }}{{ k.step(268, 236, 1) }}{{ k.note(252, 222, "reads the queue", "end") }}
+{{ k.node(130, 300, 172, 66, "Prometheus", ["scrapes /metrics"]) }}
+{{ k.arrow("M303 333h61") }}
+{{ k.node(368, 300, 172, 66, "KEDA", ["average over 5 waiting?"]) }}
+{{ k.arrow("M470 299C480 240 560 250 590 170") }}{{ k.step(512, 252, 2) }}{{ k.note(494, 240, "adds a replica", "end") }}
+{{ k.node(588, 300, 171, 66, "Cluster autoscaler", ["no free GPU?"]) }}
+{{ k.arrow("M640 167v129") }}{{ k.step(640, 240, 3) }}{{ k.note(626, 282, "pod waits", "end") }}
+{{ k.arrow("M722 299V192") }}{{ k.step(722, 240, 4) }}{{ k.note(706, 220, "adds a", "end") }}{{ k.note(706, 236, "node", "end") }}
+{{ k.note(1, 408, "Once the queue has been quiet for five minutes, pods leave one at a time.", "start", "key") }}
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 700" role="img" aria-labelledby="vsn-t">
+<title id="vsn-t">How vllm-on-k8s scales: Prometheus reads the queue, KEDA adds a replica, and the cluster autoscaler adds a GPU node.</title>
+{{ k.node(1, 1, 150, 58, "Clients", ["OpenAI API"]) }}
+{{ k.arrow("M152 30h33") }}
+{{ k.node(189, 1, 150, 58, "Service", ["in Kubernetes"]) }}
+<rect class="region" x="1" y="98" width="338" height="164" rx="3"/>
+{{ k.arrow("M232 60C232 96 88 72 87 118") }}{{ k.arrow("M264 60v58", "added") }}
+{{ k.node(12, 122, 150, 124, "", []) }}<text class="t node-title" x="87" y="152">vLLM pod</text>{{ queue(42, 164, 7) }}{{ k.note(87, 206, "requests waiting") }}{{ k.note(87, 226, "on a spot L4 GPU") }}
+{{ k.node(178, 122, 150, 124, "", [], "added") }}<text class="t node-title" x="253" y="152">vLLM pod</text>{{ queue(234, 164, 3) }}{{ k.note(253, 206, "added under load") }}{{ k.note(253, 226, "on a second GPU") }}
+{{ k.arrow("M60 247v75") }}{{ k.step(60, 292, 1) }}{{ k.note(76, 296, "reads the queue", "start") }}
+{{ k.node(1, 326, 180, 62, "Prometheus", ["scrapes /metrics"]) }}
+{{ k.arrow("M90 389v35") }}
+{{ k.node(1, 428, 180, 62, "KEDA", ["average over 5 waiting?"]) }}
+{{ k.arrow("M182 459C230 459 224 340 224 250") }}{{ k.step(222, 400, 2) }}{{ k.note(226, 478, "adds a", "middle") }}{{ k.note(226, 494, "replica", "middle") }}
+{{ k.node(110, 548, 229, 62, "Cluster autoscaler", ["no free GPU? add a node"]) }}
+{{ k.arrow("M276 247v297") }}{{ k.step(276, 350, 3) }}
+{{ k.arrow("M320 547V266") }}{{ k.step(320, 440, 4) }}
+{{ k.note(1, 640, "3: the new pod waits, as no GPU is free.", "start") }}
+{{ k.note(1, 659, "4: a node is added, and the pod starts.", "start") }}
+{{ k.note(1, 690, "When the queue is quiet, pods leave.", "start", "key") }}
+</svg>
+{% endmacro %}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>vllm-on-k8s | Kenneth Mensah</title>
+<meta name="description" content="Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.">
+<link rel="canonical" href="https://kennethmensah.com/projects/vllm-on-k8s.html">
+<meta property="og:url" content="https://kennethmensah.com/projects/vllm-on-k8s.html">
+<meta property="og:site_name" content="Kenneth Mensah">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="vllm-on-k8s | Kenneth Mensah">
+<meta property="og:description" content="Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.">
+<meta property="og:image" content="https://kennethmensah.com/assets/img/og-vllm-on-k8s.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="vllm-on-k8s, by Kenneth Mensah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="symbol symbol-adinkrahene" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g></svg><span>Kenneth Mensah</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/writing.html">Writing</a></li>
+<li><a href="/projects.html" aria-current="true">Projects</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/cv.html">CV</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<article>
+<header class="page-head">
+<div>
+<p class="crumb"><a href="/projects.html">Projects</a></p>
+<h1>vllm-on-k8s</h1>
+<p class="lead">Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
+<p class="actions"><a class="button" href="https://github.com/sikakente/vllm-on-k8s">Code on GitHub</a> <span class="meta">vLLM, GKE, Helm, KEDA, Terraform. MIT licence.</span></p>
+<p class="status"><a href="#status">Status</a>: Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
+</div>
+</header>
+<svg class="diagram-defs" width="0" height="0" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.500 1.500 8.500 5 1.500 8.500" fill="none" stroke="context-stroke" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>Some teams can’t send their data to someone else’s model. The alternative is to run an open model yourself, and then the questions change. How many people can one GPU serve? What happens when a queue builds up? What does it cost, per million tokens?</p>
+<p>This project is a complete setup for answering those questions with measurements: the cluster, the model server, the autoscaling, the dashboards and the load tests.</p>
+</section>
+
+<section aria-labelledby="approach">
+<h2 id="approach">How it scales</h2>
+<p>A busy GPU sits near 100% whether or not anyone is waiting, so utilisation is a poor signal for adding capacity. The length of the queue is a better one: if requests are waiting, people are waiting.</p>
+<figure class="wide-figure">
+<svg class="diagram wide" viewBox="0 0 760 420" role="img" aria-labelledby="vs-t vs-d">
+<title id="vs-t">How vllm-on-k8s scales on queue length</title>
+<desc id="vs-d">Clients send requests through a Kubernetes service to a vLLM pod on a spot L4 GPU node. Prometheus reads how many requests are waiting. KEDA adds a replica when the average passes five. The new pod has no free GPU, so the cluster autoscaler adds a node.</desc>
+<g class="node ">
+<rect x="1" y="62" width="104" height="66" rx="3"/>
+<text class="t" x="53.0" y="93.0">Clients</text>
+<text class="s" x="53.0" y="111.0">OpenAI API</text></g>
+
+<path class="arrow " d="M106 95h40" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="150" y="62" width="104" height="66" rx="3"/>
+<text class="t" x="202.0" y="93.0">Service</text>
+<text class="s" x="202.0" y="111.0">in Kubernetes</text></g>
+
+<rect class="region" x="310" y="24" width="449" height="164" rx="3"/><text class="s note " x="326" y="46" text-anchor="start">Spot L4 GPU nodes, from none up to two</text>
+<path class="arrow " d="M255 95h71" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="330" y="62" width="186" height="104" rx="3"/>
+<text class="t" x="423.0" y="120.5"></text>
+</g>
+<text class="t node-title" x="423" y="92">vLLM pod</text><g class="queue "><rect x="378" y="106" width="8" height="18"/><rect x="391" y="106" width="8" height="18"/><rect x="404" y="106" width="8" height="18"/><rect x="417" y="106" width="8" height="18"/><rect x="430" y="106" width="8" height="18"/><rect x="443" y="106" width="8" height="18"/><rect x="456" y="106" width="8" height="18"/></g><text class="s note " x="423" y="150" text-anchor="middle">requests waiting</text>
+<g class="node added">
+<rect x="556" y="62" width="186" height="104" rx="3"/>
+<text class="t" x="649.0" y="120.5"></text>
+</g>
+<text class="t node-title" x="649" y="92">vLLM pod</text><g class="queue "><rect x="630" y="106" width="8" height="18"/><rect x="643" y="106" width="8" height="18"/><rect x="656" y="106" width="8" height="18"/></g><text class="s note " x="649" y="150" text-anchor="middle">added under load</text>
+<path class="arrow added" d="M202 62C202 4 330 4 480 6 590 7 640 16 647 58" marker-end="url(#tip)"/>
+<path class="arrow " d="M380 167C380 230 230 210 216 296" marker-end="url(#tip)"/><g class="step"><circle cx="268" cy="236" r="10"/><text x="268" y="240.5">1</text></g><text class="s note " x="252" y="222" text-anchor="end">reads the queue</text>
+<g class="node ">
+<rect x="130" y="300" width="172" height="66" rx="3"/>
+<text class="t" x="216.0" y="331.0">Prometheus</text>
+<text class="s" x="216.0" y="349.0">scrapes /metrics</text></g>
+
+<path class="arrow " d="M303 333h61" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="368" y="300" width="172" height="66" rx="3"/>
+<text class="t" x="454.0" y="331.0">KEDA</text>
+<text class="s" x="454.0" y="349.0">average over 5 waiting?</text></g>
+
+<path class="arrow " d="M470 299C480 240 560 250 590 170" marker-end="url(#tip)"/><g class="step"><circle cx="512" cy="252" r="10"/><text x="512" y="256.5">2</text></g><text class="s note " x="494" y="240" text-anchor="end">adds a replica</text>
+<g class="node ">
+<rect x="588" y="300" width="171" height="66" rx="3"/>
+<text class="t" x="673.5" y="331.0">Cluster autoscaler</text>
+<text class="s" x="673.5" y="349.0">no free GPU?</text></g>
+
+<path class="arrow " d="M640 167v129" marker-end="url(#tip)"/><g class="step"><circle cx="640" cy="240" r="10"/><text x="640" y="244.5">3</text></g><text class="s note " x="626" y="282" text-anchor="end">pod waits</text>
+<path class="arrow " d="M722 299V192" marker-end="url(#tip)"/><g class="step"><circle cx="722" cy="240" r="10"/><text x="722" y="244.5">4</text></g><text class="s note " x="706" y="220" text-anchor="end">adds a</text><text class="s note " x="706" y="236" text-anchor="end">node</text>
+<text class="s note key" x="1" y="408" text-anchor="start">Once the queue has been quiet for five minutes, pods leave one at a time.</text>
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 700" role="img" aria-labelledby="vsn-t">
+<title id="vsn-t">How vllm-on-k8s scales: Prometheus reads the queue, KEDA adds a replica, and the cluster autoscaler adds a GPU node.</title>
+<g class="node ">
+<rect x="1" y="1" width="150" height="58" rx="3"/>
+<text class="t" x="76.0" y="28.0">Clients</text>
+<text class="s" x="76.0" y="46.0">OpenAI API</text></g>
+
+<path class="arrow " d="M152 30h33" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="189" y="1" width="150" height="58" rx="3"/>
+<text class="t" x="264.0" y="28.0">Service</text>
+<text class="s" x="264.0" y="46.0">in Kubernetes</text></g>
+
+<rect class="region" x="1" y="98" width="338" height="164" rx="3"/>
+<path class="arrow " d="M232 60C232 96 88 72 87 118" marker-end="url(#tip)"/><path class="arrow added" d="M264 60v58" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="12" y="122" width="150" height="124" rx="3"/>
+<text class="t" x="87.0" y="190.5"></text>
+</g>
+<text class="t node-title" x="87" y="152">vLLM pod</text><g class="queue "><rect x="42" y="164" width="8" height="18"/><rect x="55" y="164" width="8" height="18"/><rect x="68" y="164" width="8" height="18"/><rect x="81" y="164" width="8" height="18"/><rect x="94" y="164" width="8" height="18"/><rect x="107" y="164" width="8" height="18"/><rect x="120" y="164" width="8" height="18"/></g><text class="s note " x="87" y="206" text-anchor="middle">requests waiting</text><text class="s note " x="87" y="226" text-anchor="middle">on a spot L4 GPU</text>
+<g class="node added">
+<rect x="178" y="122" width="150" height="124" rx="3"/>
+<text class="t" x="253.0" y="190.5"></text>
+</g>
+<text class="t node-title" x="253" y="152">vLLM pod</text><g class="queue "><rect x="234" y="164" width="8" height="18"/><rect x="247" y="164" width="8" height="18"/><rect x="260" y="164" width="8" height="18"/></g><text class="s note " x="253" y="206" text-anchor="middle">added under load</text><text class="s note " x="253" y="226" text-anchor="middle">on a second GPU</text>
+<path class="arrow " d="M60 247v75" marker-end="url(#tip)"/><g class="step"><circle cx="60" cy="292" r="10"/><text x="60" y="296.5">1</text></g><text class="s note " x="76" y="296" text-anchor="start">reads the queue</text>
+<g class="node ">
+<rect x="1" y="326" width="180" height="62" rx="3"/>
+<text class="t" x="91.0" y="355.0">Prometheus</text>
+<text class="s" x="91.0" y="373.0">scrapes /metrics</text></g>
+
+<path class="arrow " d="M90 389v35" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="1" y="428" width="180" height="62" rx="3"/>
+<text class="t" x="91.0" y="457.0">KEDA</text>
+<text class="s" x="91.0" y="475.0">average over 5 waiting?</text></g>
+
+<path class="arrow " d="M182 459C230 459 224 340 224 250" marker-end="url(#tip)"/><g class="step"><circle cx="222" cy="400" r="10"/><text x="222" y="404.5">2</text></g><text class="s note " x="226" y="478" text-anchor="middle">adds a</text><text class="s note " x="226" y="494" text-anchor="middle">replica</text>
+<g class="node ">
+<rect x="110" y="548" width="229" height="62" rx="3"/>
+<text class="t" x="224.5" y="577.0">Cluster autoscaler</text>
+<text class="s" x="224.5" y="595.0">no free GPU? add a node</text></g>
+
+<path class="arrow " d="M276 247v297" marker-end="url(#tip)"/><g class="step"><circle cx="276" cy="350" r="10"/><text x="276" y="354.5">3</text></g>
+<path class="arrow " d="M320 547V266" marker-end="url(#tip)"/><g class="step"><circle cx="320" cy="440" r="10"/><text x="320" y="444.5">4</text></g>
+<text class="s note " x="1" y="640" text-anchor="start">3: the new pod waits, as no GPU is free.</text>
+<text class="s note " x="1" y="659" text-anchor="start">4: a node is added, and the pod starts.</text>
+<text class="s note key" x="1" y="690" text-anchor="start">When the queue is quiet, pods leave.</text>
+</svg>
+
+<figcaption>Two autoscalers work together. KEDA decides how many copies of the model to run, and the cluster autoscaler finds each one a GPU.</figcaption>
+</figure>
+<p>The scaling rule itself is short:</p>
+<div class="code"><pre tabindex="0"><span></span><code><span class="nt">triggers</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prometheus</span>
+<span class="w">    </span><span class="nt">metricType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AverageValue</span>
+<span class="w">    </span><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">query</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum(vllm:num_requests_waiting)</span><span class="w">  </span><span class="c1"># labels trimmed</span>
+<span class="w">      </span><span class="nt">threshold</span><span class="p">:</span><span class="w"> </span><span class="s">"5"</span>
+</code></pre></div>
+</section>
+
+<section aria-labelledby="cold">
+<h2 id="cold">What a cold start is made of</h2>
+<p>Scaling from zero is the price of not paying for idle GPUs. The benchmark times the whole sequence, and records whether a new node had to be created first.</p>
+<ol class="sequence">
+<li>Create a GPU node and install its driver, if none is free</li>
+<li>Pull the vLLM image</li>
+<li>Download the model weights, unless they are cached</li>
+<li>Load the weights onto the GPU and set aside memory for requests in flight</li>
+<li>Pass the readiness check</li>
+<li>Stream the first token</li>
+</ol>
+</section>
+
+<section aria-labelledby="decisions">
+<h2 id="decisions">Decisions that shaped it</h2>
+<h3>Spot L4 GPUs</h3>
+<p>An L4 has 24 GB of memory, enough for models of around seven billion parameters in 16-bit, at a much lower hourly price than an A100 or H100. The GPU pool can shrink to zero nodes, which leaves only a small CPU pool to pay for when nothing is deployed.</p>
+<h3>Probes that allow for slow loading</h3>
+<p>A startup probe gives each pod up to 15 minutes to download and load its model before the health checks begin. Without it, Kubernetes would kill a pod that was only slow, then start it again from the beginning.</p>
+<h3>The chart refuses a broken setup</h3>
+<p>Caching the model on a disk that only one pod can use, while allowing two pods, would fail at the worst moment: when load is rising. The Helm chart rejects that combination when you install it, and says what to change.</p>
+<h3>Numbers come from code</h3>
+<p>Throughput, time to first token, cold start and cost per million tokens are all written into the README by a script that reads the raw results. Nothing in that table is typed by hand.</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<p>You need a Google Cloud project with L4 quota. GPU nodes cost money while they exist, so finish with the last line.</p>
+<div class="code"><pre tabindex="0"><span></span><code>make<span class="w"> </span>cluster-up<span class="w"> </span><span class="nv">PROJECT_ID</span><span class="o">=</span>my-project<span class="w"> </span><span class="nv">REGION</span><span class="o">=</span>europe-west4<span class="w"> </span><span class="nv">ZONE</span><span class="o">=</span>europe-west4-a
+make<span class="w"> </span>addons<span class="w">         </span><span class="c1"># Prometheus, Grafana and KEDA</span>
+make<span class="w"> </span>deploy<span class="w">         </span><span class="c1"># Qwen2.5-1.5B on one L4</span>
+make<span class="w"> </span>bench
+make<span class="w"> </span>cluster-down
+</code></pre></div>
+</section>
+<section aria-labelledby="status">
+<div class="section-head"><h2 id="status">What works today</h2><span class="meta">17 December 2026</span></div>
+<ul class="stages">
+<li class="done"><span>Done</span> Terraform for a GKE cluster with a spot L4 GPU pool that can shrink to zero nodes</li>
+<li class="done"><span>Done</span> A Helm chart for vLLM, with autoscaling, metrics and a Grafana dashboard</li>
+<li class="done"><span>Done</span> A load tester, a cold-start timer and a report generator</li>
+<li class="to-do"><span>To do</span> The first benchmark run on real GPUs. No numbers are published yet</li>
+</ul>
+</section>
+</article>
+<nav class="others" aria-label="Other projects">
+<h2>Other projects</h2>
+<ul class="rows">
+<li>
+<h3><a href="/projects/docflow-rs.html">docflow-rs</a></h3>
+<div>
+<p>Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.</p>
+<p class="meta">Ingest and the event log work. Model extraction is next.</p>
+</div>
+</li>
+
+<li>
+<h3><a href="/projects/rag-patterns.html">rag-patterns</a></h3>
+<div>
+<p>Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.</p>
+<p class="meta">Code, tests and AWS infrastructure are done. The first scored run is still to come.</p>
+</div>
+</li>
+
+</ul>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:kenneth.mensah62@gmail.com">kenneth.mensah62@gmail.com</a></p>
+</div>
+<ul class="footer-links">
+<li><a href="https://github.com/sikakente" rel="me">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/kennethmmensah/" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© Kenneth Mensah. London, rooted in Ghana.</p>
+</div>
+</footer>
+</body>
+</html>

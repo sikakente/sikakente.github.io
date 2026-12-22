@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>rag-patterns | Kenneth Mensah</title>
+<meta name="description" content="Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.">
+<link rel="canonical" href="https://kennethmensah.com/projects/rag-patterns.html">
+<meta property="og:url" content="https://kennethmensah.com/projects/rag-patterns.html">
+<meta property="og:site_name" content="Kenneth Mensah">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="rag-patterns | Kenneth Mensah">
+<meta property="og:description" content="Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.">
+<meta property="og:image" content="https://kennethmensah.com/assets/img/og-rag-patterns.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rag-patterns, by Kenneth Mensah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="symbol symbol-adinkrahene" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.8"/></g></svg><span>Kenneth Mensah</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="/writing.html">Writing</a></li>
+<li><a href="/projects.html" aria-current="true">Projects</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/cv.html">CV</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<article>
+<header class="page-head">
+<div>
+<p class="crumb"><a href="/projects.html">Projects</a></p>
+<h1>rag-patterns</h1>
+<p class="lead">Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.</p>
+<p class="actions"><a class="button" href="https://github.com/sikakente/rag-patterns">Code on GitHub</a> <span class="meta">Python, LangChain, LangGraph, AWS. MIT licence.</span></p>
+<p class="status"><a href="#status">Status</a>: Code, tests and AWS infrastructure are done. The first scored run is still to come.</p>
+</div>
+</header>
+<svg class="diagram-defs" width="0" height="0" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.500 1.500 8.500 5 1.500 8.500" fill="none" stroke="context-stroke" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>There are several ways to answer questions over your own documents, and it is hard to tell which one you need. Each has a different cost in model calls, and a fair comparison needs the same documents and the same questions.</p>
+<p>So I built three of them on one codebase, one set of documents and one evaluation harness. The aim is to see where each one wins, and what winning costs in tokens and time.</p>
+</section>
+
+<section aria-labelledby="approach">
+<h2 id="approach">The three patterns</h2>
+<figure class="wide-figure">
+<svg class="diagram wide" viewBox="0 0 760 500" role="img" aria-labelledby="rp-t rp-d">
+<title id="rp-t">Three RAG patterns compared</title>
+<desc id="rp-d">Simple RAG searches once, then a model answers: one model call. GraphRAG has a model name the entities in the question, walks two hops through a graph, then a model answers: two calls. Agentic RAG lets a model choose between answering and using a search or graph tool, in a loop: two to seven calls.</desc>
+<g class="node"><rect x="1" y="8" width="50" height="484" rx="3"/><text class="t" transform="translate(33 250) rotate(-90)">Question</text></g>
+<g class="node"><rect x="709" y="8" width="50" height="484" rx="3"/><text class="t" transform="translate(741 250) rotate(-90)">Answer</text></g>
+<path class="rule" d="M76 148h608M76 296h608"/>
+<text class="h" x="86" y="30">Simple RAG</text><text class="s note key" x="676" y="29" text-anchor="end">1 model call</text>
+<path class="arrow " d="M52 88h70" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="126" y="54" width="250" height="68" rx="3"/>
+<text class="t" x="251.0" y="86.0">Search once</text>
+<text class="s" x="251.0" y="104.0">BM25 for words, FAISS for meaning</text></g>
+
+<path class="arrow " d="M377 88h105" marker-end="url(#tip)"/>
+<g class="node call">
+<rect x="486" y="54" width="170" height="68" rx="14"/>
+<text class="t" x="571.0" y="86.0">Answer</text>
+<text class="s" x="571.0" y="104.0">from the best passages</text></g>
+
+<path class="arrow " d="M657 88h48" marker-end="url(#tip)"/>
+<text class="h" x="86" y="178">GraphRAG</text><text class="s note key" x="676" y="177" text-anchor="end">2 model calls</text>
+<path class="arrow " d="M52 236h40" marker-end="url(#tip)"/>
+<g class="node call">
+<rect x="96" y="202" width="160" height="68" rx="14"/>
+<text class="t" x="176.0" y="234.0">Name the entities</text>
+<text class="s" x="176.0" y="252.0">in the question</text></g>
+
+<path class="arrow " d="M257 236h34" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="295" y="202" width="152" height="68" rx="3"/>
+<text class="t" x="371.0" y="234.0">Walk two hops</text>
+<text class="s" x="371.0" y="252.0">through the graph</text></g>
+
+<path class="arrow " d="M448 236h34" marker-end="url(#tip)"/>
+<g class="node call">
+<rect x="486" y="202" width="170" height="68" rx="14"/>
+<text class="t" x="571.0" y="234.0">Answer</text>
+<text class="s" x="571.0" y="252.0">from facts and passages</text></g>
+
+<path class="arrow " d="M657 236h48" marker-end="url(#tip)"/>
+<text class="h" x="86" y="326">Agentic RAG</text><text class="s note key" x="676" y="325" text-anchor="end">2 to 7 model calls</text>
+<path class="arrow " d="M52 384h208" marker-end="url(#tip)"/>
+<g class="node call">
+<rect x="264" y="350" width="232" height="68" rx="14"/>
+<text class="t" x="380.0" y="382.0">Look up, or answer?</text>
+<text class="s" x="380.0" y="400.0">the agent decides at each step</text></g>
+
+<path class="arrow " d="M497 384h208" marker-end="url(#tip)"/>
+<path class="arrow " d="M330 419C322 432 322 438 328 448" marker-end="url(#tip)"/><path class="arrow " d="M432 450C438 438 438 432 430 422" marker-end="url(#tip)"/>
+<text class="s note " x="312" y="440" text-anchor="end">tool call</text><text class="s note " x="448" y="440" text-anchor="start">what it found</text>
+<g class="node ">
+<rect x="264" y="452" width="232" height="40" rx="3"/>
+<text class="t" x="380.0" y="478.5">Search, or follow the graph</text>
+</g>
+
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 900" role="img" aria-labelledby="rpn-t">
+<title id="rpn-t">Three RAG patterns: simple RAG makes one model call, GraphRAG two, and agentic RAG two to seven.</title>
+<text class="h" x="1" y="22">Simple RAG</text><text class="s note key" x="339" y="21" text-anchor="end">1 model call</text>
+<g class="node ">
+<rect x="40" y="40" width="260" height="68" rx="3"/>
+<text class="t" x="170.0" y="72.0">Search once</text>
+<text class="s" x="170.0" y="90.0">BM25 for words, FAISS for meaning</text></g>
+
+<path class="arrow " d="M170 109v29" marker-end="url(#tip)"/>
+<g class="node call">
+<rect x="70" y="142" width="200" height="68" rx="14"/>
+<text class="t" x="170.0" y="174.0">Answer</text>
+<text class="s" x="170.0" y="192.0">from the best passages</text></g>
+
+<path class="rule" d="M1 240h338"/>
+<text class="h" x="1" y="274">GraphRAG</text><text class="s note key" x="339" y="273" text-anchor="end">2 model calls</text>
+<g class="node call">
+<rect x="70" y="292" width="200" height="68" rx="14"/>
+<text class="t" x="170.0" y="324.0">Name the entities</text>
+<text class="s" x="170.0" y="342.0">in the question</text></g>
+
+<path class="arrow " d="M170 361v29" marker-end="url(#tip)"/>
+<g class="node ">
+<rect x="70" y="394" width="200" height="68" rx="3"/>
+<text class="t" x="170.0" y="426.0">Walk two hops</text>
+<text class="s" x="170.0" y="444.0">through the graph</text></g>
+
+<path class="arrow " d="M170 463v29" marker-end="url(#tip)"/>
+<g class="node call">
+<rect x="70" y="496" width="200" height="68" rx="14"/>
+<text class="t" x="170.0" y="528.0">Answer</text>
+<text class="s" x="170.0" y="546.0">from facts and passages</text></g>
+
+<path class="rule" d="M1 594h338"/>
+<text class="h" x="1" y="628">Agentic RAG</text><text class="s note key" x="339" y="627" text-anchor="end">2 to 7 model calls</text>
+<g class="node call">
+<rect x="50" y="646" width="240" height="68" rx="14"/>
+<text class="t" x="170.0" y="678.0">Look up, or answer?</text>
+<text class="s" x="170.0" y="696.0">the agent decides at each step</text></g>
+
+<path class="arrow " d="M122 715C108 738 108 750 120 770" marker-end="url(#tip)"/><path class="arrow " d="M218 774C232 750 232 738 220 719" marker-end="url(#tip)"/>
+<text class="s note " x="100" y="748" text-anchor="end">tool call</text><text class="s note " x="240" y="748" text-anchor="start">what it found</text>
+<g class="node ">
+<rect x="50" y="776" width="240" height="52" rx="3"/>
+<text class="t" x="170.0" y="808.5">Search, or follow the graph</text>
+</g>
+
+<text class="s note " x="170" y="862" text-anchor="middle">Every pattern starts from the same question.</text>
+</svg>
+
+<figcaption>Each green box is a call to a language model, which is where the time and money go.</figcaption>
+</figure>
+<p><strong>Simple RAG</strong> finds the passages most like the question and answers from them. It should suit questions whose answer sits in one place.</p>
+<p><strong>GraphRAG</strong> reads every document in advance and builds a graph of facts, each linked to the passage it came from. At question time it starts from the things the question mentions and walks outwards.</p>
+<p><strong>Agentic RAG</strong> gives a LangGraph agent two tools, search and the graph, and lets it decide what to look up next. A step limit forces a final answer, so the cost stays bounded.</p>
+</section>
+
+<section aria-labelledby="hard">
+<h2 id="hard">What makes a question hard</h2>
+<figure class="wide-figure">
+<svg class="diagram wide" viewBox="0 0 760 168" role="img" aria-labelledby="rh-t">
+<title id="rh-t">Two hops through the graph: Project Heron uses the vendor Cartolabs, whose contract renews on 30 June 2025.</title>
+<g class="node call">
+<rect x="1" y="56" width="168" height="58" rx="14"/>
+<text class="t" x="85.0" y="91.5">Project Heron</text>
+</g>
+
+<path class="arrow " d="M170 85h126" marker-end="url(#tip)"/><text class="s note " x="233" y="74" text-anchor="middle">uses vendor</text><text class="s note event" x="233" y="106" text-anchor="middle">project-heron.md</text>
+<g class="node ">
+<rect x="300" y="56" width="150" height="58" rx="3"/>
+<text class="t" x="375.0" y="91.5">Cartolabs</text>
+</g>
+
+<path class="arrow " d="M451 85h136" marker-end="url(#tip)"/><text class="s note " x="519" y="74" text-anchor="middle">contract renewal</text><text class="s note event" x="519" y="106" text-anchor="middle">vendors.md</text>
+<g class="node added">
+<rect x="591" y="56" width="168" height="58" rx="3"/>
+<text class="t" x="675.0" y="91.5">30 June 2025</text>
+</g>
+
+<path class="bracket" d="M170 32v-9h126v9M451 32v-9h136v9"/><text class="s note key" x="233" y="14" text-anchor="middle">hop 1</text><text class="s note key" x="519" y="14" text-anchor="middle">hop 2</text>
+<text class="s note " x="1" y="156" text-anchor="start">“When does the map vendor used by Heron renew?” No single document holds the whole answer.</text>
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 384" role="img" aria-labelledby="rhn-t">
+<title id="rhn-t">Two hops through the graph: Project Heron, then Cartolabs, then 30 June 2025.</title>
+<g class="node call">
+<rect x="1" y="1" width="180" height="54" rx="14"/>
+<text class="t" x="91.0" y="34.5">Project Heron</text>
+</g>
+
+<path class="arrow " d="M90 56v86" marker-end="url(#tip)"/><text class="s note key" x="104" y="82" text-anchor="start">hop 1</text><text class="s note " x="104" y="100" text-anchor="start">uses vendor</text><text class="s note event" x="104" y="118" text-anchor="start">project-heron.md</text>
+<g class="node ">
+<rect x="1" y="146" width="180" height="54" rx="3"/>
+<text class="t" x="91.0" y="179.5">Cartolabs</text>
+</g>
+
+<path class="arrow " d="M90 201v86" marker-end="url(#tip)"/><text class="s note key" x="104" y="227" text-anchor="start">hop 2</text><text class="s note " x="104" y="245" text-anchor="start">contract renewal</text><text class="s note event" x="104" y="263" text-anchor="start">vendors.md</text>
+<g class="node added">
+<rect x="1" y="291" width="180" height="54" rx="3"/>
+<text class="t" x="91.0" y="324.5">30 June 2025</text>
+</g>
+
+<text class="s note " x="1" y="374" text-anchor="start">No single document holds the whole answer.</text>
+</svg>
+
+</figure>
+<p>The second lookup depends on the answer to the first, and the question rarely shares words with the document that holds the final fact. Ten of the 24 test questions work like this. Eight need a single fact, and six need several facts added up or gathered together.</p>
+</section>
+
+<section aria-labelledby="decisions">
+<h2 id="decisions">Decisions that shaped it</h2>
+<h3>A fictional company</h3>
+<p>The documents describe Kestrel Freight, a logistics company that doesn’t exist. A model can’t answer from what it memorised in training, so every correct answer has to come from retrieval. A test checks that each expected answer is actually stated in the documents its question cites.</p>
+<h3>Nothing idles at a cost</h3>
+<p>The index is built once, stored in S3 as JSON and loaded when the Lambda starts. There is no vector or graph database running all day. Lambda, API Gateway and Bedrock all charge per request.</p>
+<h3>No pickled files</h3>
+<p>The vector index is rebuilt from plain JSON rather than unpickled from storage, because unpickling a file someone has tampered with can run their code.</p>
+<h3>Results can’t be typed in</h3>
+<p>The results table is written by a script from the raw output of a run. Runs against fake models are kept apart, and the script refuses to publish them.</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<p>The tests and a small evaluation run offline, with no AWS account.</p>
+<div class="code"><pre tabindex="0"><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[api,dev]"</span>
+pytest<span class="w"> </span>-q
+ragpat<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--pattern<span class="w"> </span>all<span class="w"> </span>--fake<span class="w"> </span>--limit<span class="w"> </span><span class="m">3</span>
+</code></pre></div>
+</section>
+<section aria-labelledby="status">
+<div class="section-head"><h2 id="status">What works today</h2><span class="meta">17 December 2026</span></div>
+<ul class="stages">
+<li class="done"><span>Done</span> All three patterns, with 40 tests that run offline against fake models</li>
+<li class="done"><span>Done</span> The evaluation harness: correctness, recall, tokens, cost and latency</li>
+<li class="done"><span>Done</span> Terraform for Lambda, API Gateway, S3 and least-privilege access to Bedrock</li>
+<li class="to-do"><span>To do</span> A scored run against real models. No results are published yet</li>
+</ul>
+</section>
+</article>
+<nav class="others" aria-label="Other projects">
+<h2>Other projects</h2>
+<ul class="rows">
+<li>
+<h3><a href="/projects/docflow-rs.html">docflow-rs</a></h3>
+<div>
+<p>Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.</p>
+<p class="meta">Ingest and the event log work. Model extraction is next.</p>
+</div>
+</li>
+
+<li>
+<h3><a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a></h3>
+<div>
+<p>Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
+<p class="meta">Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
+</div>
+</li>
+
+</ul>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:kenneth.mensah62@gmail.com">kenneth.mensah62@gmail.com</a></p>
+</div>
+<ul class="footer-links">
+<li><a href="https://github.com/sikakente" rel="me">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/kennethmmensah/" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© Kenneth Mensah. London, rooted in Ghana.</p>
+</div>
+</footer>
+</body>
+</html>

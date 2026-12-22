@@ -1,0 +1,74 @@
+{% import "diagrams/kit.html" as k %}
+{% macro patterns() %}
+<svg class="diagram wide" viewBox="0 0 760 500" role="img" aria-labelledby="rp-t rp-d">
+<title id="rp-t">Three RAG patterns compared</title>
+<desc id="rp-d">Simple RAG searches once, then a model answers: one model call. GraphRAG has a model name the entities in the question, walks two hops through a graph, then a model answers: two calls. Agentic RAG lets a model choose between answering and using a search or graph tool, in a loop: two to seven calls.</desc>
+<g class="node"><rect x="1" y="8" width="50" height="484" rx="3"/><text class="t" transform="translate(33 250) rotate(-90)">Question</text></g>
+<g class="node"><rect x="709" y="8" width="50" height="484" rx="3"/><text class="t" transform="translate(741 250) rotate(-90)">Answer</text></g>
+<path class="rule" d="M76 148h608M76 296h608"/>
+<text class="h" x="86" y="30">Simple RAG</text>{{ k.note(676, 29, "1 model call", "end", "key") }}
+{{ k.arrow("M52 88h70") }}
+{{ k.node(126, 54, 250, 68, "Search once", ["BM25 for words, FAISS for meaning"]) }}
+{{ k.arrow("M377 88h105") }}
+{{ k.node(486, 54, 170, 68, "Answer", ["from the best passages"], "call") }}
+{{ k.arrow("M657 88h48") }}
+<text class="h" x="86" y="178">GraphRAG</text>{{ k.note(676, 177, "2 model calls", "end", "key") }}
+{{ k.arrow("M52 236h40") }}
+{{ k.node(96, 202, 160, 68, "Name the entities", ["in the question"], "call") }}
+{{ k.arrow("M257 236h34") }}
+{{ k.node(295, 202, 152, 68, "Walk two hops", ["through the graph"]) }}
+{{ k.arrow("M448 236h34") }}
+{{ k.node(486, 202, 170, 68, "Answer", ["from facts and passages"], "call") }}
+{{ k.arrow("M657 236h48") }}
+<text class="h" x="86" y="326">Agentic RAG</text>{{ k.note(676, 325, "2 to 7 model calls", "end", "key") }}
+{{ k.arrow("M52 384h208") }}
+{{ k.node(264, 350, 232, 68, "Look up, or answer?", ["the agent decides at each step"], "call") }}
+{{ k.arrow("M497 384h208") }}
+{{ k.arrow("M330 419C322 432 322 438 328 448") }}{{ k.arrow("M432 450C438 438 438 432 430 422") }}
+{{ k.note(312, 440, "tool call", "end") }}{{ k.note(448, 440, "what it found", "start") }}
+{{ k.node(264, 452, 232, 40, "Search, or follow the graph") }}
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 900" role="img" aria-labelledby="rpn-t">
+<title id="rpn-t">Three RAG patterns: simple RAG makes one model call, GraphRAG two, and agentic RAG two to seven.</title>
+<text class="h" x="1" y="22">Simple RAG</text>{{ k.note(339, 21, "1 model call", "end", "key") }}
+{{ k.node(40, 40, 260, 68, "Search once", ["BM25 for words, FAISS for meaning"]) }}
+{{ k.arrow("M170 109v29") }}
+{{ k.node(70, 142, 200, 68, "Answer", ["from the best passages"], "call") }}
+<path class="rule" d="M1 240h338"/>
+<text class="h" x="1" y="274">GraphRAG</text>{{ k.note(339, 273, "2 model calls", "end", "key") }}
+{{ k.node(70, 292, 200, 68, "Name the entities", ["in the question"], "call") }}
+{{ k.arrow("M170 361v29") }}
+{{ k.node(70, 394, 200, 68, "Walk two hops", ["through the graph"]) }}
+{{ k.arrow("M170 463v29") }}
+{{ k.node(70, 496, 200, 68, "Answer", ["from facts and passages"], "call") }}
+<path class="rule" d="M1 594h338"/>
+<text class="h" x="1" y="628">Agentic RAG</text>{{ k.note(339, 627, "2 to 7 model calls", "end", "key") }}
+{{ k.node(50, 646, 240, 68, "Look up, or answer?", ["the agent decides at each step"], "call") }}
+{{ k.arrow("M122 715C108 738 108 750 120 770") }}{{ k.arrow("M218 774C232 750 232 738 220 719") }}
+{{ k.note(100, 748, "tool call", "end") }}{{ k.note(240, 748, "what it found", "start") }}
+{{ k.node(50, 776, 240, 52, "Search, or follow the graph") }}
+{{ k.note(170, 862, "Every pattern starts from the same question.", "middle") }}
+</svg>
+{% endmacro %}
+
+{% macro hops() %}
+<svg class="diagram wide" viewBox="0 0 760 168" role="img" aria-labelledby="rh-t">
+<title id="rh-t">Two hops through the graph: Project Heron uses the vendor Cartolabs, whose contract renews on 30 June 2025.</title>
+{{ k.node(1, 56, 168, 58, "Project Heron", [], "call") }}
+{{ k.arrow("M170 85h126") }}{{ k.note(233, 74, "uses vendor") }}{{ k.note(233, 106, "project-heron.md", "middle", "event") }}
+{{ k.node(300, 56, 150, 58, "Cartolabs") }}
+{{ k.arrow("M451 85h136") }}{{ k.note(519, 74, "contract renewal") }}{{ k.note(519, 106, "vendors.md", "middle", "event") }}
+{{ k.node(591, 56, 168, 58, "30 June 2025", [], "added") }}
+<path class="bracket" d="M170 32v-9h126v9M451 32v-9h136v9"/>{{ k.note(233, 14, "hop 1", "middle", "key") }}{{ k.note(519, 14, "hop 2", "middle", "key") }}
+{{ k.note(1, 156, "“When does the map vendor used by Heron renew?” No single document holds the whole answer.", "start") }}
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 384" role="img" aria-labelledby="rhn-t">
+<title id="rhn-t">Two hops through the graph: Project Heron, then Cartolabs, then 30 June 2025.</title>
+{{ k.node(1, 1, 180, 54, "Project Heron", [], "call") }}
+{{ k.arrow("M90 56v86") }}{{ k.note(104, 82, "hop 1", "start", "key") }}{{ k.note(104, 100, "uses vendor", "start") }}{{ k.note(104, 118, "project-heron.md", "start", "event") }}
+{{ k.node(1, 146, 180, 54, "Cartolabs") }}
+{{ k.arrow("M90 201v86") }}{{ k.note(104, 227, "hop 2", "start", "key") }}{{ k.note(104, 245, "contract renewal", "start") }}{{ k.note(104, 263, "vendors.md", "start", "event") }}
+{{ k.node(1, 291, 180, 54, "30 June 2025", [], "added") }}
+{{ k.note(1, 374, "No single document holds the whole answer.", "start") }}
+</svg>
+{% endmacro %}

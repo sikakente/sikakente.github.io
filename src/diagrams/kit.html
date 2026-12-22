@@ -1,0 +1,24 @@
+{# Building blocks for the project diagrams. Coordinates are SVG units.
+   Each diagram is drawn twice, wide and narrow; CSS shows the one that fits. #}
+{% macro defs() %}
+<svg class="diagram-defs" width="0" height="0" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.500 1.500 8.500 5 1.500 8.500" fill="none" stroke="context-stroke" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+{% endmacro %}
+
+{# A box with a serif title and up to two lines of detail. `kind` is any of:
+   planned (dashed), call (a model call, filled green), store, added. #}
+{% macro node(x, y, w, h, title, lines=[], kind="") %}
+<g class="node {{ kind }}">
+<rect x="{{ x }}" y="{{ y }}" width="{{ w }}" height="{{ h }}" rx="{{ 3 if 'call' not in kind else 14 }}"/>
+{% set top = y + h / 2 - (lines | length) * 8.5 + 6.5 %}
+<text class="t" x="{{ x + w / 2 }}" y="{{ top }}">{{ title }}</text>
+{% for line in lines %}<text class="s" x="{{ x + w / 2 }}" y="{{ top + 17 * loop.index + 1 }}">{{ line }}</text>{% endfor %}
+</g>
+{% endmacro %}
+
+{% macro arrow(d, kind="") %}<path class="arrow {{ kind }}" d="{{ d }}" marker-end="url(#tip)"/>{% endmacro %}
+
+{% macro note(x, y, text, anchor="middle", kind="") %}<text class="s note {{ kind }}" x="{{ x }}" y="{{ y }}" text-anchor="{{ anchor }}">{{ text }}</text>{% endmacro %}
+
+{% macro step(x, y, n) %}<g class="step"><circle cx="{{ x }}" cy="{{ y }}" r="10"/><text x="{{ x }}" y="{{ y + 4.5 }}">{{ n }}</text></g>{% endmacro %}

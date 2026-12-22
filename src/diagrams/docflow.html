@@ -1,0 +1,47 @@
+{% import "diagrams/kit.html" as k %}
+{% macro diagram(done) %}
+{% set later = {"ingest": "" if done.ingest else "planned", "extract": "" if done.extract else "planned", "workflow": "" if done.workflow else "planned"} %}
+<svg class="diagram wide" viewBox="0 0 760 392" role="img" aria-labelledby="df-t df-d">
+<title id="df-t">How a document moves through docflow-rs</title>
+<desc id="df-d">Ingest stores the file, then appends an event to the Postgres event log. Extract, reconcile and review follow, and each appends its own events to the same log. Status is worked out by replaying the log.</desc>
+<path class="bracket {{ later.workflow }}" d="M200 32v-9h360v9"/>
+{{ k.note(380, 14, "Restate checkpoints each of these steps and retries with backoff") }}
+{{ k.node(1, 44, 158, 82, "Ingest", ["check type and size,", "return an id"], later.ingest) }}
+{{ k.node(200, 44, 160, 82, "Extract", ["one pass of a vision-", "language model"], later.extract) }}
+{{ k.node(400, 44, 160, 82, "Reconcile", ["check the values", "against rules"], later.workflow) }}
+{{ k.node(600, 44, 159, 82, "Review", ["a person settles", "unsure fields"], later.workflow) }}
+{{ k.arrow("M160 85h36", later.extract) }}{{ k.arrow("M361 85h35", later.workflow) }}{{ k.arrow("M561 85h35", later.workflow) }}
+{{ k.arrow("M42 127v49", later.ingest) }}{{ k.step(42, 150, 1) }}
+{{ k.node(1, 180, 130, 58, "File store", ["keyed by SHA-256"], "store " ~ later.ingest) }}
+{{ k.arrow("M147 127v163", later.ingest) }}{{ k.step(147, 150, 2) }}
+{{ k.note(157, 214, "uploaded", "start", "event") }}
+{{ k.arrow("M280 127v163", later.extract) }}
+{{ k.note(290, 196, "classified", "start", "event") }}{{ k.note(290, 214, "field extracted", "start", "event") }}{{ k.note(290, 232, "extraction completed", "start", "event") }}
+{{ k.arrow("M480 127v163", later.workflow) }}
+{{ k.note(490, 205, "processing failed,", "start", "event") }}{{ k.note(490, 223, "if any step breaks", "start") }}
+{{ k.arrow("M680 127v163", later.workflow) }}
+{{ k.note(690, 214, "reviewed", "start", "event") }}
+<g class="log"><rect x="1" y="294" width="758" height="50" rx="3"/><text class="t" x="20" y="325">Event log in Postgres</text><text class="s" x="740" y="324" text-anchor="end">append-only: updates and deletes are rejected</text></g>
+{{ k.note(1, 376, "Status is never stored. It is worked out by replaying the log.", "start", "key") }}
+</svg>
+<svg class="diagram narrow" viewBox="0 0 340 640" role="img" aria-labelledby="dfn-t">
+<title id="dfn-t">How a document moves through docflow-rs: ingest, extract, reconcile and review each append events to one log.</title>
+<g class="log"><rect x="292" y="1" width="47" height="590" rx="3"/><text class="t" transform="translate(322 300) rotate(-90)" text-anchor="middle">Event log in Postgres, append-only</text></g>
+{{ k.node(1, 1, 172, 78, "Ingest", ["check type and size,", "return an id"], later.ingest) }}
+{{ k.arrow("M174 40h113", later.ingest) }}{{ k.step(192, 40, 2) }}{{ k.note(246, 32, "uploaded", "middle", "event") }}
+{{ k.arrow("M40 80v36", later.ingest) }}{{ k.step(40, 96, 1) }}
+{{ k.node(1, 120, 128, 58, "File store", ["keyed by SHA-256"], "store " ~ later.ingest) }}
+{{ k.arrow("M152 80v132", later.extract) }}
+{{ k.node(1, 216, 172, 78, "Extract", ["one pass of a vision-", "language model"], later.extract) }}
+{{ k.arrow("M174 268h113", later.extract) }}
+{{ k.note(230, 228, "classified", "middle", "event") }}{{ k.note(230, 244, "field extracted", "middle", "event") }}{{ k.note(230, 260, "completed", "middle", "event") }}
+{{ k.arrow("M87 295v43", later.workflow) }}
+{{ k.node(1, 342, 172, 78, "Reconcile", ["check the values", "against rules"], later.workflow) }}
+{{ k.arrow("M174 388h113", later.workflow) }}{{ k.note(230, 362, "processing", "middle", "event") }}{{ k.note(230, 378, "failed", "middle", "event") }}
+{{ k.arrow("M87 421v43", later.workflow) }}
+{{ k.node(1, 468, 172, 78, "Review", ["a person settles", "unsure fields"], later.workflow) }}
+{{ k.arrow("M174 508h113", later.workflow) }}{{ k.note(230, 498, "reviewed", "middle", "event") }}
+{{ k.note(1, 576, "Restate checkpoints extract and", "start") }}{{ k.note(1, 593, "reconcile, and retries them.", "start") }}
+{{ k.note(1, 628, "Status is worked out by replaying the log.", "start", "key") }}
+</svg>
+{% endmacro %}

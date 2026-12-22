@@ -1,0 +1,50 @@
+{% extends "templates/project.html" %}
+{% import "diagrams/rag.html" as d %}
+{% block case %}
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>There are several ways to answer questions over your own documents, and it is hard to tell which one you need. Each has a different cost in model calls, and a fair comparison needs the same documents and the same questions.</p>
+<p>So I built three of them on one codebase, one set of documents and one evaluation harness. The aim is to see where each one wins, and what winning costs in tokens and time.</p>
+</section>
+
+<section aria-labelledby="approach">
+<h2 id="approach">The three patterns</h2>
+<figure class="wide-figure">
+{{ d.patterns() }}
+<figcaption>Each green box is a call to a language model, which is where the time and money go.</figcaption>
+</figure>
+<p><strong>Simple RAG</strong> finds the passages most like the question and answers from them. It should suit questions whose answer sits in one place.</p>
+<p><strong>GraphRAG</strong> reads every document in advance and builds a graph of facts, each linked to the passage it came from. At question time it starts from the things the question mentions and walks outwards.</p>
+<p><strong>Agentic RAG</strong> gives a LangGraph agent two tools, search and the graph, and lets it decide what to look up next. A step limit forces a final answer, so the cost stays bounded.</p>
+</section>
+
+<section aria-labelledby="hard">
+<h2 id="hard">What makes a question hard</h2>
+<figure class="wide-figure">
+{{ d.hops() }}
+</figure>
+<p>The second lookup depends on the answer to the first, and the question rarely shares words with the document that holds the final fact. Ten of the 24 test questions work like this. Eight need a single fact, and six need several facts added up or gathered together.</p>
+</section>
+
+<section aria-labelledby="decisions">
+<h2 id="decisions">Decisions that shaped it</h2>
+<h3>A fictional company</h3>
+<p>The documents describe Kestrel Freight, a logistics company that doesn’t exist. A model can’t answer from what it memorised in training, so every correct answer has to come from retrieval. A test checks that each expected answer is actually stated in the documents its question cites.</p>
+<h3>Nothing idles at a cost</h3>
+<p>The index is built once, stored in S3 as JSON and loaded when the Lambda starts. There is no vector or graph database running all day. Lambda, API Gateway and Bedrock all charge per request.</p>
+<h3>No pickled files</h3>
+<p>The vector index is rebuilt from plain JSON rather than unpickled from storage, because unpickling a file someone has tampered with can run their code.</p>
+<h3>Results can’t be typed in</h3>
+<p>The results table is written by a script from the raw output of a run. Runs against fake models are kept apart, and the script refuses to publish them.</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<p>The tests and a small evaluation run offline, with no AWS account.</p>
+{% filter code("sh") %}
+pip install -e ".[api,dev]"
+pytest -q
+ragpat eval --pattern all --fake --limit 3
+{% endfilter %}
+</section>
+{% endblock %}
