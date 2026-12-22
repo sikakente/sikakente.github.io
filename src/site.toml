@@ -83,7 +83,7 @@ planned = [
 [[projects]]
 id = "docflow-rs"
 line = "Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from."
-status = "Ingest and the event log work. Model extraction is next."
+status = "Ingest and the event log work. Model extraction is in progress."
 as_of = "21 December 2026"
 stack = "Rust, axum, Postgres, S3"
 stages = [

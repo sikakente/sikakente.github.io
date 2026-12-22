@@ -25,7 +25,7 @@
 <div class="section-head"><h2 id="status">What works today</h2><span class="meta">{{ project.as_of }}</span></div>
 <ul class="stages">
 {% for stage in project.stages %}
-<li class="{{ 'done' if stage.done else 'to-do' }}"><span>{{ "Done" if stage.done else "To do" }}</span> {{ stage.text }}</li>
+<li class="{{ 'done' if stage.done else 'to-do' }}"><span>{{ "Done" if stage.done else "Not yet" }}</span> {{ stage.text }}</li>
 {% endfor %}
 </ul>
 {% block after_status %}{% endblock %}

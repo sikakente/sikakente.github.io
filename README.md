@@ -60,7 +60,9 @@ run `python build.py`. It appears on the About page.
 
 Edit those, not the HTML files in the root, which the build overwrites. When a
 docflow-rs stage ships, set `done = true` in `src/site.toml`: the status list
-updates and the box in the diagram turns from dashed to solid.
+updates and the box in the diagram turns from dashed to solid. Then update the
+`status` line there, and the sentences in `src/pages/projects/docflow-rs.html` that
+describe that stage as a plan.
 
 After changing the CV, or a project's name or description, remake the PDF and
 the social preview images:

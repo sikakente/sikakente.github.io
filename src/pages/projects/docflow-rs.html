@@ -16,7 +16,9 @@
 <figure class="wide-figure">
 {% set done = namespace(ingest=project.stages[0].done and project.stages[1].done, extract=project.stages[2].done, workflow=project.stages[3].done) %}
 {{ d.diagram(done) }}
-<figcaption>Solid boxes are built and tested. Dashed boxes are designed, and next to be built.</figcaption>
+{% if not (done.extract and done.workflow) %}
+<figcaption>Solid boxes are built and tested. Dashed boxes are designed but not finished yet.</figcaption>
+{% endif %}
 </figure>
 </section>
 

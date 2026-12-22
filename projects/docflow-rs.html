@@ -50,7 +50,7 @@
 <h1>docflow-rs</h1>
 <p class="lead">Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.</p>
 <p class="actions"><a class="button" href="https://github.com/sikakente/docflow-rs">Code on GitHub</a> <span class="meta">Rust, axum, Postgres, S3. MIT licence.</span></p>
-<p class="status"><a href="#status">Status</a>: Ingest and the event log work. Model extraction is next.</p>
+<p class="status"><a href="#status">Status</a>: Ingest and the event log work. Model extraction is in progress.</p>
 </div>
 </header>
 <svg class="diagram-defs" width="0" height="0" aria-hidden="true"><defs>
@@ -151,7 +151,7 @@
 <text class="s note key" x="1" y="628" text-anchor="start">Status is worked out by replaying the log.</text>
 </svg>
 
-<figcaption>Solid boxes are built and tested. Dashed boxes are designed, and next to be built.</figcaption>
+<figcaption>Solid boxes are built and tested. Dashed boxes are designed but not finished yet.</figcaption>
 </figure>
 </section>
 
@@ -206,9 +206,9 @@ curl<span class="w"> </span>localhost:8080/documents/&lt;id&gt;
 <ul class="stages">
 <li class="done"><span>Done</span> Upload a PNG, JPEG or PDF, checked by its actual bytes and stored by its hash</li>
 <li class="done"><span>Done</span> An append-only event log in Postgres, with each document’s state worked out from it</li>
-<li class="to-do"><span>To do</span> Classification and field extraction with a vision-language model</li>
-<li class="to-do"><span>To do</span> Durable processing, reconciliation rules and human review</li>
-<li class="to-do"><span>To do</span> An evaluation harness on public datasets, and tracing</li>
+<li class="to-do"><span>Not yet</span> Classification and field extraction with a vision-language model</li>
+<li class="to-do"><span>Not yet</span> Durable processing, reconciliation rules and human review</li>
+<li class="to-do"><span>Not yet</span> An evaluation harness on public datasets, and tracing</li>
 </ul>
 <p>The code is developed against public datasets and synthetic documents marked as specimens. It contains no real personal data. The reasoning behind each choice is written up in the <a href="https://github.com/sikakente/docflow-rs/tree/main/docs/adr">decision records</a>, and the <a href="https://github.com/sikakente/docflow-rs/blob/main/docs/roadmap.md">roadmap</a> lists what comes next.</p>
 </section>

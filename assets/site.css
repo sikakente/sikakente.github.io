@@ -250,7 +250,7 @@ section > p + p, section > h2 + p, .prose p { margin-top: .9rem; }
 .diagram .step text { fill: var(--ink); font-weight: 600; font-size: 12px; text-anchor: middle; }
 
 .stages { margin-top: 1.1rem; border-top: 1px solid var(--rule); }
-.stages li { display: grid; grid-template-columns: 4rem 1fr; padding-block: .7rem; border-bottom: 1px solid var(--rule-soft); }
+.stages li { display: grid; grid-template-columns: 4.5rem 1fr; padding-block: .7rem; border-bottom: 1px solid var(--rule-soft); }
 .stages span { font-size: .875rem; font-weight: 600; line-height: 1.9; }
 .stages .done { color: var(--ink); }
 .stages .done span { color: var(--green); }
