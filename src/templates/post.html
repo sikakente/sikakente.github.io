@@ -1,0 +1,43 @@
+{% extends "templates/base.html" %}
+{% block title %}{{ post.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ post.summary or post.title }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block body_class %}post{% endblock %}
+{% block head %}
+<meta property="article:published_time" content="{{ post.date }}">
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.title,
+  "datePublished": post.date | string,
+  "description": post.summary or post.title,
+  "url": page_url,
+  "author": {"@type": "Person", "name": site.name, "url": site.url ~ "/"},
+} | tojson }}</script>
+{% endblock %}
+{% block main %}
+<article>
+<header class="page-head">
+<div>
+<p class="crumb"><a href="/writing.html#{{ post.topic.id }}">{{ post.topic.title }}</a></p>
+<h1 class="long">{{ post.title }}</h1>
+<p class="meta"><time datetime="{{ post.date }}">{{ post.date | day }}</time>, {{ post.minutes }} minute read</p>
+</div>
+</header>
+<div class="prose">
+{{ post.html }}
+</div>
+</article>
+{% set others = posts | rejectattr("slug", "equalto", post.slug) | list %}
+{% if others %}
+<section aria-labelledby="more">
+<h2 id="more">More writing</h2>
+<ul class="rows posts">
+{% import "templates/macros.html" as m %}
+{% for other in others[:3] %}
+{{ m.post_row(other) }}
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% endblock %}

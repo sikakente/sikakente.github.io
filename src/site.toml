@@ -1,0 +1,121 @@
+# Details used on more than one page. Run python build.py after editing.
+
+[site]
+url = "https://kennethmensah.com"
+name = "Kenneth Mensah"
+description = "Senior software engineer in London, building applied AI and the secure platforms it runs on."
+email = "kenneth.mensah62@gmail.com"
+github = "https://github.com/sikakente"
+linkedin = "https://www.linkedin.com/in/kennethmmensah/"
+cv_pdf = "/kenneth-mensah-cv.pdf"
+
+[[nav]]
+label = "Writing"
+path = "writing.html"
+[[nav]]
+label = "Projects"
+path = "projects.html"
+[[nav]]
+label = "About"
+path = "about.html"
+[[nav]]
+label = "CV"
+path = "cv.html"
+
+# The writing page is a contents page. When a post is published, delete its
+# line from `planned`; the post then appears under its topic with a link.
+
+[[topics]]
+id = "ai-infra"
+title = "AI infrastructure and security"
+description = "Serving models yourself, and keeping secrets, data and clusters safe while you do."
+planned = [
+  "Terraform planning controls",
+  "Terraform plan analysis with AI",
+  "How to build a PCI DSS environment for card data",
+  "Creating a private certificate authority for an organisation",
+  "Migrating to Argo CD",
+]
+
+[[topics]]
+id = "applied-ai"
+title = "Applied AI in finance"
+description = "Using LLMs in a regulated business: what they are good for, what they cost, and how to watch them."
+planned = [
+  "Why do businesses care about AI?",
+  "Managing AI cost",
+  "Dashboards in the age of AI",
+  "Observability in agents",
+  "Are MCPs still worth it?",
+  "Creative uses of AI",
+]
+
+[[topics]]
+id = "craft"
+title = "System design, told as stories"
+description = "Making systems faster and old code easier to change, explained through everyday life."
+planned = [
+  "Performance optimisation",
+  "Profiling",
+  "Parallelisation",
+  "Reporting",
+  "AI in legacy code",
+  "Spec-driven development in legacy code",
+  "Code modernisation with AI",
+  "Should you rewrite to Rust now that you have AI?",
+]
+
+[[topics]]
+id = "how-ai-works"
+title = "How AI works"
+description = "The building blocks of modern AI, explained with everyday analogies."
+planned = [
+  "Attention in LLMs",
+  "Quantisation",
+  "Embedding models",
+  "Vector databases",
+]
+
+# Projects, newest first. `status` is one honest sentence, shown everywhere the
+# project appears. `stages` drives the "What works today" list on the project
+# page; in docflow-rs it also turns boxes in the diagram from dashed to solid.
+
+[[projects]]
+id = "docflow-rs"
+line = "Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from."
+status = "Ingest and the event log work. Model extraction is next."
+as_of = "21 December 2026"
+stack = "Rust, axum, Postgres, S3"
+stages = [
+  { id = "ingest", done = true, text = "Upload a PNG, JPEG or PDF, checked by its actual bytes and stored by its hash" },
+  { id = "log", done = true, text = "An append-only event log in Postgres, with each document’s state worked out from it" },
+  { id = "extract", done = false, text = "Classification and field extraction with a vision-language model" },
+  { id = "workflow", done = false, text = "Durable processing, reconciliation rules and human review" },
+  { id = "evals", done = false, text = "An evaluation harness on public datasets, and tracing" },
+]
+
+[[projects]]
+id = "rag-patterns"
+line = "Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions."
+status = "Code, tests and AWS infrastructure are done. The first scored run is still to come."
+as_of = "17 December 2026"
+stack = "Python, LangChain, LangGraph, AWS"
+stages = [
+  { id = "patterns", done = true, text = "All three patterns, with 40 tests that run offline against fake models" },
+  { id = "harness", done = true, text = "The evaluation harness: correctness, recall, tokens, cost and latency" },
+  { id = "infra", done = true, text = "Terraform for Lambda, API Gateway, S3 and least-privilege access to Bedrock" },
+  { id = "results", done = false, text = "A scored run against real models. No results are published yet" },
+]
+
+[[projects]]
+id = "vllm-on-k8s"
+line = "Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue."
+status = "Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet."
+as_of = "17 December 2026"
+stack = "vLLM, GKE, Helm, KEDA, Terraform"
+stages = [
+  { id = "cluster", done = true, text = "Terraform for a GKE cluster with a spot L4 GPU pool that can shrink to zero nodes" },
+  { id = "chart", done = true, text = "A Helm chart for vLLM, with autoscaling, metrics and a Grafana dashboard" },
+  { id = "bench", done = true, text = "A load tester, a cold-start timer and a report generator" },
+  { id = "results", done = false, text = "The first benchmark run on real GPUs. No numbers are published yet" },
+]

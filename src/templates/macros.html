@@ -1,0 +1,30 @@
+{% import "templates/symbols.html" as adinkra %}
+
+{# The symbol beside a page title, with its Akan name and meaning. #}
+{% macro emblem(symbol, name, meaning) %}
+<figure class="emblem">
+{{ adinkra.symbol(symbol, 88) }}
+<figcaption><i lang="ak">{{ name }}</i><br>{{ meaning }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro post_row(post, heading="h3") %}
+<li>
+<time datetime="{{ post.date }}">{{ post.date | day }}</time>
+<div>
+<{{ heading }}><a href="{{ post.url }}">{{ post.title }}</a></{{ heading }}>
+{% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+<p class="meta">{% if post.external %}Published on LinkedIn{% else %}{{ post.minutes }} minute read{% endif %}</p>
+</div>
+</li>
+{% endmacro %}
+
+{% macro project_row(project, heading="h3") %}
+<li>
+<{{ heading }}><a href="/projects/{{ project.id }}.html">{{ project.id }}</a></{{ heading }}>
+<div>
+<p>{{ project.line }}</p>
+<p class="meta">{{ project.status }}</p>
+</div>
+</li>
+{% endmacro %}

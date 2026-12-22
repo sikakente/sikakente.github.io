@@ -1,0 +1,43 @@
+{% extends "templates/base.html" %}
+{% import "diagrams/kit.html" as kit %}
+{% set id = path.split("/")[1] | replace(".html", "") %}
+{% set project = projects | selectattr("id", "equalto", id) | first %}
+{% block title %}{{ project.id }} | {{ site.name }}{% endblock %}
+{% block description %}{{ project.line }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}og-{{ project.id }}{% endblock %}
+{% block og_alt %}{{ project.id }}, by Kenneth Mensah{% endblock %}
+{% block body_class %}case{% endblock %}
+{% block main %}
+<article>
+<header class="page-head">
+<div>
+<p class="crumb"><a href="/projects.html">Projects</a></p>
+<h1>{{ project.id }}</h1>
+<p class="lead">{{ project.line }}</p>
+<p class="actions"><a class="button" href="{{ site.github }}/{{ project.id }}">Code on GitHub</a> <span class="meta">{{ project.stack }}. MIT licence.</span></p>
+<p class="status"><a href="#status">Status</a>: {{ project.status }}</p>
+</div>
+</header>
+{{ kit.defs() }}
+{% block case %}{% endblock %}
+<section aria-labelledby="status">
+<div class="section-head"><h2 id="status">What works today</h2><span class="meta">{{ project.as_of }}</span></div>
+<ul class="stages">
+{% for stage in project.stages %}
+<li class="{{ 'done' if stage.done else 'to-do' }}"><span>{{ "Done" if stage.done else "To do" }}</span> {{ stage.text }}</li>
+{% endfor %}
+</ul>
+{% block after_status %}{% endblock %}
+</section>
+</article>
+<nav class="others" aria-label="Other projects">
+<h2>Other projects</h2>
+<ul class="rows">
+{% import "templates/macros.html" as m %}
+{% for other in projects if other.id != project.id %}
+{{ m.project_row(other) }}
+{% endfor %}
+</ul>
+</nav>
+{% endblock %}

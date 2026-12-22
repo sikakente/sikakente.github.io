@@ -1,0 +1,28 @@
+{% import "templates/symbols.html" as adinkra %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body { width: 1200px; height: 630px; display: flex; flex-direction: column; overflow: hidden; }
+.kente { height: 45px; flex: none; }
+.card { flex: 1; display: grid; grid-template-columns: 1fr 250px; gap: 60px; align-items: center; padding: 0 80px; }
+h1 { font-size: 112px; }
+p { margin-top: 28px; color: var(--ink-soft); font-size: 34px; line-height: 1.42; text-wrap: balance; }
+p.by { margin-top: 36px; color: var(--green); font-size: 28px; font-weight: 500; }
+.symbol { width: 250px; height: 250px; color: var(--green); }
+</style>
+</head>
+<body>
+<div class="card">
+<div>
+<h1>{{ project.id if project else site.name }}</h1>
+<p>{{ project.line if project else "I build applied AI, and the secure platforms it runs on." }}</p>
+<p class="by">{{ "Kenneth Mensah, kennethmensah.com" if project else "kennethmensah.com" }}</p>
+</div>
+{{ adinkra.symbol("ananse-ntontan" if project else "adinkrahene", 250) }}
+</div>
+<div class="kente"></div>
+</body>
+</html>

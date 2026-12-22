@@ -1,0 +1,68 @@
+{% import "templates/symbols.html" as adinkra %}
+{% set page_url = site.url ~ "/" ~ ("" if path == "index.html" else path) %}
+{% set section = path.split("/")[0] | replace(".html", "") %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+{% block canonical %}
+<link rel="canonical" href="{{ page_url }}">
+<meta property="og:url" content="{{ page_url }}">
+{% endblock %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/{% block og_image %}og{% endblock %}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{% block og_alt %}Kenneth Mensah. Applied AI, and the secure platforms it runs on.{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}: writing" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{{ section }}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kente" aria-hidden="true"></div>
+<header class="site-header wrap">
+<a class="brand" href="/"{% if path == "index.html" %} aria-current="page"{% endif %}>{{ adinkra.symbol("adinkrahene", 24) }}<span>{{ site.name }}</span></a>
+<nav aria-label="Main">
+<ul>
+{% for item in nav %}
+<li><a href="/{{ item.path }}"{% if item.path == path %} aria-current="page"{% elif item.path == section ~ ".html" %} aria-current="true"{% endif %}>{{ item.label }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+<div class="kente kente-wide" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="footer-lead">Say hello</p>
+<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+</div>
+<ul class="footer-links">
+<li><a href="{{ site.github }}" rel="me">GitHub</a></li>
+<li><a href="{{ site.linkedin }}" rel="me">LinkedIn</a></li>
+<li><a href="/feed.xml">RSS feed</a></li>
+</ul>
+<p class="footer-note">© {{ site.name }}. London, rooted in Ghana.</p>
+</div>
+</footer>
+</body>
+</html>
