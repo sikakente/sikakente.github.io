@@ -1,9 +1,9 @@
 {% extends "templates/base.html" %}
 {% block title %}CV | {{ site.name }}{% endblock %}
-{% block description %}CV of Kenneth Mensah, senior software engineer in London: applied AI, AI infrastructure and security at Rothesay, Duffel and Bank of America.{% endblock %}
-{% macro job(company, dates, role) %}
+{% block description %}CV of Kenneth Mensah, senior software engineer in London, UK: applied AI, AI infrastructure and security at Rothesay Life, Duffel Technology and Bank of America Merrill Lynch.{% endblock %}
+{% macro job(company, dates, role, place="") %}
 <article class="job">
-<header><h3>{{ company }}</h3><p class="dates">{{ dates }}</p><p class="role">{{ role }}</p></header>
+<header><h3>{{ company }}{% if place %} <span>{{ place }}</span>{% endif %}</h3><p class="dates">{{ dates }}</p><p class="role">{{ role }}</p></header>
 <ul>
 {{ caller() }}
 </ul>
@@ -14,7 +14,7 @@
 <div>
 <h1>Kenneth Mensah</h1>
 <p class="lead">Senior software engineer: applied AI, AI infrastructure and security</p>
-<p class="contact"><span>London</span> <a href="mailto:{{ site.email }}">{{ site.email }}</a> <a href="{{ site.linkedin }}">linkedin.com/in/kennethmmensah</a> <a href="{{ site.github }}">github.com/sikakente</a> <a class="print-only" href="{{ site.url }}">kennethmensah.com</a></p>
+<p class="contact"><span>London, UK</span> <a href="mailto:{{ site.email }}">{{ site.email }}</a> <a href="{{ site.linkedin }}">linkedin.com/in/kennethmmensah</a> <a href="{{ site.github }}">github.com/sikakente</a> <a class="print-only" href="{{ site.url }}">kennethmensah.com</a></p>
 </div>
 <a class="button no-print" href="{{ site.cv_pdf }}">Download PDF</a>
 </header>
@@ -35,7 +35,7 @@
 
 <section aria-labelledby="experience">
 <h2 id="experience">Experience</h2>
-{% call job("Rothesay", "Oct 2023 to present", "Senior Software Engineer") %}
+{% call job("Rothesay Life Plc", "Oct 2023 to present", "Senior Software Engineer", "London, UK") %}
 <li>Forward-deployed with actuarial, pricing and operations teams on the systems behind £4bn+ a year in pension payments to about 1M policyholders.</li>
 <li>Built an LLM document-processing pipeline that answers policyholder queries and handles death notifications.</li>
 <li>Built AI code review, and AI-agent skills that triage secret-scanning findings and codify testing practice.</li>
@@ -45,22 +45,22 @@
 <li>Rolled out secret scanning across 150+ repositories as security champion.</li>
 <li>Kept an £8.5bn pension buy-in, the Rothesay Radius launch and a business separation on track.</li>
 {% endcall %}
-{% call job("Duffel", "Nov 2021 to Jun 2023", "Senior Software Engineer, backend then SRE") %}
+{% call job("Duffel Technology Ltd", "Nov 2021 to Jun 2023", "Senior Software Engineer, backend then SRE", "London, UK") %}
 <li>Built the GKE infrastructure behind PCI DSS Level 1, isolating card-data traffic with network policies.</li>
 <li>Moved delivery to multi-cluster GitOps with Argo CD, Atlantis and Terraform; contributed to the open-source pgbouncer exporter (Go).</li>
 <li>Built the Spirit Airlines integration (85 destinations) and led Hawaiian Airlines (16 gateway cities) in Elixir and Phoenix; cut route validation errors by 25%.</li>
 {% endcall %}
-{% call job("Bank of America Merrill Lynch", "Jul 2017 to Nov 2021", "AVP, Software Engineer II (London, from Jun 2020), previously Technology Analyst (Chester)") %}
+{% call job("Bank of America Merrill Lynch", "Jul 2017 to Nov 2021", "AVP, Software Engineer II (London, from Jun 2020), previously Technology Analyst (Chester)", "Chester and London, UK") %}
 <li>Tech lead for the EMEA team (four engineers, including me), and lead for about ten engineers in India.</li>
 <li>With my team, created orchestration and remediation workflows, including patching for 70,000+ servers, that cut mean time to resolution (MTTR) for server issues by 20%.</li>
 <li>Built the dashboard that made those workflows visible and observable across the bank’s infrastructure.</li>
 <li>Built a website where admins could run workflows on demand, in Python, TypeScript and React.</li>
 <li>Built end-of-day trade reporting and reconciliation, and finance oversight services with load times cut by 50%.</li>
 {% endcall %}
-{% call job("Earlier", "Until 2017", "Ashesi University, Bank of America, Progressive Insurance, African Regent Hotel") %}
+{% call job("Earlier", "Until 2017", "Ashesi University, Bank of America Merrill Lynch, Progressive Insurance, African Regent Hotel") %}
 <li>Faculty intern at Ashesi, teaching algorithms and data structures to 60 students; technical mentor to two IoT student teams.</li>
-<li>Summer analyst at Bank of America (2016).</li>
-<li>Data analyst consultant for Progressive Insurance in Ohio, through the College of Wooster’s Applied Methods and Research Experience (AMRE) programme (2015).</li>
+<li>Summer analyst at Bank of America Merrill Lynch in Chester, UK (2016).</li>
+<li>Data analyst consultant for Progressive Insurance in Ohio, USA, through the College of Wooster’s Applied Methods and Research Experience (AMRE) programme (2015).</li>
 <li>Before that, IT at the African Regent Hotel, Accra.</li>
 {% endcall %}
 </section>
@@ -79,7 +79,7 @@
 <dl class="cv-facts">
 <div><dt>Degree</dt><dd>BSc Management Information Systems, Ashesi University, Ghana. Summa cum laude, GPA 3.97</dd></div>
 <div><dt>Certification</dt><dd>AWS Certified Developer</dd></div>
-<div><dt>Speaking</dt><dd>DevCon, Bank of America’s first tech conference</dd></div>
+<div><dt>Speaking</dt><dd>DevCon, Bank of America Merrill Lynch’s first tech conference</dd></div>
 <div><dt>Volunteering</dt><dd>CogX, Chester Coding Club, Canal &amp; River Trust, Magic Breakfast</dd></div>
 </dl>
 </section>

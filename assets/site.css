@@ -186,7 +186,7 @@ section > p + p, section > h2 + p, .prose p { margin-top: .9rem; }
 .status { color: var(--ink); font-size: .9375rem; line-height: 1.55; background-position: 0 .48em; }
 .page-head .status { margin-top: 1.25rem; }
 .employer { margin-top: 2.25rem; }
-.employer span { margin-left: .4rem; color: var(--muted); font: .9375rem var(--sans); }
+.employer span, .job h3 span { margin-left: .4rem; color: var(--muted); font: .9375rem var(--sans); }
 .employer + .rows { margin-top: .75rem; }
 
 .feature { margin-top: -.5rem; padding-block: 1.5rem 1.75rem; border-block: 1px solid var(--rule); }
@@ -358,6 +358,7 @@ dt { color: var(--ink); font-weight: 600; }
   .emblem figcaption { margin: 0; }
   .hero-title { gap: 1rem; }
   .hero-title .symbol { width: 72px; height: 72px; }
+  .employer span, .job h3 span { display: block; margin-left: 0; }
   .hero-title:has(.ringed) { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .ringed { width: 8rem; height: 8rem; margin-top: .5rem; }
   .hero-title h1 { font-size: clamp(2.35rem, 11.5vw, 3.5rem); }
