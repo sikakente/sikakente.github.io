@@ -1,7 +1,12 @@
 {% extends "templates/base.html" %}
 {% import "templates/macros.html" as m %}
+{% import "diagrams/explainers.html" as explain %}
 {% block title %}Projects | {{ site.name }}{% endblock %}
 {% block description %}Open-source AI systems by Kenneth Mensah, and the work he has shipped in the UK at Rothesay Life, Duffel Technology and Bank of America Merrill Lynch.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ "/assets/explainers.css" | asset }}">
+<script type="module" src="{{ "/assets/explainers.js" | asset }}"></script>
+{% endblock %}
 {% block main %}
 <header class="page-head">
 <div>
@@ -18,6 +23,7 @@
 <li>
 <h3><a href="/projects/{{ project.id }}.html">{{ project.id }}</a></h3>
 <p>{{ project.line }}</p>
+{{ explain.explainer(project) }}
 <p class="meta">{{ project.stack }}</p>
 <p class="status">{{ project.status }}</p>
 </li>

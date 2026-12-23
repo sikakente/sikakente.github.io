@@ -54,6 +54,12 @@ Stops are listed in `src/pages/about.html`. Each one names a drawing from
 `src/diagrams/scenes.html`. The map itself, with one position per stop for wide
 and narrow screens, is in `src/diagrams/route.html`.
 
+## Change a project's animated diagram
+
+The captions and the description for screen readers are `steps` and `picture` in
+`src/site.toml`. The drawings are in `src/diagrams/explainers.html`, and their
+timing is in `assets/explainers.css`.
+
 ## Change something else
 
 | What | Where |

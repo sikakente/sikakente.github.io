@@ -50,20 +50,22 @@
 <h3>The file is stored before the event</h3>
 <p>An upload goes to object storage first, under its SHA-256 hash, and only then into the log. An event can therefore never point at a missing file. If the second step fails, the worst case is an unused file, and the next upload of the same bytes reuses it.</p>
 <h3>One model pass, not three systems</h3>
-<p>The plan is to send the page image to a vision-language model once, with a JSON schema for the answer, rather than chain a classifier, an OCR service and a set of formatters. The schema is generated from the Rust types, so the prompt and the code can’t drift apart.</p>
+<p>The page image goes to a vision-language model once, with a JSON schema for the answer, rather than to a classifier, then an OCR service, then a set of formatters. The schema is generated from the Rust types, so the prompt and the code can’t drift apart.</p>
 <h3>Confidence has to be earned</h3>
-<p>A model’s own confidence score is not well calibrated. The evaluation harness will measure accuracy for each field on public datasets, and the threshold for skipping human review will come from that data.</p>
+<p>A model’s own confidence score is not well calibrated. The evaluation harness measures accuracy for each field on labelled pages, and shows which threshold for skipping human review the data supports. Until a real model has been scored, that threshold is a cautious 90%.</p>
 <h3>The core does no input or output</h3>
 <p>The domain rules live in a crate that never touches the network or the disk. Storage sits behind traits with in-memory stand-ins, so most tests need no Docker. A separate CI job runs the storage tests against real Postgres and object storage.</p>
 </section>
 
 <section aria-labelledby="try">
 <h2 id="try">Try it</h2>
-<p>With Rust and Docker installed, this starts the stack, uploads a file and reads its state back.</p>
+<p>With Rust and Docker installed, this starts the stack, uploads a file and reads its state back. The worker also needs a vision model to talk to; the README explains how to point it at one.</p>
 {% filter code("sh") %}
-make env    # writes .env with generated local passwords
-make up     # starts Postgres and object storage
-make run    # starts the API on localhost:8080
+make env       # writes .env with generated local passwords
+make up        # starts Postgres, object storage and Restate
+make run       # starts the API on localhost:8080
+make worker    # in another terminal: starts the worker
+make register  # tells Restate where the worker is
 
 curl -F file=@receipt.png localhost:8080/documents
 curl localhost:8080/documents/<id>

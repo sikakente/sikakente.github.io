@@ -1,0 +1,90 @@
+{# One animated diagram per open-source project, for the projects page. Each is
+   500 by 262 and makes sense when still; assets/explainers.css plays it in
+   three acts, in step with the three captions. Classes d1, d2 and so on set
+   when a part starts, in quarter seconds. #}
+{% import "diagrams/scenes.html" as art %}
+
+{% macro explainer(project) %}
+<figure class="explainer" data-explainer>
+<svg class="scene" viewBox="0 0 500 262" role="img" aria-label="{{ project.picture }}">
+{% if project.id == "docflow-rs" %}{{ docflow() }}{% elif project.id == "rag-patterns" %}{{ rag() }}{% elif project.id == "vllm-on-k8s" %}{{ vllm() }}{% endif %}
+</svg>
+<figcaption><ol>
+{% for step in project.steps %}
+<li class="act act-{{ loop.index }}"><strong>{{ step.title }}</strong> {{ step.text }}</li>
+{% endfor %}
+</ol></figcaption>
+</figure>
+{% endmacro %}
+
+{% macro tick(x, y, r=11) %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="#1f6b4a"/><path fill="none" stroke="#fffcf5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="m{{ x - 5 }} {{ y }} 4 4 7-8"/>{% endmacro %}
+
+{% macro docflow() %}
+<path fill="#eadcbe" d="M0 0h500v262H0z"/>
+<g class="fall d0"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M28 14h118v166l-9.800-8-9.800 8-9.800-8-9.900 8-9.800-8-9.800 8-9.900-8-9.800 8-9.800-8-9.800 8-9.900-8-9.900 8z"/>
+<path stroke="#1b1a17" stroke-width="6" d="M58 32h58"/><path stroke="#a99f8b" stroke-width="4" d="M42 56h50M42 82h46M116 82h16M42 98h36M116 98h16M42 114h52M116 114h16"/><path stroke="#1b1a17" stroke-width="5" d="M42 144h34M104 144h28"/><path stroke="#d8cfbc" stroke-width="2" d="M40 128h94"/></g>
+<g fill="none" stroke-width="3"><rect class="pop d6" x="36" y="46" width="62" height="20" rx="3" stroke="#a11c26"/><rect class="pop d8" x="36" y="133" width="102" height="22" rx="3" stroke="#1f6b4a"/></g>
+<rect class="scan d3" x="20" y="164" width="134" height="6" rx="3" fill="#e0a800"/>
+<path class="draw d9" pathLength="1" fill="none" stroke="#a11c26" stroke-width="3" d="M99 56C160 56 160 46 214 46"/><path class="draw d10" pathLength="1" fill="none" stroke="#1f6b4a" stroke-width="3" d="M139 144C180 144 170 130 214 130"/>
+<g class="pop d11"><rect x="214" y="20" width="150" height="54" rx="6" fill="#fffcf5" stroke="#a11c26" stroke-width="2.500"/><text class="name" x="226" y="43">Date</text><text x="226" y="63">42% sure</text></g>
+<g class="pop d12"><rect x="214" y="104" width="150" height="54" rx="6" fill="#fffcf5" stroke="#1f6b4a" stroke-width="2.500"/><text class="name" x="226" y="127">Total</text><text x="226" y="147">97% sure</text></g>
+<g class="pop d13">{{ tick(340, 131, 13) }}</g>
+<g class="pop d13"><circle cx="340" cy="47" r="13" fill="#e0a800"/><text class="mark" x="340" y="54">?</text></g>
+<g class="enter d15"><g transform="translate(436 184) scale(1.450)">{{ art.person("#1f6b4a") }}<path fill="none" stroke="#7a4a2e" stroke-width="6" stroke-linecap="round" d="M-8-48q-20-2-30-28"/></g></g>
+<g class="pop d21">{{ tick(340, 47, 13) }}</g>
+<rect x="16" y="200" width="468" height="46" rx="6" fill="#164f37"/><text class="name light" x="32" y="229">Event log</text>
+<path stroke="#6fa68b" stroke-width="3" d="M138 223h316"/>
+<g stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+{% for x, d in [(134, 2), (200, 9), (266, 14), (332, 22), (398, 25)] %}
+<g class="pop d{{ d }}"><rect x="{{ x }}" y="209" width="50" height="28" rx="4" fill="{{ "#9fe0b8" if loop.last else "#f3cf5b" }}" stroke="none"/>{% if loop.index == 1 %}<path d="M{{ x + 25 }} 231v-15m-6 6 6-6 6 6"/>{% elif loop.index == 2 %}<path d="M{{ x + 15 }} 217h20M{{ x + 15 }} 223h20M{{ x + 15 }} 229h12"/>{% elif loop.index == 3 %}<path d="M{{ x + 25 }} 215v9M{{ x + 25 }} 231v.1"/>{% elif loop.index == 4 %}<circle cx="{{ x + 25 }}" cy="218" r="3.500"/><path d="M{{ x + 16 }} 232q2-7 9-7t9 7"/>{% else %}<path d="m{{ x + 17 }} 223 6 6 11-12"/>{% endif %}</g>
+{% endfor %}</g>
+<circle class="replay-dot d28" cx="462" cy="223" r="8" fill="#fffcf5" stroke="#e0a800" stroke-width="4"/>
+{% endmacro %}
+
+{% macro calls(cx, n, more, start, words) %}
+{% set total = n + more %}{% set left = cx - (total - 1) * 7.5 %}
+{% for i in range(total) %}<circle class="pop d{{ start[i] }}" cx="{{ left + i * 15 }}" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="{{ "#1f6b4a" if i < n else "#fffcf5" }}"/>{% endfor %}
+<text class="mid" x="{{ cx }}" y="241">{{ words }}</text>
+{% endmacro %}
+{% macro lens(x, y) %}<g transform="translate({{ x }} {{ y }})"><path stroke="#1b1a17" stroke-width="6" stroke-linecap="round" d="m11 11 13 13"/><circle r="14" fill="#dff0e6" fill-opacity=".75" stroke="#1b1a17" stroke-width="4"/></g>{% endmacro %}
+
+{% macro rag() %}
+<path fill="#d3e4da" d="M0 0h500v262H0z"/>
+<g fill="none" stroke="#1b1a17" stroke-width="3"><path class="draw d1" pathLength="1" d="M160 24H87v24"/><path class="draw d12" pathLength="1" d="M250 38v10"/><path class="draw d24" pathLength="1" d="M340 24h73v24"/></g>
+<g class="pop d0"><rect x="152" y="8" width="196" height="32" rx="16" fill="#e0a800"/><text class="name mid" x="250" y="30">The same question</text></g>
+<g fill="#fffcf5"><rect x="10" y="48" width="154" height="204" rx="8"/><rect x="173" y="48" width="154" height="204" rx="8"/><rect x="336" y="48" width="154" height="204" rx="8"/></g>
+<text class="name mid" x="87" y="74">Simple</text><text class="name mid" x="250" y="74">Graph</text><text class="name mid" x="413" y="74">Agentic</text>
+<g>{% for x in [24, 51, 105, 132] %}<path fill="#efe6d2" stroke="#8c8371" stroke-width="2" d="M{{ x }} 134h13l7 7v29h-20z"/><path stroke="#a99f8b" stroke-width="2" d="M{{ x + 4 }} 148h12M{{ x + 4 }} 154h12M{{ x + 4 }} 160h8"/>{% endfor %}
+<g class="lift d8"><path fill="#f3cf5b" stroke="#1b1a17" stroke-width="2.500" d="M78 108h13l7 7v29H78z"/><path stroke="#1b1a17" stroke-width="2" d="M82 122h12M82 128h12M82 134h8"/></g>
+<g class="sweep d2">{{ lens(112, 176) }}</g></g>
+<g><path fill="none" stroke="#c9bfa9" stroke-width="3" d="m200 112 48-14 52 16M200 112l8 72 48-38M256 146l46 38-46 6-48-6M248 98l8 48"/><path class="draw d15" pathLength="1" fill="none" stroke="#1f6b4a" stroke-width="5" d="m200 112 56 34"/><path class="draw d18" pathLength="1" fill="none" stroke="#1f6b4a" stroke-width="5" d="m256 146 44-32"/>
+<g fill="#efe6d2" stroke="#8c8371" stroke-width="2.500"><circle cx="248" cy="98" r="8"/><circle cx="208" cy="184" r="8"/><circle cx="302" cy="184" r="8"/><circle cx="256" cy="190" r="6"/></g>
+<g stroke="#1b1a17" stroke-width="2.500"><circle class="pop d13" cx="200" cy="112" r="11" fill="#e0a800"/><circle class="pop d17" cx="256" cy="146" r="11" fill="#9fe0b8"/><circle class="pop d20" cx="300" cy="114" r="13" fill="#f3cf5b"/></g></g>
+<g><path fill="none" stroke="#8c8371" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" d="M396 134q-26 6-28 26M430 134q26 6 28 26"/>
+<g class="nod d24"><path stroke="#1b1a17" stroke-width="3" d="M413 98V88"/><circle cx="413" cy="86" r="4" fill="#a11c26"/><rect x="386" y="98" width="54" height="38" rx="9" fill="#1f6b4a"/><circle cx="402" cy="115" r="5" fill="#fffcf5"/><circle cx="424" cy="115" r="5" fill="#fffcf5"/><path stroke="#fffcf5" stroke-width="2.500" stroke-linecap="round" d="M406 127h14"/></g>
+{{ lens(366, 174) }}
+<g stroke="#1b1a17" stroke-width="2.500"><path d="m446 172 24 2-12 18z" fill="none"/><circle cx="446" cy="172" r="6" fill="#e0a800"/><circle cx="471" cy="174" r="6" fill="#9fe0b8"/><circle cx="458" cy="193" r="6" fill="#f3cf5b"/></g>
+<circle class="errand d25" cx="413" cy="146" r="6" fill="#a11c26"/></g>
+{{ calls(87, 1, 0, [10], "1 model call") }}{{ calls(250, 2, 0, [14, 22], "2 model calls") }}{{ calls(413, 2, 5, [25, 27, 28, 30, 31, 33, 34], "2 to 7 calls") }}
+{% endmacro %}
+
+{% macro gpu(x, y, name, accent) %}
+<g transform="translate({{ x }} {{ y }})"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="{{ accent }}" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
+{% for cx in [38, 88] %}<circle cx="{{ cx }}" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="{{ cx }}" cy="33" r="19" fill="none"/><path fill="{{ accent }}" d="M{{ cx }} 33q-3-13 4-18 9 3 5 11zM{{ cx }} 33q13-3 18 4-3 9-11 5zM{{ cx }} 33q3 13-4 18-9-3-5-11zM{{ cx }} 33q-13 3-18-4 3-9 11-5z"/></g>{% endfor %}
+<path stroke="{{ accent }}" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">{{ name }}</text></g>
+{% endmacro %}
+{% macro chip(x, y) %}<path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M{{ x }} {{ y }}h24v17H{{ x + 12 }}l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M{{ x + 5 }} {{ y + 6 }}h14M{{ x + 5 }} {{ y + 11 }}h9"/>{% endmacro %}
+
+{% macro vllm() %}
+<path fill="#f3e2b8" d="M0 0h500v262H0z"/>
+<text class="name mid" x="50" y="30">Waiting</text><rect x="30" y="42" width="40" height="142" rx="6" fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500"/>
+{% for i in range(7) %}<rect class="{{ "drain" if i > 2 else "pop" }} d{{ 1 + i }}" x="36" y="{{ 162 - i * 19 }}" width="28" height="15" rx="2" fill="{{ "#a11c26" if i > 4 else "#1f6b4a" }}"/>{% endfor %}
+<path stroke="#a11c26" stroke-width="3" stroke-dasharray="5 4" d="M22 83.500h58"/><g class="shake d12"><path fill="#a11c26" d="M78 72h26v23H78z"/><text class="mark light" x="91" y="89">5</text></g>
+{{ gpu(342, 50, "First GPU", "#9fe0b8") }}
+<g class="slide d18">{{ gpu(342, 156, "Second GPU", "#e0a800") }}</g>
+<path stroke="#cdb98a" stroke-width="3" d="M116 100h218M206 206h128"/>
+{% for i in range(4) %}<g class="{{ "serve" if i < 2 else "shift" }}"><g class="pop d{{ 1 + i }}">{{ chip(302 - i * 30, 72) }}</g></g>{% endfor %}
+{% for i in range(3) %}<g class="{{ "serve" if i < 2 else "shift" }}"><g class="switch"><g class="pop d{{ 5 + i }}">{{ chip(302 - i * 30, 178) }}</g></g></g>{% endfor %}
+<path class="draw d13" pathLength="1" fill="none" stroke="#1b1a17" stroke-width="3.500" stroke-linejoin="round" d="M50 186v58h363v-8"/><path class="pop d18" fill="#1b1a17" d="m413 226-7 11h14z"/>
+<g class="pop d14"><rect x="108" y="229" width="176" height="29" rx="14.500" fill="#e0a800"/><text class="name mid" x="196" y="250">KEDA adds another</text></g>
+{% endmacro %}

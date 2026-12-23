@@ -1,0 +1,82 @@
+/* The animated diagrams on the projects page. Still, each is a finished
+   picture; explainers.js adds .play when one comes into view. */
+
+.explainer { margin-block: 1.25rem 1.1rem; }
+.explainer .scene { display: block; width: 100%; height: auto; border-radius: 8px; }
+.explainer text { fill: var(--ink-soft); font: 500 14px var(--sans); }
+.explainer .name { fill: var(--ink); font: 400 20px var(--serif); }
+.explainer .light { fill: #fffcf5; }
+.explainer .mid, .explainer .mark { text-anchor: middle; }
+.explainer .mark { font: 700 18px var(--sans); fill: var(--ink); }
+.explainer .mark.light { font-size: 16px; fill: #fffcf5; }
+
+.explainer :is(.scan, .errand) { opacity: 0; }
+
+.explainer ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.25rem; margin-top: .9rem; }
+.act { position: relative; padding-top: .75rem; color: var(--ink-soft); font-size: .9375rem; line-height: 1.5; }
+.act strong { display: block; color: var(--ink); }
+.act::before, .act::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; border-radius: 2px; background: var(--rule); }
+.act::after { background: var(--green); transform-origin: left; }
+.explainer button { min-height: 44px; margin-top: .35rem; padding: 0; border: 0; background: none; color: var(--green); font: 500 .9375rem var(--sans); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.explainer button:hover { color: var(--ink); }
+
+@media (max-width: 40rem) {
+  .explainer ol { grid-template-columns: 1fr; gap: .9rem; }
+}
+@media print { .explainer button { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .play :is(.pop, .fan, .nod, .shake) { transform-box: fill-box; transform-origin: center; }
+  .play .act::after { animation: x-bar 3s linear both; }
+  .play .act-2::after { animation-delay: 3s; }
+  .play .act-3::after { animation-delay: 6s; }
+  .play .pop { animation: x-pop .45s cubic-bezier(.2, .9, .3, 1.35) both; }
+  .play .draw { stroke-dasharray: 1; animation: x-draw .9s ease-in-out both; }
+  .play .fall { animation: x-fall .7s cubic-bezier(.2, .8, .3, 1.1) both; }
+  .play .scan { animation: x-scan 1.6s ease-in-out both; }
+  .play .enter { animation: x-enter 1.1s cubic-bezier(.2, .8, .3, 1) both; }
+  .play .replay-dot { animation: x-replay 2s ease-in-out both; }
+  .play .sweep { animation: x-sweep 1.8s ease-in-out both; }
+  .play .lift { animation: x-lift .6s cubic-bezier(.2, .9, .3, 1.3) both; }
+  .play .nod { animation: x-nod .75s ease-in-out 3 both; }
+  .play .errand { animation: x-errand 2.5s ease-in-out both; }
+  .play .fan { animation: x-turn 9s linear; }
+  .play .shake { animation: x-shake .5s ease-in-out 2 both; }
+  .play .slide { animation: x-slide 1.1s cubic-bezier(.2, .8, .3, 1) both; }
+  .play .switch { animation: x-switch 1.2s ease-in-out 6s both; }
+  .play .serve { animation: x-serve .7s ease-in 7.3s forwards; }
+  .play .shift { animation: x-shift .8s ease-in-out 7.8s forwards; }
+  .play .drain { transform-box: fill-box; animation: x-pop .45s cubic-bezier(.2, .9, .3, 1.35) both, x-drain .4s linear 7.2s forwards; }
+  .paused, .paused *, .paused *::after { animation-play-state: paused !important; }
+
+  .play .d1 { animation-delay: .25s; } .play .d2 { animation-delay: .5s; } .play .d3 { animation-delay: .75s; }
+  .play .d4 { animation-delay: 1s; } .play .d5 { animation-delay: 1.25s; } .play .d6 { animation-delay: 1.5s; }
+  .play .d7 { animation-delay: 1.75s; } .play .d8 { animation-delay: 2s; } .play .d9 { animation-delay: 2.25s; }
+  .play .d10 { animation-delay: 2.5s; } .play .d11 { animation-delay: 2.75s; } .play .d12 { animation-delay: 3s; }
+  .play .d13 { animation-delay: 3.25s; } .play .d14 { animation-delay: 3.5s; } .play .d15 { animation-delay: 3.75s; }
+  .play .d17 { animation-delay: 4.25s; } .play .d18 { animation-delay: 4.5s; } .play .d20 { animation-delay: 5s; }
+  .play .d21 { animation-delay: 5.25s; } .play .d22 { animation-delay: 5.5s; } .play .d24 { animation-delay: 6s; }
+  .play .d25 { animation-delay: 6.25s; } .play .d27 { animation-delay: 6.75s; } .play .d28 { animation-delay: 7s; }
+  .play .d30 { animation-delay: 7.5s; } .play .d31 { animation-delay: 7.75s; } .play .d33 { animation-delay: 8.25s; }
+  .play .d34 { animation-delay: 8.5s; }
+  .play .drain.d4 { animation-delay: 1s, 8s; } .play .drain.d5 { animation-delay: 1.25s, 7.8s; }
+  .play .drain.d6 { animation-delay: 1.5s, 7.6s; } .play .drain.d7 { animation-delay: 1.75s, 7.4s; }
+}
+@keyframes x-bar { from { transform: scaleX(0); } }
+@keyframes x-pop { from { transform: scale(0); } }
+@keyframes x-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes x-fall { from { transform: translateY(-200px); } }
+@keyframes x-scan { from { transform: translateY(-152px); opacity: 0; } 8%, 92% { opacity: 1; } }
+@keyframes x-enter { from { transform: translateX(170px); } }
+@keyframes x-replay { from { transform: translateX(-318px); opacity: 0; } 8% { opacity: 1; } }
+@keyframes x-sweep { 0% { transform: translate(-72px, -30px); } 45% { transform: translate(24px, -30px); } 75% { transform: translate(-22px, -30px); } }
+@keyframes x-lift { from { transform: translateY(26px); } }
+@keyframes x-nod { 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes x-errand { 5%, 95% { opacity: 1; } 0%, 50%, 100% { transform: none; } 20%, 30% { transform: translate(-46px, 22px); } 70%, 80% { transform: translate(44px, 24px); } }
+@keyframes x-turn { from { transform: rotate(-1800deg); } }
+@keyframes x-shake { 25% { transform: rotate(-9deg) scale(1.15); } 75% { transform: rotate(9deg) scale(1.15); } }
+@keyframes x-slide { from { transform: translateX(170px); } }
+@keyframes x-switch { from { transform: translate(-120px, -106px); } }
+@keyframes x-serve { to { transform: translateX(44px); opacity: 0; } }
+@keyframes x-shift { to { transform: translateX(60px); } }
+@keyframes x-drain { to { opacity: .12; } }

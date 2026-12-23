@@ -26,6 +26,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=9cc29874">
+<link rel="stylesheet" href="/assets/explainers.css?v=5ec50860">
+<script type="module" src="/assets/explainers.js?v=3c9be0a9"></script>
 </head>
 <body class="projects">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,19 +61,103 @@
 <ul class="project-list">
 <li>
 <h3><a href="/projects/docflow-rs.html">docflow-rs</a></h3>
-<p>Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from.</p>
-<p class="meta">Rust, axum, Postgres, S3</p>
-<p class="status">Ingest and the event log work. Model extraction is in progress.</p>
+<p>Intelligent document processing in Rust: typed fields from receipts and forms, each linked to the place on the page it came from.</p>
+<figure class="explainer" data-explainer>
+<svg class="scene" viewBox="0 0 500 262" role="img" aria-label="A receipt is scanned. Its date and total are linked to cards showing how sure the model is. A person confirms the unsure date, and every step is added to an event log.">
+<path fill="#eadcbe" d="M0 0h500v262H0z"/>
+<g class="fall d0"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M28 14h118v166l-9.800-8-9.800 8-9.800-8-9.900 8-9.800-8-9.800 8-9.900-8-9.800 8-9.800-8-9.800 8-9.900-8-9.900 8z"/>
+<path stroke="#1b1a17" stroke-width="6" d="M58 32h58"/><path stroke="#a99f8b" stroke-width="4" d="M42 56h50M42 82h46M116 82h16M42 98h36M116 98h16M42 114h52M116 114h16"/><path stroke="#1b1a17" stroke-width="5" d="M42 144h34M104 144h28"/><path stroke="#d8cfbc" stroke-width="2" d="M40 128h94"/></g>
+<g fill="none" stroke-width="3"><rect class="pop d6" x="36" y="46" width="62" height="20" rx="3" stroke="#a11c26"/><rect class="pop d8" x="36" y="133" width="102" height="22" rx="3" stroke="#1f6b4a"/></g>
+<rect class="scan d3" x="20" y="164" width="134" height="6" rx="3" fill="#e0a800"/>
+<path class="draw d9" pathLength="1" fill="none" stroke="#a11c26" stroke-width="3" d="M99 56C160 56 160 46 214 46"/><path class="draw d10" pathLength="1" fill="none" stroke="#1f6b4a" stroke-width="3" d="M139 144C180 144 170 130 214 130"/>
+<g class="pop d11"><rect x="214" y="20" width="150" height="54" rx="6" fill="#fffcf5" stroke="#a11c26" stroke-width="2.500"/><text class="name" x="226" y="43">Date</text><text x="226" y="63">42% sure</text></g>
+<g class="pop d12"><rect x="214" y="104" width="150" height="54" rx="6" fill="#fffcf5" stroke="#1f6b4a" stroke-width="2.500"/><text class="name" x="226" y="127">Total</text><text x="226" y="147">97% sure</text></g>
+<g class="pop d13"><circle cx="340" cy="131" r="13" fill="#1f6b4a"/><path fill="none" stroke="#fffcf5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="m335 131 4 4 7-8"/></g>
+<g class="pop d13"><circle cx="340" cy="47" r="13" fill="#e0a800"/><text class="mark" x="340" y="54">?</text></g>
+<g class="enter d15"><g transform="translate(436 184) scale(1.450)"><g class=""><path fill="none" stroke="#1b1a17" stroke-width="7" stroke-linecap="round" d="m0-26-7 24M2-26l9 24"/><path fill="#1f6b4a" d="M-11-30q-2-28 11-30 13 2 12 30z"/><circle cy="-69" r="9" fill="#7a4a2e"/><path fill="#1b1a17" d="M-9.500-69a9.500 9.500 0 0 1 19 0q-9-6-19 0z"/></g>
+<path fill="none" stroke="#7a4a2e" stroke-width="6" stroke-linecap="round" d="M-8-48q-20-2-30-28"/></g></g>
+<g class="pop d21"><circle cx="340" cy="47" r="13" fill="#1f6b4a"/><path fill="none" stroke="#fffcf5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="m335 47 4 4 7-8"/></g>
+<rect x="16" y="200" width="468" height="46" rx="6" fill="#164f37"/><text class="name light" x="32" y="229">Event log</text>
+<path stroke="#6fa68b" stroke-width="3" d="M138 223h316"/>
+<g stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g class="pop d2"><rect x="134" y="209" width="50" height="28" rx="4" fill="#f3cf5b" stroke="none"/><path d="M159 231v-15m-6 6 6-6 6 6"/></g>
+<g class="pop d9"><rect x="200" y="209" width="50" height="28" rx="4" fill="#f3cf5b" stroke="none"/><path d="M215 217h20M215 223h20M215 229h12"/></g>
+<g class="pop d14"><rect x="266" y="209" width="50" height="28" rx="4" fill="#f3cf5b" stroke="none"/><path d="M291 215v9M291 231v.1"/></g>
+<g class="pop d22"><rect x="332" y="209" width="50" height="28" rx="4" fill="#f3cf5b" stroke="none"/><circle cx="357" cy="218" r="3.500"/><path d="M348 232q2-7 9-7t9 7"/></g>
+<g class="pop d25"><rect x="398" y="209" width="50" height="28" rx="4" fill="#9fe0b8" stroke="none"/><path d="m415 223 6 6 11-12"/></g>
+</g>
+<circle class="replay-dot d28" cx="462" cy="223" r="8" fill="#fffcf5" stroke="#e0a800" stroke-width="4"/>
+</svg>
+<figcaption><ol>
+<li class="act act-1"><strong>Read once</strong> A vision model reads the page and links each value to the spot it came from.</li>
+<li class="act act-2"><strong>Ask when unsure</strong> Confident values pass. Doubtful ones wait for a person to settle them.</li>
+<li class="act act-3"><strong>Remember everything</strong> Each step joins a log that can’t be rewritten. Replay it to see what happened, and why.</li>
+</ol></figcaption>
+</figure>
+
+<p class="meta">Rust, axum, Postgres, S3, Restate</p>
+<p class="status">The pipeline works end to end. It hasn’t been scored against a real model yet.</p>
 </li>
 <li>
 <h3><a href="/projects/rag-patterns.html">rag-patterns</a></h3>
 <p>Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on the same 24 questions.</p>
+<figure class="explainer" data-explainer>
+<svg class="scene" viewBox="0 0 500 262" role="img" aria-label="One question goes to three systems. Simple RAG searches documents and makes one model call. Graph RAG follows links between facts and makes two. An agent goes back and forth between search and the graph, making two to seven.">
+<path fill="#d3e4da" d="M0 0h500v262H0z"/>
+<g fill="none" stroke="#1b1a17" stroke-width="3"><path class="draw d1" pathLength="1" d="M160 24H87v24"/><path class="draw d12" pathLength="1" d="M250 38v10"/><path class="draw d24" pathLength="1" d="M340 24h73v24"/></g>
+<g class="pop d0"><rect x="152" y="8" width="196" height="32" rx="16" fill="#e0a800"/><text class="name mid" x="250" y="30">The same question</text></g>
+<g fill="#fffcf5"><rect x="10" y="48" width="154" height="204" rx="8"/><rect x="173" y="48" width="154" height="204" rx="8"/><rect x="336" y="48" width="154" height="204" rx="8"/></g>
+<text class="name mid" x="87" y="74">Simple</text><text class="name mid" x="250" y="74">Graph</text><text class="name mid" x="413" y="74">Agentic</text>
+<g><path fill="#efe6d2" stroke="#8c8371" stroke-width="2" d="M24 134h13l7 7v29h-20z"/><path stroke="#a99f8b" stroke-width="2" d="M28 148h12M28 154h12M28 160h8"/><path fill="#efe6d2" stroke="#8c8371" stroke-width="2" d="M51 134h13l7 7v29h-20z"/><path stroke="#a99f8b" stroke-width="2" d="M55 148h12M55 154h12M55 160h8"/><path fill="#efe6d2" stroke="#8c8371" stroke-width="2" d="M105 134h13l7 7v29h-20z"/><path stroke="#a99f8b" stroke-width="2" d="M109 148h12M109 154h12M109 160h8"/><path fill="#efe6d2" stroke="#8c8371" stroke-width="2" d="M132 134h13l7 7v29h-20z"/><path stroke="#a99f8b" stroke-width="2" d="M136 148h12M136 154h12M136 160h8"/><g class="lift d8"><path fill="#f3cf5b" stroke="#1b1a17" stroke-width="2.500" d="M78 108h13l7 7v29H78z"/><path stroke="#1b1a17" stroke-width="2" d="M82 122h12M82 128h12M82 134h8"/></g>
+<g class="sweep d2"><g transform="translate(112 176)"><path stroke="#1b1a17" stroke-width="6" stroke-linecap="round" d="m11 11 13 13"/><circle r="14" fill="#dff0e6" fill-opacity=".75" stroke="#1b1a17" stroke-width="4"/></g></g></g>
+<g><path fill="none" stroke="#c9bfa9" stroke-width="3" d="m200 112 48-14 52 16M200 112l8 72 48-38M256 146l46 38-46 6-48-6M248 98l8 48"/><path class="draw d15" pathLength="1" fill="none" stroke="#1f6b4a" stroke-width="5" d="m200 112 56 34"/><path class="draw d18" pathLength="1" fill="none" stroke="#1f6b4a" stroke-width="5" d="m256 146 44-32"/>
+<g fill="#efe6d2" stroke="#8c8371" stroke-width="2.500"><circle cx="248" cy="98" r="8"/><circle cx="208" cy="184" r="8"/><circle cx="302" cy="184" r="8"/><circle cx="256" cy="190" r="6"/></g>
+<g stroke="#1b1a17" stroke-width="2.500"><circle class="pop d13" cx="200" cy="112" r="11" fill="#e0a800"/><circle class="pop d17" cx="256" cy="146" r="11" fill="#9fe0b8"/><circle class="pop d20" cx="300" cy="114" r="13" fill="#f3cf5b"/></g></g>
+<g><path fill="none" stroke="#8c8371" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" d="M396 134q-26 6-28 26M430 134q26 6 28 26"/>
+<g class="nod d24"><path stroke="#1b1a17" stroke-width="3" d="M413 98V88"/><circle cx="413" cy="86" r="4" fill="#a11c26"/><rect x="386" y="98" width="54" height="38" rx="9" fill="#1f6b4a"/><circle cx="402" cy="115" r="5" fill="#fffcf5"/><circle cx="424" cy="115" r="5" fill="#fffcf5"/><path stroke="#fffcf5" stroke-width="2.500" stroke-linecap="round" d="M406 127h14"/></g>
+<g transform="translate(366 174)"><path stroke="#1b1a17" stroke-width="6" stroke-linecap="round" d="m11 11 13 13"/><circle r="14" fill="#dff0e6" fill-opacity=".75" stroke="#1b1a17" stroke-width="4"/></g>
+<g stroke="#1b1a17" stroke-width="2.500"><path d="m446 172 24 2-12 18z" fill="none"/><circle cx="446" cy="172" r="6" fill="#e0a800"/><circle cx="471" cy="174" r="6" fill="#9fe0b8"/><circle cx="458" cy="193" r="6" fill="#f3cf5b"/></g>
+<circle class="errand d25" cx="413" cy="146" r="6" fill="#a11c26"/></g>
+<circle class="pop d10" cx="87.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#1f6b4a"/><text class="mid" x="87" y="241">1 model call</text>
+<circle class="pop d14" cx="242.5" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#1f6b4a"/><circle class="pop d22" cx="257.5" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#1f6b4a"/><text class="mid" x="250" y="241">2 model calls</text>
+<circle class="pop d25" cx="368.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#1f6b4a"/><circle class="pop d27" cx="383.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#1f6b4a"/><circle class="pop d28" cx="398.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#fffcf5"/><circle class="pop d30" cx="413.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#fffcf5"/><circle class="pop d31" cx="428.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#fffcf5"/><circle class="pop d33" cx="443.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#fffcf5"/><circle class="pop d34" cx="458.0" cy="216" r="5" stroke="#1f6b4a" stroke-width="2.500" fill="#fffcf5"/><text class="mid" x="413" y="241">2 to 7 calls</text>
+
+</svg>
+<figcaption><ol>
+<li class="act act-1"><strong>Simple RAG</strong> Finds the passages most like the question, then answers from them.</li>
+<li class="act act-2"><strong>GraphRAG</strong> Starts from what the question names and follows the links between facts.</li>
+<li class="act act-3"><strong>Agentic RAG</strong> An agent keeps choosing what to look up next, until it can answer.</li>
+</ol></figcaption>
+</figure>
+
 <p class="meta">Python, LangChain, LangGraph, AWS</p>
 <p class="status">Code, tests and AWS infrastructure are done. The first scored run is still to come.</p>
 </li>
 <li>
 <h3><a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a></h3>
 <p>Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
+<figure class="explainer" data-explainer>
+<svg class="scene" viewBox="0 0 500 262" role="img" aria-label="Requests queue for a model on one GPU. When the number waiting passes five, KEDA asks for another. A second GPU arrives and takes part of the queue.">
+<path fill="#f3e2b8" d="M0 0h500v262H0z"/>
+<text class="name mid" x="50" y="30">Waiting</text><rect x="30" y="42" width="40" height="142" rx="6" fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500"/>
+<rect class="pop d1" x="36" y="162" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="pop d2" x="36" y="143" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="pop d3" x="36" y="124" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d4" x="36" y="105" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d5" x="36" y="86" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d6" x="36" y="67" width="28" height="15" rx="2" fill="#a11c26"/><rect class="drain d7" x="36" y="48" width="28" height="15" rx="2" fill="#a11c26"/><path stroke="#a11c26" stroke-width="3" stroke-dasharray="5 4" d="M22 83.500h58"/><g class="shake d12"><path fill="#a11c26" d="M78 72h26v23H78z"/><text class="mark light" x="91" y="89">5</text></g>
+<g transform="translate(342 50)"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="#9fe0b8" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
+<circle cx="38" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="38" cy="33" r="19" fill="none"/><path fill="#9fe0b8" d="M38 33q-3-13 4-18 9 3 5 11zM38 33q13-3 18 4-3 9-11 5zM38 33q3 13-4 18-9-3-5-11zM38 33q-13 3-18-4 3-9 11-5z"/></g><circle cx="88" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="88" cy="33" r="19" fill="none"/><path fill="#9fe0b8" d="M88 33q-3-13 4-18 9 3 5 11zM88 33q13-3 18 4-3 9-11 5zM88 33q3 13-4 18-9-3-5-11zM88 33q-13 3-18-4 3-9 11-5z"/></g><path stroke="#9fe0b8" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">First GPU</text></g>
+
+<g class="slide d18"><g transform="translate(342 156)"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="#e0a800" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
+<circle cx="38" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="38" cy="33" r="19" fill="none"/><path fill="#e0a800" d="M38 33q-3-13 4-18 9 3 5 11zM38 33q13-3 18 4-3 9-11 5zM38 33q3 13-4 18-9-3-5-11zM38 33q-13 3-18-4 3-9 11-5z"/></g><circle cx="88" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="88" cy="33" r="19" fill="none"/><path fill="#e0a800" d="M88 33q-3-13 4-18 9 3 5 11zM88 33q13-3 18 4-3 9-11 5zM88 33q3 13-4 18-9-3-5-11zM88 33q-13 3-18-4 3-9 11-5z"/></g><path stroke="#e0a800" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">Second GPU</text></g>
+</g>
+<path stroke="#cdb98a" stroke-width="3" d="M116 100h218M206 206h128"/>
+<g class="serve"><g class="pop d1"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M302 72h24v17H314l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M307 78h14M307 83h9"/></g></g><g class="serve"><g class="pop d2"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M272 72h24v17H284l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M277 78h14M277 83h9"/></g></g><g class="shift"><g class="pop d3"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M242 72h24v17H254l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M247 78h14M247 83h9"/></g></g><g class="shift"><g class="pop d4"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M212 72h24v17H224l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M217 78h14M217 83h9"/></g></g><g class="serve"><g class="switch"><g class="pop d5"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M302 178h24v17H314l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M307 184h14M307 189h9"/></g></g></g><g class="serve"><g class="switch"><g class="pop d6"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M272 178h24v17H284l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M277 184h14M277 189h9"/></g></g></g><g class="shift"><g class="switch"><g class="pop d7"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M242 178h24v17H254l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M247 184h14M247 189h9"/></g></g></g><path class="draw d13" pathLength="1" fill="none" stroke="#1b1a17" stroke-width="3.500" stroke-linejoin="round" d="M50 186v58h363v-8"/><path class="pop d18" fill="#1b1a17" d="m413 226-7 11h14z"/>
+<g class="pop d14"><rect x="108" y="229" width="176" height="29" rx="14.500" fill="#e0a800"/><text class="name mid" x="196" y="250">KEDA adds another</text></g>
+</svg>
+<figcaption><ol>
+<li class="act act-1"><strong>A queue builds</strong> Requests wait for a model running on a single GPU.</li>
+<li class="act act-2"><strong>The queue asks for help</strong> Past five waiting for each copy, KEDA adds another, and the cluster finds it a GPU.</li>
+<li class="act act-3"><strong>The load is shared</strong> The queue drains. When things go quiet, the extra copy leaves and stops costing money.</li>
+</ol></figcaption>
+</figure>
+
 <p class="meta">vLLM, GKE, Helm, KEDA, Terraform</p>
 <p class="status">Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
 </li>

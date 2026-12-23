@@ -82,16 +82,23 @@ planned = [
 
 [[projects]]
 id = "docflow-rs"
-line = "Intelligent document processing in Rust: typed fields from receipts, invoices and forms, each linked to the place on the page it came from."
-status = "Ingest and the event log work. Model extraction is in progress."
-as_of = "21 December 2026"
-stack = "Rust, axum, Postgres, S3"
+line = "Intelligent document processing in Rust: typed fields from receipts and forms, each linked to the place on the page it came from."
+status = "The pipeline works end to end. It hasn’t been scored against a real model yet."
+as_of = "23 December 2026"
+stack = "Rust, axum, Postgres, S3, Restate"
+picture = "A receipt is scanned. Its date and total are linked to cards showing how sure the model is. A person confirms the unsure date, and every step is added to an event log."
+steps = [
+  { title = "Read once", text = "A vision model reads the page and links each value to the spot it came from." },
+  { title = "Ask when unsure", text = "Confident values pass. Doubtful ones wait for a person to settle them." },
+  { title = "Remember everything", text = "Each step joins a log that can’t be rewritten. Replay it to see what happened, and why." },
+]
 stages = [
   { id = "ingest", done = true, text = "Upload a PNG, JPEG or PDF, checked by its actual bytes and stored by its hash" },
   { id = "log", done = true, text = "An append-only event log in Postgres, with each document’s state worked out from it" },
-  { id = "extract", done = false, text = "Classification and field extraction with a vision-language model" },
-  { id = "workflow", done = false, text = "Durable processing, reconciliation rules and human review" },
-  { id = "evals", done = false, text = "An evaluation harness on public datasets, and tracing" },
+  { id = "extract", done = true, text = "Classification and field extraction with a vision-language model, for receipts and forms" },
+  { id = "workflow", done = true, text = "Durable processing, reconciliation rules and human review" },
+  { id = "evals", done = true, text = "An evaluation harness that guards against regressions in CI, and a trace for every document" },
+  { id = "results", done = false, text = "Scores from a real model. No results are published yet" },
 ]
 
 [[projects]]
@@ -100,6 +107,12 @@ line = "Simple RAG, GraphRAG and agentic RAG, built side by side to be scored on
 status = "Code, tests and AWS infrastructure are done. The first scored run is still to come."
 as_of = "17 December 2026"
 stack = "Python, LangChain, LangGraph, AWS"
+picture = "One question goes to three systems. Simple RAG searches documents and makes one model call. Graph RAG follows links between facts and makes two. An agent goes back and forth between search and the graph, making two to seven."
+steps = [
+  { title = "Simple RAG", text = "Finds the passages most like the question, then answers from them." },
+  { title = "GraphRAG", text = "Starts from what the question names and follows the links between facts." },
+  { title = "Agentic RAG", text = "An agent keeps choosing what to look up next, until it can answer." },
+]
 stages = [
   { id = "patterns", done = true, text = "All three patterns, with 40 tests that run offline against fake models" },
   { id = "harness", done = true, text = "The evaluation harness: correctness, recall, tokens, cost and latency" },
@@ -113,6 +126,12 @@ line = "Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by th
 status = "Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet."
 as_of = "17 December 2026"
 stack = "vLLM, GKE, Helm, KEDA, Terraform"
+picture = "Requests queue for a model on one GPU. When the number waiting passes five, KEDA asks for another. A second GPU arrives and takes part of the queue."
+steps = [
+  { title = "A queue builds", text = "Requests wait for a model running on a single GPU." },
+  { title = "The queue asks for help", text = "Past five waiting for each copy, KEDA adds another, and the cluster finds it a GPU." },
+  { title = "The load is shared", text = "The queue drains. When things go quiet, the extra copy leaves and stops costing money." },
+]
 stages = [
   { id = "cluster", done = true, text = "Terraform for a GKE cluster with a spot L4 GPU pool that can shrink to zero nodes" },
   { id = "chart", done = true, text = "A Helm chart for vLLM, with autoscaling, metrics and a Grafana dashboard" },
