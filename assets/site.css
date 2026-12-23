@@ -153,8 +153,8 @@ section > p + p, section > h2 + p, .prose p { margin-top: .9rem; }
 .rows h3 a { color: inherit; text-decoration-color: var(--gold); }
 .rows h3 a:hover { color: var(--green); }
 .rows .meta { margin-top: .35rem; }
-.rows.posts > li, .rows.timeline > li { grid-template-columns: 6rem 1fr; }
-.rows.posts time, .timeline span { color: var(--muted); font-size: .9375rem; line-height: 1.75; }
+.rows.posts > li { grid-template-columns: 6rem 1fr; }
+.rows.posts time { color: var(--muted); font-size: .9375rem; line-height: 1.75; }
 
 .hero { padding-top: clamp(1.75rem, 6vw, 3.5rem) !important; }
 .hero > * + * { margin-top: 1.1rem; }
@@ -240,11 +240,6 @@ section > p + p, section > h2 + p, .prose p { margin-top: .9rem; }
 .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
 .diagram .event { fill: var(--red); font-style: italic; }
 .diagram .key { fill: var(--ink); font-weight: 600; }
-.band { fill: none; stroke: var(--green); stroke-width: 9; }
-.stop circle { fill: var(--paper); stroke: var(--green); stroke-width: 4; }
-.stop .dot { fill: var(--green); stroke: none; }
-.stop.last circle { fill: var(--gold); }
-.stop.last .dot { fill: var(--ink); }
 .log rect { fill: var(--green); }
 .diagram .log text { fill: #fffcf5; }
 .queue rect { fill: var(--green); }
@@ -348,7 +343,7 @@ dt { color: var(--ink); font-weight: 600; }
 }
 @media (max-width: 40rem) {
   .rows > li { grid-template-columns: 1fr; }
-  .rows.posts > li, .rows.timeline > li { grid-template-columns: 1fr; gap: .1rem; }
+  .rows.posts > li { grid-template-columns: 1fr; gap: .1rem; }
   .doors, .contents { grid-template-columns: 1fr; }
   .doors a { display: grid; grid-template-columns: 44px 1fr; gap: 0 1.1rem; }
   .doors .symbol { grid-row: 1 / 3; margin: .25rem 0 0; }

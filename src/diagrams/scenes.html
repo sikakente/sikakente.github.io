@@ -1,0 +1,146 @@
+{# One small illustration per stop on the About page's route. Every scene is
+   400 by 260 and looks finished when still; assets/journey.css adds the motion.
+   No ids in here: the page shows a second copy when a stop is hovered. #}
+
+{% macro scene(name, label) %}
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="{{ label }}">
+{% if name == "coast" %}{{ coast() }}{% elif name == "farm" %}{{ farm() }}{% elif name == "chester" %}{{ chester() }}{% elif name == "lesson" %}{{ lesson() }}{% elif name == "servers" %}{{ servers() }}{% elif name == "thames" %}{{ thames() }}{% elif name == "flights" %}{{ flights() }}{% elif name == "documents" %}{{ documents() }}{% elif name == "road" %}{{ road() }}{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro coast() %}
+<path fill="#f7dc94" d="M0 0h400v260H0z"/>
+<circle class="turn" cx="262" cy="72" r="43" fill="none" stroke="#e0a800" stroke-width="7" stroke-dasharray="5 11.880"/>
+<circle cx="262" cy="72" r="29" fill="#e0a800"/>
+<path fill="#1f6b4a" d="M0 168h400v92H0z"/>
+<g class="drift" fill="none" stroke="#6fa68b" stroke-width="3" stroke-linecap="round"><path d="M172 186q12-7 24 0t24 0M330 182q10-6 20 0t20 0M196 212q12-7 24 0t24 0"/></g>
+<path fill="#164f37" d="M0 184V138Q74 96 176 184z"/>
+<g class="flag"><path fill="#a11c26" d="M84 58h30v7H84z"/><path fill="#e0a800" d="M84 65h30v7H84z"/><path fill="#1f6b4a" d="M84 72h30v7H84z"/><circle cx="99" cy="68.500" r="2.500" fill="#1b1a17"/></g>
+<path stroke="#1b1a17" stroke-width="3" d="M84 100V56"/>
+<path fill="#fffcf5" d="M38 110h92v42H38z"/><path fill="#a11c26" d="M30 112 46 92h76l16 20z"/>
+<path fill="#1b1a17" d="M76 152v-18a8 8 0 0 1 16 0v18zM48 122h12v13H48zM108 122h12v13h-12z"/>
+<path fill="#ecc98e" d="M0 226Q90 204 196 224T400 214v46H0z"/>
+<g class="bob"><path stroke="#1b1a17" stroke-width="3" d="M258 192v-42"/><path fill="#fffcf5" d="M261 150v32h30z"/><path fill="#a11c26" d="M206 184q54 18 112 0l-14 22q-42 10-84 0z"/><path fill="none" stroke="#e0a800" stroke-width="5" stroke-dasharray="9 7" d="M216 194q46 13 92 0"/></g>
+<path fill="none" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round" d="M352 240q-14-52 4-108"/>
+<g class="sway" fill="#1f6b4a"><path d="M356 132q-34-28-62 6 36-14 62-6zM356 132q-22-42-60-26 38 4 60 26zM356 132q-2-44 34-48-20 22-34 48zM356 132q30-24 50 6-28-10-50-6zM356 132q-34-4-44 38 18-28 44-38zM356 132q26 0 34 36-18-24-34-36z"/></g>
+{% endmacro %}
+
+{% macro farm() %}
+<path fill="#dce8d8" d="M0 0h400v260H0z"/>
+<g class="drift" fill="#fffcf5"><path d="M56 50a14 14 0 0 1 26-7 17 17 0 0 1 31 7 9 9 0 0 1 0 18H58a9 9 0 0 1-2-18zM246 34a11 11 0 0 1 20-6 14 14 0 0 1 26 6 7 7 0 0 1 0 14h-44a7 7 0 0 1-2-14z"/></g>
+<path fill="#8db27e" d="M0 172q110-34 220-8t180-8v104H0z"/><path fill="#5f9462" d="M0 206h400v54H0z"/>
+<path fill="none" stroke="#4d7f52" stroke-width="4" d="M0 222h400M0 240h400"/>
+<path fill="#d8cfbc" d="M140 104h28v104h-28z"/><path fill="#5e584d" d="M140 104a14 14 0 0 1 28 0z"/><path stroke="#b9ae97" stroke-width="3" d="M140 128h28M140 152h28M140 176h28"/>
+<path fill="#a11c26" d="M38 128h92v80H38z"/><path fill="#7d131c" d="M28 130 46 98l38-20 38 20 18 32z"/><path fill="#fffcf5" d="M74 100h20v18H74z"/>
+<path fill="#7d131c" stroke="#fffcf5" stroke-width="4" d="M62 158h44v50H62z"/><path stroke="#fffcf5" stroke-width="4" d="m62 158 44 50m0-50-44 50"/>
+{% for x, h in [(200, 38), (230, 56), (260, 48), (290, 78), (320, 96), (350, 122)] %}
+<g class="grow g{{ loop.index }}"><path fill="#1f6b4a" d="M{{ x }} 212q-10-{{ h // 3 }} 2-{{ h // 2 }} 2 {{ h // 4 }} 6 {{ h // 2 }}zM{{ x + 18 }} 212q10-{{ h // 3 }}-2-{{ h // 2 }}-2 {{ h // 4 }}-6 {{ h // 2 }}z"/><rect x="{{ x }}" y="{{ 212 - h }}" width="18" height="{{ h }}" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M{{ x + 6 }} {{ 218 - h }}v{{ h - 10 }}M{{ x + 12 }} {{ 218 - h }}v{{ h - 10 }}"/></g>
+{% endfor %}
+<path class="draw" pathLength="1" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m209 158 30-18 30 8 30-30 30-18 30-26"/>
+<path class="pop late" fill="#1b1a17" d="m374 62-18 4 11 13z"/>
+{% endmacro %}
+
+{% macro timbered(x) %}
+<path fill="#fffcf5" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round" d="M{{ x }} 218V116l32-40 32 40v102z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="M{{ x }} 116h64M{{ x }} 164h64M{{ x + 32 }} 78v38M{{ x + 16 }} 98v18M{{ x + 48 }} 98v18M{{ x }} 164l14-48M{{ x + 64 }} 164l-14-48"/>
+<path fill="#f0c95a" stroke="#1b1a17" stroke-width="3" d="M{{ x + 20 }} 128h24v24H{{ x + 20 }}zM{{ x + 32 }} 128v24"/>
+<path fill="#1f6b4a" d="M{{ x + 8 }} 176h48v10H{{ x + 8 }}z"/><path fill="#3d3830" d="M{{ x + 12 }} 186h20v32H{{ x + 12 }}zM{{ x + 37 }} 186h15v20H{{ x + 37 }}z"/>
+{% endmacro %}
+{% macro person(coat, class="") %}
+<g class="{{ class }}"><path fill="none" stroke="#1b1a17" stroke-width="7" stroke-linecap="round" d="m0-26-7 24M2-26l9 24"/><path fill="{{ coat }}" d="M-11-30q-2-28 11-30 13 2 12 30z"/><circle cy="-69" r="9" fill="#7a4a2e"/><path fill="#1b1a17" d="M-9.500-69a9.500 9.500 0 0 1 19 0q-9-6-19 0z"/></g>
+{% endmacro %}
+
+{% macro chester() %}
+<path fill="#eed6bd" d="M0 0h400v260H0z"/><path fill="#c8b592" d="M0 216h400v44H0z"/>
+<g class="drift" fill="#fffcf5"><path d="M42 42a11 11 0 0 1 20-6 14 14 0 0 1 26 6 7 7 0 0 1 0 14H44a7 7 0 0 1-2-14zM318 30a9 9 0 0 1 17-5 11 11 0 0 1 21 5 6 6 0 0 1 0 12h-36a6 6 0 0 1-2-12z"/></g>
+{{ timbered(12) }}{{ timbered(76) }}{{ timbered(260) }}{{ timbered(324) }}
+<path fill="#b96a4e" d="M140 142h120v76h-26v-22a34 34 0 0 0-68 0v22h-26z"/><path fill="#99523a" d="M136 134h128v10H136z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="m172 134 14-56M228 134l-14-56M180 112h40M178 134l44-22M222 134l-44-22"/>
+<path fill="#a11c26" d="M176 52q24-4 24-32 0 28 24 32z"/><circle cx="200" cy="18" r="4" fill="#e0a800"/>
+<circle cx="200" cy="78" r="27" fill="#fffcf5" stroke="#a11c26" stroke-width="6"/><circle cx="200" cy="78" r="21" fill="none" stroke="#e0a800" stroke-width="3" stroke-dasharray="3 7.996"/>
+<g transform="rotate(-55 200 78)"><path class="hand hour" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" d="M200 78v-11"/></g><g transform="rotate(60 200 78)"><path class="hand minute" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" d="M200 78v-17"/></g>
+<g transform="translate(200 244)"><g class="arrive">{{ person("#1f6b4a") }}<path fill="#e0a800" stroke="#1b1a17" stroke-width="2.500" d="M16-24h24v20H16z"/><path fill="none" stroke="#1b1a17" stroke-width="3" d="M23-24v-6h10v6M10-50q12 6 18 20"/></g></g>
+{% endmacro %}
+
+{% macro lesson() %}
+<path fill="#f7dc94" d="M0 0h400v260H0z"/><path fill="#d9ad6a" d="M0 188h400v72H0z"/>
+<path fill="#6b4a2b" d="M44 200q14-60 4-110h24q-8 50 10 110z"/>
+<g class="sway" fill="#1f6b4a"><circle cx="24" cy="62" r="42"/><circle cx="74" cy="42" r="46"/><circle cx="112" cy="74" r="34"/><circle cx="58" cy="84" r="34" fill="#164f37"/></g>
+<path stroke="#6b4a2b" stroke-width="7" stroke-linecap="round" d="m184 206 14-50M336 206l-14-50"/>
+<path fill="#164f37" stroke="#6b4a2b" stroke-width="7" stroke-linejoin="round" d="M164 42h192v122H164z"/>
+<path class="draw" pathLength="1" fill="none" stroke="#fffcf5" stroke-width="3" d="M260 62l-46 38M260 62l46 38M214 100l-22 40M214 100l22 40M306 100l-22 40M306 100l22 40"/>
+<g fill="#e0a800" stroke="#164f37" stroke-width="2">{% for x, y in [(260, 62), (214, 100), (306, 100), (192, 140), (236, 140), (284, 140), (328, 140)] %}<circle class="pop p{{ loop.index }}" cx="{{ x }}" cy="{{ y }}" r="10"/>{% endfor %}</g>
+<g transform="translate(378 216) scale(1.150)">{{ person("#a11c26") }}<path class="point" fill="none" stroke="#7a4a2e" stroke-width="6" stroke-linecap="round" d="M-7-50q-10 0-18-14"/></g>
+<g class="wave"><path fill="none" stroke="#1f6b4a" stroke-width="13" stroke-linecap="round" d="M194 256q12-10 13-24"/><path fill="none" stroke="#7a4a2e" stroke-width="8" stroke-linecap="round" d="M207 230V206"/><circle cx="207" cy="200" r="6.500" fill="#7a4a2e"/></g>
+{% for x, shirt, skin in [(36, "#fffcf5", "#6a3f27"), (104, "#e0a800", "#7a4a2e"), (172, "#1f6b4a", "#7a4a2e"), (244, "#fffcf5", "#5c3521"), (312, "#a11c26", "#7a4a2e")] %}
+<path fill="{{ shirt }}" d="M{{ x - 28 }} 262q2-24 28-24t28 24z"/><circle cx="{{ x }}" cy="224" r="16" fill="{{ skin }}"/><path fill="#1b1a17" d="M{{ x - 17 }} 228a17 19 0 1 1 34 0q-17 10-34 0z"/>
+{% endfor %}
+{% endmacro %}
+
+{% macro servers() %}
+<path fill="#164f37" d="M0 0h400v260H0z"/><path fill="#0f3a28" d="M0 222h400v38H0z"/>
+<path class="flow" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" d="M72 66V40h256v26M157 66V40M243 66V40"/>
+<g class="turn"><circle cx="200" cy="38" r="20" fill="#e0a800"/><path fill="none" stroke="#1b1a17" stroke-width="3.500" stroke-linecap="round" d="M190.500 35a10 10 0 0 1 18-3M209.500 41a10 10 0 0 1-18 3"/><path fill="#1b1a17" d="m212 25-1 11-9-5zM188 51l1-11 9 5z"/></g>
+{% for r in range(4) %}{% set x = 40 + r * 85 %}
+<rect x="{{ x }}" y="70" width="65" height="154" rx="5" fill="#0b2c1f" stroke="#6fa68b" stroke-width="3"/>
+{% for u in range(7) %}{% set y = 80 + u * 20 %}
+<rect x="{{ x + 8 }}" y="{{ y }}" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M{{ x + 26 }} {{ y + 5 }}h25M{{ x + 26 }} {{ y + 9 }}h25"/>
+{% if r == 2 and u == 3 %}<rect class="alarm" x="{{ x + 8 }}" y="{{ y }}" width="49" height="14" rx="2" fill="#d8323f"/>{% endif %}
+<circle class="blink b{{ (r * 3 + u * 2) % 5 }}" cx="{{ x + 16 }}" cy="{{ y + 7 }}" r="3" fill="{{ "#e0a800" if (r + u) % 3 else "#9fe0b8" }}"/>
+{% endfor %}{% endfor %}
+<g class="pop fixed"><circle cx="267" cy="147" r="19" fill="#fffcf5"/><path fill="none" stroke="#1f6b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m258 147 7 7 12-14"/></g>
+{% endmacro %}
+
+{% macro thames() %}
+<path fill="#f0c4a8" d="M0 0h400v260H0z"/><circle class="rise" cx="196" cy="116" r="46" fill="#e0a800"/>
+<path fill="#d79a80" d="M0 200v-54h22v-18h26v32h70v-20h24v26h100v-40h18v24h30v-44l12-16 12 16v44h30v-26h24v22h32v54z"/>
+<g fill="none" stroke="#164f37"><path stroke-width="6" d="m318 200-14-84m0 0-14 84"/><g class="turn"><circle cx="304" cy="112" r="58" stroke-width="5"/><path stroke-width="1.500" d="M246 112h116M304 54v116M263 71l82 82M345 71l-82 82"/><g fill="#fffcf5" stroke-width="2.500"><circle cx="246" cy="112" r="6"/><circle cx="362" cy="112" r="6"/><circle cx="304" cy="54" r="6"/><circle cx="304" cy="170" r="6"/><circle cx="263" cy="71" r="6"/><circle cx="345" cy="71" r="6"/><circle cx="263" cy="153" r="6"/><circle cx="345" cy="153" r="6"/></g></g></g>
+<path fill="#164f37" d="M156 200v-28h16v-14q2-26 24-28v-12h4v12q22 2 24 28v14h16v28z"/>
+<path fill="#8a6700" d="M62 200V88h32v112z"/><path fill="#b98a00" d="M58 62h40v32H58z"/><path fill="#164f37" d="m58 62 20-42 20 42z"/><circle cx="78" cy="78" r="12" fill="#fffcf5" stroke="#1b1a17" stroke-width="2"/><path stroke="#1b1a17" stroke-width="2.500" stroke-linecap="round" d="M78 78v-8M78 78l6 4"/><path stroke="#6b4f00" stroke-width="2" d="M70 100v96M78 100v96M86 100v96"/>
+<path fill="#1f6b4a" d="M0 206h400v54H0z"/><g class="drift" fill="none" stroke="#6fa68b" stroke-width="3" stroke-linecap="round"><path d="M24 236h44M118 248h60M236 234h40M320 248h48"/></g>
+<path fill="#3d3830" d="M0 198h400v10H0z"/><path fill="#1f6b4a" stroke="#3d3830" stroke-width="7" d="M22 224a42 24 0 0 1 84 0M158 224a42 24 0 0 1 84 0M294 224a42 24 0 0 1 84 0"/>
+<g class="drive"><rect x="196" y="160" width="58" height="35" rx="4" fill="#c3202c"/><path fill="#fffcf5" d="M202 165h10v9h-10zM215 165h10v9h-10zM228 165h10v9h-10zM241 165h8v9h-8zM202 180h10v8h-10zM215 180h10v8h-10zM228 180h10v8h-10z"/><circle cx="210" cy="196" r="5" fill="#1b1a17"/><circle cx="241" cy="196" r="5" fill="#1b1a17"/></g>
+{% endmacro %}
+
+{% macro flights() %}
+<path fill="#d3e4da" d="M0 0h400v260H0z"/>
+<g class="drift" fill="#fffcf5"><path d="M36 56a14 14 0 0 1 26-7 17 17 0 0 1 31 7 9 9 0 0 1 0 18H38a9 9 0 0 1-2-18zM300 40a11 11 0 0 1 20-6 14 14 0 0 1 26 6 7 7 0 0 1 0 14h-44a7 7 0 0 1-2-14z"/></g>
+<circle cx="200" cy="330" r="212" fill="#1f6b4a"/><path fill="#6fa68b" d="M56 200q26-34 66-48 22 8 12 26t-30 20-14 34-30 28H18q10-34 38-60zM186 138q46-12 86 8 0 18-22 20t-20 22-26 6-8-26-10-30zM300 168q40 24 66 74l-24 18h-28q6-28-12-42t-2-50z"/>
+<path class="flow" fill="none" stroke="#fffcf5" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" d="M80 214Q134 20 318 196M80 214Q116 110 222 172M222 172Q262 116 318 196"/>
+<g fill="#e0a800" stroke="#1b1a17" stroke-width="2.500">{% for x, y in [(80, 214), (222, 172), (318, 196)] %}<circle class="pop p{{ loop.index * 2 }}" cx="{{ x }}" cy="{{ y }}" r="8"/>{% endfor %}</g>
+<g transform="translate(182 104)"><g class="fly"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M34 0q-4-6-14-6H8L-8-26h-9l7 20h-14l-8-10h-7l5 16-5 16h7l8-10h14l-7 20h9L8 6h12q10 0 14-6z"/></g></g>
+<g transform="translate(116 218) rotate(-6)"><g class="pop late"><rect x="-44" y="-28" width="88" height="56" rx="7" fill="#e0a800" stroke="#1b1a17" stroke-width="2.500"/><path fill="#1b1a17" d="M-44-16h88v9h-88z"/><circle cx="40" cy="24" r="18" fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500"/><path fill="#1f6b4a" d="M31 22h18v12H31z"/><path fill="none" stroke="#1f6b4a" stroke-width="3" d="M34.500 22v-4a5.500 5.500 0 0 1 11 0v4"/></g></g>
+{% endmacro %}
+
+{% macro paper(read=False) %}
+<path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M-28-76h42l14 14V0h-56z"/><path fill="#d8cfbc" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M14-76v14h14z"/>
+{% if read %}<path fill="#f3cf5b" d="M-22-50h32v9h-32zM-22-22h24v9h-24z"/>{% endif %}
+<path stroke="#5e584d" stroke-width="2.500" d="M-20-60h22M-20-45.500h28M-20-32h38M-20-17.500h20"/>
+{% if read %}<circle cx="24" cy="-6" r="13" fill="#1f6b4a"/><path fill="none" stroke="#fffcf5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="m18-6 4.500 4.500L31-11"/>{% endif %}
+{% endmacro %}
+{% macro documents() %}
+<path fill="#eadcbe" d="M0 0h400v260H0z"/><path fill="#d9c8a2" d="M0 228h400v32H0z"/>
+<path stroke="#3d3830" stroke-width="8" d="M50 206v40M350 206v40M200 206v40"/>
+<g transform="translate(46 194)"><g class="feed">{{ paper() }}</g></g>
+<g transform="translate(118 194)"><g class="feed f2">{{ paper() }}</g></g>
+<g transform="translate(288 194)"><g class="deliver">{{ paper(True) }}</g></g>
+<g transform="translate(354 194)"><g class="deliver f2">{{ paper(True) }}</g></g>
+<path fill="#1f6b4a" d="M158 92q0-10 10-10h74q10 0 10 10v102h-94z"/><path fill="#164f37" d="M158 150h94v44h-94z"/><path class="beam" fill="#e0a800" d="M168 160h74v8h-74z"/>
+<path fill="none" stroke="#fffcf5" stroke-width="2.500" d="m180 104 24 10 24-12M180 128l24-14 24 16M180 104l24 24M228 102l-24 26M180 128h48"/>
+<g fill="#fffcf5">{% for x, y in [(180, 104), (180, 128), (204, 114), (204, 128), (228, 102), (228, 130)] %}<circle class="blink b{{ loop.index0 % 5 }}" cx="{{ x }}" cy="{{ y }}" r="5"/>{% endfor %}</g>
+<path class="flow" fill="none" stroke="#a11c26" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" d="M204 78V56H72M208 78V56h110"/><circle cx="72" cy="56" r="6" fill="#a11c26"/><path fill="#a11c26" d="m334 56-14-8v16z"/>
+<rect x="14" y="194" width="372" height="15" rx="7.500" fill="#3d3830"/>
+<g class="flow" fill="none" stroke="#d8cfbc" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 22"><path d="M26 201.500h350"/></g>
+{% endmacro %}
+
+{% macro road() %}
+<path fill="#f7dc94" d="M0 0h400v260H0z"/>
+<g class="rise"><circle class="turn" cx="296" cy="112" r="60" fill="none" stroke="#e0a800" stroke-width="8" stroke-dasharray="6 12.850"/><circle cx="296" cy="112" r="42" fill="#e0a800"/></g>
+<path fill="#6fa68b" d="M0 196v-46q70-52 150-8t128-14 122 6v62z"/><g class="hills"><path fill="#1f6b4a" d="M-40 200v-20q60-34 130 0t140-8 120 6 110-10v32z"/></g>
+<path fill="#3d3830" d="M0 198h400v62H0z"/><path fill="#a11c26" d="M0 194h400v4H0z"/><path fill="#e0a800" d="M0 198h400v4H0z"/><path fill="#1f6b4a" d="M0 202h400v4H0z"/>
+<path class="lane" fill="none" stroke="#fffcf5" stroke-width="5" stroke-dasharray="34 26" d="M-60 246h520"/>
+<g class="ride"><g fill="none" stroke="#1b1a17"><g class="wheel"><circle cx="124" cy="206" r="25" stroke="#f7f3ea" stroke-width="5"/><path stroke="#f7f3ea" stroke-width="1.500" d="M99 206h50M124 181v50M106.500 188.500l35 35M141.500 188.500l-35 35"/></g><g class="wheel"><circle cx="204" cy="206" r="25" stroke="#f7f3ea" stroke-width="5"/><path stroke="#f7f3ea" stroke-width="1.500" d="M179 206h50M204 181v50M186.500 188.500l35 35M221.500 188.500l-35 35"/></g></g>
+<path fill="none" stroke="#e0a800" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M124 206h36l30-40h-50zM160 206l-24-48M204 206l-18-52h12"/><path stroke="#1b1a17" stroke-width="6" stroke-linecap="round" d="M126 156h20"/>
+<path fill="none" stroke="#1b1a17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M138 150l30 18-8 36h10"/><path fill="none" stroke="#a11c26" stroke-width="21" stroke-linecap="round" d="m140 142 22-34"/><path fill="none" stroke="#7a4a2e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="m162 112 16 24 18 14"/>
+<circle cx="174" cy="82" r="13" fill="#7a4a2e"/><path fill="#1f6b4a" d="M158 80a17 17 0 0 1 33-4q-16 0-33 4z"/></g>
+{% endmacro %}

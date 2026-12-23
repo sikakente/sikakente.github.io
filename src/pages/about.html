@@ -3,6 +3,10 @@
 {% import "diagrams/route.html" as d %}
 {% block title %}About | {{ site.name }}{% endblock %}
 {% block description %}Kenneth Mensah is a software engineer in London, UK, who grew up in Ghana. He builds applied AI, teaches, cooks, cycles and volunteers.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ "/assets/journey.css" | asset }}">
+<script src="{{ "/assets/journey.js" | asset }}" defer></script>
+{% endblock %}
 {% block main %}
 <header class="page-head">
 <div>
@@ -27,7 +31,7 @@
 <ul class="rows">
 <li><h3>In the kitchen</h3><p>I cook Ghanaian and Chinese food.</p></li>
 <li><h3>On the move</h3><p>I cycle to work and train with kettlebells.</p></li>
-<li><h3>Teaching through stories</h3><p>I want to write a book, and build a course, that make system design fun by teaching it through analogies from other disciplines and everyday life.</p></li>
+<li><h3>Teaching through stories</h3><p>I’m documenting system design in a fun way, explaining each idea with an analogy from everyday life or another discipline.</p></li>
 </ul>
 </section>
 
@@ -39,16 +43,35 @@
 
 <section aria-labelledby="route">
 <h2 id="route">The scenic route</h2>
-<figure class="wide-figure">
-{{ d.route() }}
-</figure>
-<ol class="rows timeline">
-<li><span>Ghana</span><p>Mfantsipim School, then Ashesi University, where I studied Management Information Systems and graduated summa cum laude. I also worked in IT at the African Regent Hotel in Accra.</p></li>
-<li><span>2015</span><p>A summer internship in Ohio, as a data analyst consultant for Progressive Insurance, through the College of Wooster’s AMRE programme (Applied Methods and Research Experience).</p></li>
-<li><span>2016</span><p>A summer at Bank of America Merrill Lynch in Chester, UK, then a year as a faculty intern at Ashesi, teaching algorithms and data structures to 60 students and mentoring two teams building Internet of Things projects.</p></li>
-<li><span>2017</span><p>Back to Bank of America Merrill Lynch full time: automation and analytics in Chester, UK, then finance systems in London as an AVP from 2020. Along the way I was tech lead for the EMEA team and led engineers in India.</p></li>
-<li><span>2021</span><p>Duffel Technology in London. Airline integrations in Elixir first, then site reliability engineering on the platform behind PCI DSS Level 1.</p></li>
-<li><span>2023</span><p>Rothesay Life in London, the UK’s largest pensions insurance specialist. Pension payroll, document AI, and the security tooling around them.</p></li>
-</ol>
+<p class="route-lead">Nine stops so far. Point at one for a glimpse, choose it to go there, or play the whole journey.</p>
+{{ d.journey([
+  {"id": "home", "place": "Ghana", "label": "growing up", "when": "Growing up", "by": "plane", "scene": "coast",
+   "alt": "A school on a green hill above the sea, with a painted fishing boat and a palm tree in the sun",
+   "text": "Mfantsipim School, then Ashesi University, where I studied Management Information Systems and graduated summa cum laude. I also worked in IT at the African Regent Hotel in Accra."},
+  {"id": "ohio", "place": "Ohio, USA", "label": "summer 2015", "when": "Summer 2015, Progressive Insurance", "by": "plane", "scene": "farm",
+   "alt": "A red barn beside corn that grows like the bars of a chart, with a rising trend line",
+   "text": "An internship as a data analyst consultant, through the College of Wooster’s AMRE programme (Applied Methods and Research Experience)."},
+  {"id": "chester", "place": "Chester, UK", "label": "summer 2016", "when": "Summer 2016, Bank of America Merrill Lynch", "by": "plane", "scene": "chester",
+   "alt": "Black and white timbered houses around Chester’s Eastgate Clock, and a traveller with a suitcase",
+   "text": "A summer analyst role, before I came back full time."},
+  {"id": "ashesi", "place": "Ghana", "label": "teaching, 2016", "when": "2016, Ashesi University", "by": "plane", "scene": "lesson",
+   "alt": "Students outdoors watching a binary tree being drawn on a blackboard, one with a hand up",
+   "text": "Back home for a year as a faculty intern, teaching algorithms and data structures to 60 students and mentoring two teams building Internet of Things projects."},
+  {"id": "automation", "place": "Chester, UK", "label": "2017", "when": "2017, Bank of America Merrill Lynch", "by": "plane", "scene": "servers",
+   "alt": "Racks of servers, where one failing machine is found and repaired automatically",
+   "text": "Full time, on automation and analytics for the bank’s servers. Along the way I was tech lead for the EMEA team and led engineers in India."},
+  {"id": "london", "place": "London, UK", "label": "2020", "when": "2020, Bank of America Merrill Lynch", "by": "train", "scene": "thames",
+   "alt": "The London skyline at sunset, with the big wheel turning and a red bus crossing the Thames",
+   "text": "Finance systems, as an AVP: end-of-day trade reporting and reconciliation."},
+  {"id": "duffel", "place": "London, UK", "label": "2021", "when": "2021, Duffel Technology", "by": "bike", "scene": "flights",
+   "alt": "A plane flying between airports on a globe, and a payment card with a padlock",
+   "text": "Airline integrations in Elixir first, then site reliability engineering on the platform behind PCI DSS Level 1."},
+  {"id": "rothesay", "place": "London, UK", "label": "2023", "when": "2023, Rothesay Life", "by": "bike", "scene": "documents",
+   "alt": "Documents on a conveyor belt, read by a machine that highlights and checks them",
+   "text": "The UK’s largest pensions insurance specialist. Pension payroll, document AI, and the security tooling around them."},
+  {"id": "now", "place": "Still going", "short": "Now", "label": "still going", "when": "Now, in London, UK", "by": "bike", "scene": "road",
+   "alt": "A cyclist riding a kente-edged road towards the sunrise",
+   "text": "Building document AI and pension systems at work. In my own time, writing Rust in docflow-rs and documenting system design through fun analogies."},
+]) }}
 </section>
 {% endblock %}

@@ -25,7 +25,9 @@
 <link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=a11780f0">
+<link rel="stylesheet" href="/assets/site.css?v=9cc29874">
+<link rel="stylesheet" href="/assets/journey.css?v=66858dba">
+<script src="/assets/journey.js?v=01f1f1fc" defer></script>
 </head>
 <body class="about">
 <a class="skip" href="#main">Skip to content</a>
@@ -67,7 +69,7 @@
 <ul class="rows">
 <li><h3>In the kitchen</h3><p>I cook Ghanaian and Chinese food.</p></li>
 <li><h3>On the move</h3><p>I cycle to work and train with kettlebells.</p></li>
-<li><h3>Teaching through stories</h3><p>I want to write a book, and build a course, that make system design fun by teaching it through analogies from other disciplines and everyday life.</p></li>
+<li><h3>Teaching through stories</h3><p>I’m documenting system design in a fun way, explaining each idea with an analogy from everyday life or another discipline.</p></li>
 </ul>
 </section>
 
@@ -79,42 +81,280 @@
 
 <section aria-labelledby="route">
 <h2 id="route">The scenic route</h2>
-<figure class="wide-figure">
-<svg class="diagram wide route" viewBox="0 0 760 218" role="img" aria-labelledby="ro-t">
-<title id="ro-t">Kenneth’s route: Ghana, Ohio in 2015, Chester in 2016, back to Ghana later that year, Chester again in 2017, and London from 2020.</title>
-<path class="band" d="M20 26H740V142H20"/>
-<g class="stop"><circle cx="20" cy="26" r="13"/><circle class="dot" cx="20" cy="26" r="4.500"/><text class="h" x="7" y="69">Ghana</text><text class="s" x="7" y="88">where I grew up</text></g>
-<g class="stop"><circle cx="290" cy="26" r="13"/><circle class="dot" cx="290" cy="26" r="4.500"/><text class="h" x="277" y="69">Ohio</text><text class="s" x="277" y="88">summer 2015</text></g>
-<g class="stop"><circle cx="560" cy="26" r="13"/><circle class="dot" cx="560" cy="26" r="4.500"/><text class="h" x="547" y="69">Chester, UK</text><text class="s" x="547" y="88">summer 2016</text></g>
-
-<g class="stop"><circle cx="560" cy="142" r="13"/><circle class="dot" cx="560" cy="142" r="4.500"/><text class="h" x="547" y="185">Ghana</text><text class="s" x="547" y="204">back to teach, 2016</text></g>
-<g class="stop"><circle cx="290" cy="142" r="13"/><circle class="dot" cx="290" cy="142" r="4.500"/><text class="h" x="277" y="185">Chester, UK</text><text class="s" x="277" y="204">back to work, 2017</text></g>
-<g class="stop last"><circle cx="20" cy="142" r="13"/><circle class="dot" cx="20" cy="142" r="4.500"/><text class="h" x="7" y="185">London, UK</text><text class="s" x="7" y="204">since 2020</text></g>
-
-</svg>
-<svg class="diagram narrow route" viewBox="0 0 340 330" role="img" aria-labelledby="ron-t">
-<title id="ron-t">Kenneth’s route: Ghana, Ohio, Chester, Ghana, Chester, and London since 2020.</title>
-<path class="band" d="M20 26H325V142H20V258H200"/>
-<g class="stop"><circle cx="20" cy="26" r="13"/><circle class="dot" cx="20" cy="26" r="4.500"/><text class="h" x="7" y="69">Ghana</text><text class="s" x="7" y="88">where I grew up</text></g>
-<g class="stop"><circle cx="200" cy="26" r="13"/><circle class="dot" cx="200" cy="26" r="4.500"/><text class="h" x="187" y="69">Ohio</text><text class="s" x="187" y="88">summer 2015</text></g>
-
-<g class="stop"><circle cx="200" cy="142" r="13"/><circle class="dot" cx="200" cy="142" r="4.500"/><text class="h" x="187" y="185">Chester, UK</text><text class="s" x="187" y="204">summer 2016</text></g>
-<g class="stop"><circle cx="56" cy="142" r="13"/><circle class="dot" cx="56" cy="142" r="4.500"/><text class="h" x="43" y="185">Ghana</text><text class="s" x="43" y="204">back to teach, 2016</text></g>
-
-<g class="stop"><circle cx="56" cy="258" r="13"/><circle class="dot" cx="56" cy="258" r="4.500"/><text class="h" x="43" y="301">Chester, UK</text><text class="s" x="43" y="320">back to work, 2017</text></g>
-<g class="stop last"><circle cx="200" cy="258" r="13"/><circle class="dot" cx="200" cy="258" r="4.500"/><text class="h" x="187" y="301">London, UK</text><text class="s" x="187" y="320">since 2020</text></g>
-
+<p class="route-lead">Nine stops so far. Point at one for a glimpse, choose it to go there, or play the whole journey.</p>
+<div class="journey" data-journey>
+<div class="journey-map">
+<svg class="diagram wide route" viewBox="0 0 800 212" role="group" aria-label="Stops on the route">
+<path class="track" d="M20 26H782V142H187"/><path class="band" d="M20 26H782V142H187"/><path class="onward" d="M187 142H34"/><path class="onward tip" d="m36 131-14 11 14 11"/>
+<a class="stop" href="#stop-home"><rect class="hit" x="2" y="6" width="112" height="86" rx="6"/><circle cx="20" cy="26" r="13"/><circle class="dot" cx="20" cy="26" r="4.500"/><text class="h" x="7" y="67">Ghana</text><text class="s" x="7" y="86">growing up</text></a>
+<a class="stop" href="#stop-ohio"><rect class="hit" x="169" y="6" width="112" height="86" rx="6"/><circle cx="187" cy="26" r="13"/><circle class="dot" cx="187" cy="26" r="4.500"/><text class="h" x="174" y="67">Ohio, USA</text><text class="s" x="174" y="86">summer 2015</text></a>
+<a class="stop" href="#stop-chester"><rect class="hit" x="336" y="6" width="112" height="86" rx="6"/><circle cx="354" cy="26" r="13"/><circle class="dot" cx="354" cy="26" r="4.500"/><text class="h" x="341" y="67">Chester, UK</text><text class="s" x="341" y="86">summer 2016</text></a>
+<a class="stop" href="#stop-ashesi"><rect class="hit" x="503" y="6" width="112" height="86" rx="6"/><circle cx="521" cy="26" r="13"/><circle class="dot" cx="521" cy="26" r="4.500"/><text class="h" x="508" y="67">Ghana</text><text class="s" x="508" y="86">teaching, 2016</text></a>
+<a class="stop" href="#stop-automation"><rect class="hit" x="654" y="6" width="112" height="86" rx="6"/><circle cx="672" cy="26" r="13"/><circle class="dot" cx="672" cy="26" r="4.500"/><text class="h" x="659" y="67">Chester, UK</text><text class="s" x="659" y="86">2017</text></a>
+<a class="stop" href="#stop-london"><rect class="hit" x="654" y="122" width="112" height="86" rx="6"/><circle cx="672" cy="142" r="13"/><circle class="dot" cx="672" cy="142" r="4.500"/><text class="h" x="659" y="183">London, UK</text><text class="s" x="659" y="202">2020</text></a>
+<a class="stop" href="#stop-duffel"><rect class="hit" x="503" y="122" width="112" height="86" rx="6"/><circle cx="521" cy="142" r="13"/><circle class="dot" cx="521" cy="142" r="4.500"/><text class="h" x="508" y="183">London, UK</text><text class="s" x="508" y="202">2021</text></a>
+<a class="stop" href="#stop-rothesay"><rect class="hit" x="336" y="122" width="112" height="86" rx="6"/><circle cx="354" cy="142" r="13"/><circle class="dot" cx="354" cy="142" r="4.500"/><text class="h" x="341" y="183">London, UK</text><text class="s" x="341" y="202">2023</text></a>
+<a class="stop" href="#stop-now"><rect class="hit" x="169" y="122" width="112" height="86" rx="6"/><circle cx="187" cy="142" r="13"/><circle class="dot" cx="187" cy="142" r="4.500"/><text class="h" x="174" y="183">Now</text><text class="s" x="174" y="202">still going</text></a>
+<g class="traveller" aria-hidden="true"><circle r="17"/><circle class="dot" r="5"/>
+<path class="plane" d="M12 0q-1.500-2.300-5-2.300H3L-3-10h-3.300l2.600 7.700H-9l-3-3.700h-2.600L-12.800 0l-1.800 6h2.600l3-3.700h5.300L-6.300 10H-3l6-7.700h4Q10.500 2.300 12 0z"/>
+<path class="train" d="M-9-8q0-2 2-2H7q2 0 2 2V4q0 2-2 2l3 4H7L4.500 7h-9L-7 10h-3l3-4q-2 0-2-2zm3 1v5H6v-5zm0 8.500v2.500h3V1.500zm9 0v2.500h3V1.500z" fill-rule="evenodd"/>
+<path class="bike" d="M-7 4 -2-4h7L1 4h-8m8 0-5-8M7 4 4-7h4M-11 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0M3 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></g>
 </svg>
 
-</figure>
-<ol class="rows timeline">
-<li><span>Ghana</span><p>Mfantsipim School, then Ashesi University, where I studied Management Information Systems and graduated summa cum laude. I also worked in IT at the African Regent Hotel in Accra.</p></li>
-<li><span>2015</span><p>A summer internship in Ohio, as a data analyst consultant for Progressive Insurance, through the College of Wooster’s AMRE programme (Applied Methods and Research Experience).</p></li>
-<li><span>2016</span><p>A summer at Bank of America Merrill Lynch in Chester, UK, then a year as a faculty intern at Ashesi, teaching algorithms and data structures to 60 students and mentoring two teams building Internet of Things projects.</p></li>
-<li><span>2017</span><p>Back to Bank of America Merrill Lynch full time: automation and analytics in Chester, UK, then finance systems in London as an AVP from 2020. Along the way I was tech lead for the EMEA team and led engineers in India.</p></li>
-<li><span>2021</span><p>Duffel Technology in London. Airline integrations in Elixir first, then site reliability engineering on the platform behind PCI DSS Level 1.</p></li>
-<li><span>2023</span><p>Rothesay Life in London, the UK’s largest pensions insurance specialist. Pension payroll, document AI, and the security tooling around them.</p></li>
-</ol>
+<svg class="diagram narrow route" viewBox="-14 0 354 304" role="group" aria-label="Stops on the route">
+<path class="track" d="M20 26H330V130H-6V234H240"/><path class="band" d="M20 26H330V130H-6V234H240"/><path class="onward" d="M240 234h82"/><path class="onward tip" d="m320 223 14 11-14 11"/>
+<a class="stop" href="#stop-home"><rect class="hit" x="2" y="6" width="112" height="86" rx="6"/><circle cx="20" cy="26" r="13"/><circle class="dot" cx="20" cy="26" r="4.500"/><text class="h" x="7" y="67">Ghana</text><text class="s" x="7" y="86">growing up</text></a>
+<a class="stop" href="#stop-ohio"><rect class="hit" x="112" y="6" width="112" height="86" rx="6"/><circle cx="130" cy="26" r="13"/><circle class="dot" cx="130" cy="26" r="4.500"/><text class="h" x="117" y="67">Ohio, USA</text><text class="s" x="117" y="86">summer 2015</text></a>
+<a class="stop" href="#stop-chester"><rect class="hit" x="222" y="6" width="112" height="86" rx="6"/><circle cx="240" cy="26" r="13"/><circle class="dot" cx="240" cy="26" r="4.500"/><text class="h" x="227" y="67">Chester, UK</text><text class="s" x="227" y="86">summer 2016</text></a>
+<a class="stop" href="#stop-ashesi"><rect class="hit" x="222" y="110" width="112" height="86" rx="6"/><circle cx="240" cy="130" r="13"/><circle class="dot" cx="240" cy="130" r="4.500"/><text class="h" x="227" y="171">Ghana</text><text class="s" x="227" y="190">teaching, 2016</text></a>
+<a class="stop" href="#stop-automation"><rect class="hit" x="112" y="110" width="112" height="86" rx="6"/><circle cx="130" cy="130" r="13"/><circle class="dot" cx="130" cy="130" r="4.500"/><text class="h" x="117" y="171">Chester, UK</text><text class="s" x="117" y="190">2017</text></a>
+<a class="stop" href="#stop-london"><rect class="hit" x="2" y="110" width="112" height="86" rx="6"/><circle cx="20" cy="130" r="13"/><circle class="dot" cx="20" cy="130" r="4.500"/><text class="h" x="7" y="171">London, UK</text><text class="s" x="7" y="190">2020</text></a>
+<a class="stop" href="#stop-duffel"><rect class="hit" x="2" y="214" width="112" height="86" rx="6"/><circle cx="20" cy="234" r="13"/><circle class="dot" cx="20" cy="234" r="4.500"/><text class="h" x="7" y="275">London, UK</text><text class="s" x="7" y="294">2021</text></a>
+<a class="stop" href="#stop-rothesay"><rect class="hit" x="112" y="214" width="112" height="86" rx="6"/><circle cx="130" cy="234" r="13"/><circle class="dot" cx="130" cy="234" r="4.500"/><text class="h" x="117" y="275">London, UK</text><text class="s" x="117" y="294">2023</text></a>
+<a class="stop" href="#stop-now"><rect class="hit" x="222" y="214" width="112" height="86" rx="6"/><circle cx="240" cy="234" r="13"/><circle class="dot" cx="240" cy="234" r="4.500"/><text class="h" x="227" y="275">Now</text><text class="s" x="227" y="294">still going</text></a>
+<g class="traveller" aria-hidden="true"><circle r="17"/><circle class="dot" r="5"/>
+<path class="plane" d="M12 0q-1.500-2.300-5-2.300H3L-3-10h-3.300l2.600 7.700H-9l-3-3.700h-2.600L-12.800 0l-1.800 6h2.600l3-3.700h5.300L-6.300 10H-3l6-7.700h4Q10.500 2.300 12 0z"/>
+<path class="train" d="M-9-8q0-2 2-2H7q2 0 2 2V4q0 2-2 2l3 4H7L4.500 7h-9L-7 10h-3l3-4q-2 0-2-2zm3 1v5H6v-5zm0 8.500v2.500h3V1.500zm9 0v2.500h3V1.500z" fill-rule="evenodd"/>
+<path class="bike" d="M-7 4 -2-4h7L1 4h-8m8 0-5-8M7 4 4-7h4M-11 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0M3 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></g>
+</svg>
+
+</div>
+<div class="panels">
+<article class="panel" id="stop-home" data-by="plane">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="A school on a green hill above the sea, with a painted fishing boat and a palm tree in the sun">
+<path fill="#f7dc94" d="M0 0h400v260H0z"/>
+<circle class="turn" cx="262" cy="72" r="43" fill="none" stroke="#e0a800" stroke-width="7" stroke-dasharray="5 11.880"/>
+<circle cx="262" cy="72" r="29" fill="#e0a800"/>
+<path fill="#1f6b4a" d="M0 168h400v92H0z"/>
+<g class="drift" fill="none" stroke="#6fa68b" stroke-width="3" stroke-linecap="round"><path d="M172 186q12-7 24 0t24 0M330 182q10-6 20 0t20 0M196 212q12-7 24 0t24 0"/></g>
+<path fill="#164f37" d="M0 184V138Q74 96 176 184z"/>
+<g class="flag"><path fill="#a11c26" d="M84 58h30v7H84z"/><path fill="#e0a800" d="M84 65h30v7H84z"/><path fill="#1f6b4a" d="M84 72h30v7H84z"/><circle cx="99" cy="68.500" r="2.500" fill="#1b1a17"/></g>
+<path stroke="#1b1a17" stroke-width="3" d="M84 100V56"/>
+<path fill="#fffcf5" d="M38 110h92v42H38z"/><path fill="#a11c26" d="M30 112 46 92h76l16 20z"/>
+<path fill="#1b1a17" d="M76 152v-18a8 8 0 0 1 16 0v18zM48 122h12v13H48zM108 122h12v13h-12z"/>
+<path fill="#ecc98e" d="M0 226Q90 204 196 224T400 214v46H0z"/>
+<g class="bob"><path stroke="#1b1a17" stroke-width="3" d="M258 192v-42"/><path fill="#fffcf5" d="M261 150v32h30z"/><path fill="#a11c26" d="M206 184q54 18 112 0l-14 22q-42 10-84 0z"/><path fill="none" stroke="#e0a800" stroke-width="5" stroke-dasharray="9 7" d="M216 194q46 13 92 0"/></g>
+<path fill="none" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round" d="M352 240q-14-52 4-108"/>
+<g class="sway" fill="#1f6b4a"><path d="M356 132q-34-28-62 6 36-14 62-6zM356 132q-22-42-60-26 38 4 60 26zM356 132q-2-44 34-48-20 22-34 48zM356 132q30-24 50 6-28-10-50-6zM356 132q-34-4-44 38 18-28 44-38zM356 132q26 0 34 36-18-24-34-36z"/></g>
+</svg>
+
+<div><p class="meta">Growing up</p><h3>Ghana</h3><p>Mfantsipim School, then Ashesi University, where I studied Management Information Systems and graduated summa cum laude. I also worked in IT at the African Regent Hotel in Accra.</p></div>
+</article>
+<article class="panel" id="stop-ohio" data-by="plane">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="A red barn beside corn that grows like the bars of a chart, with a rising trend line">
+<path fill="#dce8d8" d="M0 0h400v260H0z"/>
+<g class="drift" fill="#fffcf5"><path d="M56 50a14 14 0 0 1 26-7 17 17 0 0 1 31 7 9 9 0 0 1 0 18H58a9 9 0 0 1-2-18zM246 34a11 11 0 0 1 20-6 14 14 0 0 1 26 6 7 7 0 0 1 0 14h-44a7 7 0 0 1-2-14z"/></g>
+<path fill="#8db27e" d="M0 172q110-34 220-8t180-8v104H0z"/><path fill="#5f9462" d="M0 206h400v54H0z"/>
+<path fill="none" stroke="#4d7f52" stroke-width="4" d="M0 222h400M0 240h400"/>
+<path fill="#d8cfbc" d="M140 104h28v104h-28z"/><path fill="#5e584d" d="M140 104a14 14 0 0 1 28 0z"/><path stroke="#b9ae97" stroke-width="3" d="M140 128h28M140 152h28M140 176h28"/>
+<path fill="#a11c26" d="M38 128h92v80H38z"/><path fill="#7d131c" d="M28 130 46 98l38-20 38 20 18 32z"/><path fill="#fffcf5" d="M74 100h20v18H74z"/>
+<path fill="#7d131c" stroke="#fffcf5" stroke-width="4" d="M62 158h44v50H62z"/><path stroke="#fffcf5" stroke-width="4" d="m62 158 44 50m0-50-44 50"/>
+<g class="grow g1"><path fill="#1f6b4a" d="M200 212q-10-12 2-19 2 9 6 19zM218 212q10-12-2-19-2 9-6 19z"/><rect x="200" y="174" width="18" height="38" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M206 180v28M212 180v28"/></g>
+<g class="grow g2"><path fill="#1f6b4a" d="M230 212q-10-18 2-28 2 14 6 28zM248 212q10-18-2-28-2 14-6 28z"/><rect x="230" y="156" width="18" height="56" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M236 162v46M242 162v46"/></g>
+<g class="grow g3"><path fill="#1f6b4a" d="M260 212q-10-16 2-24 2 12 6 24zM278 212q10-16-2-24-2 12-6 24z"/><rect x="260" y="164" width="18" height="48" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M266 170v38M272 170v38"/></g>
+<g class="grow g4"><path fill="#1f6b4a" d="M290 212q-10-26 2-39 2 19 6 39zM308 212q10-26-2-39-2 19-6 39z"/><rect x="290" y="134" width="18" height="78" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M296 140v68M302 140v68"/></g>
+<g class="grow g5"><path fill="#1f6b4a" d="M320 212q-10-32 2-48 2 24 6 48zM338 212q10-32-2-48-2 24-6 48z"/><rect x="320" y="116" width="18" height="96" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M326 122v86M332 122v86"/></g>
+<g class="grow g6"><path fill="#1f6b4a" d="M350 212q-10-40 2-61 2 30 6 61zM368 212q10-40-2-61-2 30-6 61z"/><rect x="350" y="90" width="18" height="122" rx="8" fill="#e0a800"/><path stroke="#b98a00" stroke-width="2" stroke-dasharray="2 5" d="M356 96v112M362 96v112"/></g>
+<path class="draw" pathLength="1" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m209 158 30-18 30 8 30-30 30-18 30-26"/>
+<path class="pop late" fill="#1b1a17" d="m374 62-18 4 11 13z"/>
+</svg>
+
+<div><p class="meta">Summer 2015, Progressive Insurance</p><h3>Ohio, USA</h3><p>An internship as a data analyst consultant, through the College of Wooster’s AMRE programme (Applied Methods and Research Experience).</p></div>
+</article>
+<article class="panel" id="stop-chester" data-by="plane">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="Black and white timbered houses around Chester’s Eastgate Clock, and a traveller with a suitcase">
+<path fill="#eed6bd" d="M0 0h400v260H0z"/><path fill="#c8b592" d="M0 216h400v44H0z"/>
+<g class="drift" fill="#fffcf5"><path d="M42 42a11 11 0 0 1 20-6 14 14 0 0 1 26 6 7 7 0 0 1 0 14H44a7 7 0 0 1-2-14zM318 30a9 9 0 0 1 17-5 11 11 0 0 1 21 5 6 6 0 0 1 0 12h-36a6 6 0 0 1-2-12z"/></g>
+<path fill="#fffcf5" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round" d="M12 218V116l32-40 32 40v102z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="M12 116h64M12 164h64M44 78v38M28 98v18M60 98v18M12 164l14-48M76 164l-14-48"/>
+<path fill="#f0c95a" stroke="#1b1a17" stroke-width="3" d="M32 128h24v24H32zM44 128v24"/>
+<path fill="#1f6b4a" d="M20 176h48v10H20z"/><path fill="#3d3830" d="M24 186h20v32H24zM49 186h15v20H49z"/>
+<path fill="#fffcf5" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round" d="M76 218V116l32-40 32 40v102z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="M76 116h64M76 164h64M108 78v38M92 98v18M124 98v18M76 164l14-48M140 164l-14-48"/>
+<path fill="#f0c95a" stroke="#1b1a17" stroke-width="3" d="M96 128h24v24H96zM108 128v24"/>
+<path fill="#1f6b4a" d="M84 176h48v10H84z"/><path fill="#3d3830" d="M88 186h20v32H88zM113 186h15v20H113z"/>
+<path fill="#fffcf5" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round" d="M260 218V116l32-40 32 40v102z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="M260 116h64M260 164h64M292 78v38M276 98v18M308 98v18M260 164l14-48M324 164l-14-48"/>
+<path fill="#f0c95a" stroke="#1b1a17" stroke-width="3" d="M280 128h24v24H280zM292 128v24"/>
+<path fill="#1f6b4a" d="M268 176h48v10H268z"/><path fill="#3d3830" d="M272 186h20v32H272zM297 186h15v20H297z"/>
+<path fill="#fffcf5" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round" d="M324 218V116l32-40 32 40v102z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="M324 116h64M324 164h64M356 78v38M340 98v18M372 98v18M324 164l14-48M388 164l-14-48"/>
+<path fill="#f0c95a" stroke="#1b1a17" stroke-width="3" d="M344 128h24v24H344zM356 128v24"/>
+<path fill="#1f6b4a" d="M332 176h48v10H332z"/><path fill="#3d3830" d="M336 186h20v32H336zM361 186h15v20H361z"/>
+
+<path fill="#b96a4e" d="M140 142h120v76h-26v-22a34 34 0 0 0-68 0v22h-26z"/><path fill="#99523a" d="M136 134h128v10H136z"/>
+<path fill="none" stroke="#1b1a17" stroke-width="4" d="m172 134 14-56M228 134l-14-56M180 112h40M178 134l44-22M222 134l-44-22"/>
+<path fill="#a11c26" d="M176 52q24-4 24-32 0 28 24 32z"/><circle cx="200" cy="18" r="4" fill="#e0a800"/>
+<circle cx="200" cy="78" r="27" fill="#fffcf5" stroke="#a11c26" stroke-width="6"/><circle cx="200" cy="78" r="21" fill="none" stroke="#e0a800" stroke-width="3" stroke-dasharray="3 7.996"/>
+<g transform="rotate(-55 200 78)"><path class="hand hour" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" d="M200 78v-11"/></g><g transform="rotate(60 200 78)"><path class="hand minute" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" d="M200 78v-17"/></g>
+<g transform="translate(200 244)"><g class="arrive"><g class=""><path fill="none" stroke="#1b1a17" stroke-width="7" stroke-linecap="round" d="m0-26-7 24M2-26l9 24"/><path fill="#1f6b4a" d="M-11-30q-2-28 11-30 13 2 12 30z"/><circle cy="-69" r="9" fill="#7a4a2e"/><path fill="#1b1a17" d="M-9.500-69a9.500 9.500 0 0 1 19 0q-9-6-19 0z"/></g>
+<path fill="#e0a800" stroke="#1b1a17" stroke-width="2.500" d="M16-24h24v20H16z"/><path fill="none" stroke="#1b1a17" stroke-width="3" d="M23-24v-6h10v6M10-50q12 6 18 20"/></g></g>
+</svg>
+
+<div><p class="meta">Summer 2016, Bank of America Merrill Lynch</p><h3>Chester, UK</h3><p>A summer analyst role, before I came back full time.</p></div>
+</article>
+<article class="panel" id="stop-ashesi" data-by="plane">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="Students outdoors watching a binary tree being drawn on a blackboard, one with a hand up">
+<path fill="#f7dc94" d="M0 0h400v260H0z"/><path fill="#d9ad6a" d="M0 188h400v72H0z"/>
+<path fill="#6b4a2b" d="M44 200q14-60 4-110h24q-8 50 10 110z"/>
+<g class="sway" fill="#1f6b4a"><circle cx="24" cy="62" r="42"/><circle cx="74" cy="42" r="46"/><circle cx="112" cy="74" r="34"/><circle cx="58" cy="84" r="34" fill="#164f37"/></g>
+<path stroke="#6b4a2b" stroke-width="7" stroke-linecap="round" d="m184 206 14-50M336 206l-14-50"/>
+<path fill="#164f37" stroke="#6b4a2b" stroke-width="7" stroke-linejoin="round" d="M164 42h192v122H164z"/>
+<path class="draw" pathLength="1" fill="none" stroke="#fffcf5" stroke-width="3" d="M260 62l-46 38M260 62l46 38M214 100l-22 40M214 100l22 40M306 100l-22 40M306 100l22 40"/>
+<g fill="#e0a800" stroke="#164f37" stroke-width="2"><circle class="pop p1" cx="260" cy="62" r="10"/><circle class="pop p2" cx="214" cy="100" r="10"/><circle class="pop p3" cx="306" cy="100" r="10"/><circle class="pop p4" cx="192" cy="140" r="10"/><circle class="pop p5" cx="236" cy="140" r="10"/><circle class="pop p6" cx="284" cy="140" r="10"/><circle class="pop p7" cx="328" cy="140" r="10"/></g>
+<g transform="translate(378 216) scale(1.150)"><g class=""><path fill="none" stroke="#1b1a17" stroke-width="7" stroke-linecap="round" d="m0-26-7 24M2-26l9 24"/><path fill="#a11c26" d="M-11-30q-2-28 11-30 13 2 12 30z"/><circle cy="-69" r="9" fill="#7a4a2e"/><path fill="#1b1a17" d="M-9.500-69a9.500 9.500 0 0 1 19 0q-9-6-19 0z"/></g>
+<path class="point" fill="none" stroke="#7a4a2e" stroke-width="6" stroke-linecap="round" d="M-7-50q-10 0-18-14"/></g>
+<g class="wave"><path fill="none" stroke="#1f6b4a" stroke-width="13" stroke-linecap="round" d="M194 256q12-10 13-24"/><path fill="none" stroke="#7a4a2e" stroke-width="8" stroke-linecap="round" d="M207 230V206"/><circle cx="207" cy="200" r="6.500" fill="#7a4a2e"/></g>
+<path fill="#fffcf5" d="M8 262q2-24 28-24t28 24z"/><circle cx="36" cy="224" r="16" fill="#6a3f27"/><path fill="#1b1a17" d="M19 228a17 19 0 1 1 34 0q-17 10-34 0z"/>
+<path fill="#e0a800" d="M76 262q2-24 28-24t28 24z"/><circle cx="104" cy="224" r="16" fill="#7a4a2e"/><path fill="#1b1a17" d="M87 228a17 19 0 1 1 34 0q-17 10-34 0z"/>
+<path fill="#1f6b4a" d="M144 262q2-24 28-24t28 24z"/><circle cx="172" cy="224" r="16" fill="#7a4a2e"/><path fill="#1b1a17" d="M155 228a17 19 0 1 1 34 0q-17 10-34 0z"/>
+<path fill="#fffcf5" d="M216 262q2-24 28-24t28 24z"/><circle cx="244" cy="224" r="16" fill="#5c3521"/><path fill="#1b1a17" d="M227 228a17 19 0 1 1 34 0q-17 10-34 0z"/>
+<path fill="#a11c26" d="M284 262q2-24 28-24t28 24z"/><circle cx="312" cy="224" r="16" fill="#7a4a2e"/><path fill="#1b1a17" d="M295 228a17 19 0 1 1 34 0q-17 10-34 0z"/>
+</svg>
+
+<div><p class="meta">2016, Ashesi University</p><h3>Ghana</h3><p>Back home for a year as a faculty intern, teaching algorithms and data structures to 60 students and mentoring two teams building Internet of Things projects.</p></div>
+</article>
+<article class="panel" id="stop-automation" data-by="plane">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="Racks of servers, where one failing machine is found and repaired automatically">
+<path fill="#164f37" d="M0 0h400v260H0z"/><path fill="#0f3a28" d="M0 222h400v38H0z"/>
+<path class="flow" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" d="M72 66V40h256v26M157 66V40M243 66V40"/>
+<g class="turn"><circle cx="200" cy="38" r="20" fill="#e0a800"/><path fill="none" stroke="#1b1a17" stroke-width="3.500" stroke-linecap="round" d="M190.500 35a10 10 0 0 1 18-3M209.500 41a10 10 0 0 1-18 3"/><path fill="#1b1a17" d="m212 25-1 11-9-5zM188 51l1-11 9 5z"/></g>
+<rect x="40" y="70" width="65" height="154" rx="5" fill="#0b2c1f" stroke="#6fa68b" stroke-width="3"/>
+<rect x="48" y="80" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 85h25M66 89h25"/>
+<circle class="blink b0" cx="56" cy="87" r="3" fill="#9fe0b8"/>
+<rect x="48" y="100" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 105h25M66 109h25"/>
+<circle class="blink b2" cx="56" cy="107" r="3" fill="#e0a800"/>
+<rect x="48" y="120" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 125h25M66 129h25"/>
+<circle class="blink b4" cx="56" cy="127" r="3" fill="#e0a800"/>
+<rect x="48" y="140" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 145h25M66 149h25"/>
+<circle class="blink b1" cx="56" cy="147" r="3" fill="#9fe0b8"/>
+<rect x="48" y="160" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 165h25M66 169h25"/>
+<circle class="blink b3" cx="56" cy="167" r="3" fill="#e0a800"/>
+<rect x="48" y="180" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 185h25M66 189h25"/>
+<circle class="blink b0" cx="56" cy="187" r="3" fill="#e0a800"/>
+<rect x="48" y="200" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M66 205h25M66 209h25"/>
+<circle class="blink b2" cx="56" cy="207" r="3" fill="#9fe0b8"/>
+<rect x="125" y="70" width="65" height="154" rx="5" fill="#0b2c1f" stroke="#6fa68b" stroke-width="3"/>
+<rect x="133" y="80" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 85h25M151 89h25"/>
+<circle class="blink b3" cx="141" cy="87" r="3" fill="#e0a800"/>
+<rect x="133" y="100" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 105h25M151 109h25"/>
+<circle class="blink b0" cx="141" cy="107" r="3" fill="#e0a800"/>
+<rect x="133" y="120" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 125h25M151 129h25"/>
+<circle class="blink b2" cx="141" cy="127" r="3" fill="#9fe0b8"/>
+<rect x="133" y="140" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 145h25M151 149h25"/>
+<circle class="blink b4" cx="141" cy="147" r="3" fill="#e0a800"/>
+<rect x="133" y="160" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 165h25M151 169h25"/>
+<circle class="blink b1" cx="141" cy="167" r="3" fill="#e0a800"/>
+<rect x="133" y="180" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 185h25M151 189h25"/>
+<circle class="blink b3" cx="141" cy="187" r="3" fill="#9fe0b8"/>
+<rect x="133" y="200" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M151 205h25M151 209h25"/>
+<circle class="blink b0" cx="141" cy="207" r="3" fill="#e0a800"/>
+<rect x="210" y="70" width="65" height="154" rx="5" fill="#0b2c1f" stroke="#6fa68b" stroke-width="3"/>
+<rect x="218" y="80" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 85h25M236 89h25"/>
+<circle class="blink b1" cx="226" cy="87" r="3" fill="#e0a800"/>
+<rect x="218" y="100" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 105h25M236 109h25"/>
+<circle class="blink b3" cx="226" cy="107" r="3" fill="#9fe0b8"/>
+<rect x="218" y="120" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 125h25M236 129h25"/>
+<circle class="blink b0" cx="226" cy="127" r="3" fill="#e0a800"/>
+<rect x="218" y="140" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 145h25M236 149h25"/>
+<rect class="alarm" x="218" y="140" width="49" height="14" rx="2" fill="#d8323f"/><circle class="blink b2" cx="226" cy="147" r="3" fill="#e0a800"/>
+<rect x="218" y="160" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 165h25M236 169h25"/>
+<circle class="blink b4" cx="226" cy="167" r="3" fill="#9fe0b8"/>
+<rect x="218" y="180" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 185h25M236 189h25"/>
+<circle class="blink b1" cx="226" cy="187" r="3" fill="#e0a800"/>
+<rect x="218" y="200" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M236 205h25M236 209h25"/>
+<circle class="blink b3" cx="226" cy="207" r="3" fill="#e0a800"/>
+<rect x="295" y="70" width="65" height="154" rx="5" fill="#0b2c1f" stroke="#6fa68b" stroke-width="3"/>
+<rect x="303" y="80" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 85h25M321 89h25"/>
+<circle class="blink b4" cx="311" cy="87" r="3" fill="#9fe0b8"/>
+<rect x="303" y="100" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 105h25M321 109h25"/>
+<circle class="blink b1" cx="311" cy="107" r="3" fill="#e0a800"/>
+<rect x="303" y="120" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 125h25M321 129h25"/>
+<circle class="blink b3" cx="311" cy="127" r="3" fill="#e0a800"/>
+<rect x="303" y="140" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 145h25M321 149h25"/>
+<circle class="blink b0" cx="311" cy="147" r="3" fill="#9fe0b8"/>
+<rect x="303" y="160" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 165h25M321 169h25"/>
+<circle class="blink b2" cx="311" cy="167" r="3" fill="#e0a800"/>
+<rect x="303" y="180" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 185h25M321 189h25"/>
+<circle class="blink b4" cx="311" cy="187" r="3" fill="#e0a800"/>
+<rect x="303" y="200" width="49" height="14" rx="2" fill="#1f6b4a"/><path stroke="#6fa68b" stroke-width="2" d="M321 205h25M321 209h25"/>
+<circle class="blink b1" cx="311" cy="207" r="3" fill="#9fe0b8"/>
+<g class="pop fixed"><circle cx="267" cy="147" r="19" fill="#fffcf5"/><path fill="none" stroke="#1f6b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m258 147 7 7 12-14"/></g>
+</svg>
+
+<div><p class="meta">2017, Bank of America Merrill Lynch</p><h3>Chester, UK</h3><p>Full time, on automation and analytics for the bank’s servers. Along the way I was tech lead for the EMEA team and led engineers in India.</p></div>
+</article>
+<article class="panel" id="stop-london" data-by="train">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="The London skyline at sunset, with the big wheel turning and a red bus crossing the Thames">
+<path fill="#f0c4a8" d="M0 0h400v260H0z"/><circle class="rise" cx="196" cy="116" r="46" fill="#e0a800"/>
+<path fill="#d79a80" d="M0 200v-54h22v-18h26v32h70v-20h24v26h100v-40h18v24h30v-44l12-16 12 16v44h30v-26h24v22h32v54z"/>
+<g fill="none" stroke="#164f37"><path stroke-width="6" d="m318 200-14-84m0 0-14 84"/><g class="turn"><circle cx="304" cy="112" r="58" stroke-width="5"/><path stroke-width="1.500" d="M246 112h116M304 54v116M263 71l82 82M345 71l-82 82"/><g fill="#fffcf5" stroke-width="2.500"><circle cx="246" cy="112" r="6"/><circle cx="362" cy="112" r="6"/><circle cx="304" cy="54" r="6"/><circle cx="304" cy="170" r="6"/><circle cx="263" cy="71" r="6"/><circle cx="345" cy="71" r="6"/><circle cx="263" cy="153" r="6"/><circle cx="345" cy="153" r="6"/></g></g></g>
+<path fill="#164f37" d="M156 200v-28h16v-14q2-26 24-28v-12h4v12q22 2 24 28v14h16v28z"/>
+<path fill="#8a6700" d="M62 200V88h32v112z"/><path fill="#b98a00" d="M58 62h40v32H58z"/><path fill="#164f37" d="m58 62 20-42 20 42z"/><circle cx="78" cy="78" r="12" fill="#fffcf5" stroke="#1b1a17" stroke-width="2"/><path stroke="#1b1a17" stroke-width="2.500" stroke-linecap="round" d="M78 78v-8M78 78l6 4"/><path stroke="#6b4f00" stroke-width="2" d="M70 100v96M78 100v96M86 100v96"/>
+<path fill="#1f6b4a" d="M0 206h400v54H0z"/><g class="drift" fill="none" stroke="#6fa68b" stroke-width="3" stroke-linecap="round"><path d="M24 236h44M118 248h60M236 234h40M320 248h48"/></g>
+<path fill="#3d3830" d="M0 198h400v10H0z"/><path fill="#1f6b4a" stroke="#3d3830" stroke-width="7" d="M22 224a42 24 0 0 1 84 0M158 224a42 24 0 0 1 84 0M294 224a42 24 0 0 1 84 0"/>
+<g class="drive"><rect x="196" y="160" width="58" height="35" rx="4" fill="#c3202c"/><path fill="#fffcf5" d="M202 165h10v9h-10zM215 165h10v9h-10zM228 165h10v9h-10zM241 165h8v9h-8zM202 180h10v8h-10zM215 180h10v8h-10zM228 180h10v8h-10z"/><circle cx="210" cy="196" r="5" fill="#1b1a17"/><circle cx="241" cy="196" r="5" fill="#1b1a17"/></g>
+</svg>
+
+<div><p class="meta">2020, Bank of America Merrill Lynch</p><h3>London, UK</h3><p>Finance systems, as an AVP: end-of-day trade reporting and reconciliation.</p></div>
+</article>
+<article class="panel" id="stop-duffel" data-by="bike">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="A plane flying between airports on a globe, and a payment card with a padlock">
+<path fill="#d3e4da" d="M0 0h400v260H0z"/>
+<g class="drift" fill="#fffcf5"><path d="M36 56a14 14 0 0 1 26-7 17 17 0 0 1 31 7 9 9 0 0 1 0 18H38a9 9 0 0 1-2-18zM300 40a11 11 0 0 1 20-6 14 14 0 0 1 26 6 7 7 0 0 1 0 14h-44a7 7 0 0 1-2-14z"/></g>
+<circle cx="200" cy="330" r="212" fill="#1f6b4a"/><path fill="#6fa68b" d="M56 200q26-34 66-48 22 8 12 26t-30 20-14 34-30 28H18q10-34 38-60zM186 138q46-12 86 8 0 18-22 20t-20 22-26 6-8-26-10-30zM300 168q40 24 66 74l-24 18h-28q6-28-12-42t-2-50z"/>
+<path class="flow" fill="none" stroke="#fffcf5" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" d="M80 214Q134 20 318 196M80 214Q116 110 222 172M222 172Q262 116 318 196"/>
+<g fill="#e0a800" stroke="#1b1a17" stroke-width="2.500"><circle class="pop p2" cx="80" cy="214" r="8"/><circle class="pop p4" cx="222" cy="172" r="8"/><circle class="pop p6" cx="318" cy="196" r="8"/></g>
+<g transform="translate(182 104)"><g class="fly"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M34 0q-4-6-14-6H8L-8-26h-9l7 20h-14l-8-10h-7l5 16-5 16h7l8-10h14l-7 20h9L8 6h12q10 0 14-6z"/></g></g>
+<g transform="translate(116 218) rotate(-6)"><g class="pop late"><rect x="-44" y="-28" width="88" height="56" rx="7" fill="#e0a800" stroke="#1b1a17" stroke-width="2.500"/><path fill="#1b1a17" d="M-44-16h88v9h-88z"/><circle cx="40" cy="24" r="18" fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500"/><path fill="#1f6b4a" d="M31 22h18v12H31z"/><path fill="none" stroke="#1f6b4a" stroke-width="3" d="M34.500 22v-4a5.500 5.500 0 0 1 11 0v4"/></g></g>
+</svg>
+
+<div><p class="meta">2021, Duffel Technology</p><h3>London, UK</h3><p>Airline integrations in Elixir first, then site reliability engineering on the platform behind PCI DSS Level 1.</p></div>
+</article>
+<article class="panel" id="stop-rothesay" data-by="bike">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="Documents on a conveyor belt, read by a machine that highlights and checks them">
+<path fill="#eadcbe" d="M0 0h400v260H0z"/><path fill="#d9c8a2" d="M0 228h400v32H0z"/>
+<path stroke="#3d3830" stroke-width="8" d="M50 206v40M350 206v40M200 206v40"/>
+<g transform="translate(46 194)"><g class="feed"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M-28-76h42l14 14V0h-56z"/><path fill="#d8cfbc" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M14-76v14h14z"/>
+<path stroke="#5e584d" stroke-width="2.500" d="M-20-60h22M-20-45.500h28M-20-32h38M-20-17.500h20"/>
+</g></g>
+<g transform="translate(118 194)"><g class="feed f2"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M-28-76h42l14 14V0h-56z"/><path fill="#d8cfbc" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M14-76v14h14z"/>
+<path stroke="#5e584d" stroke-width="2.500" d="M-20-60h22M-20-45.500h28M-20-32h38M-20-17.500h20"/>
+</g></g>
+<g transform="translate(288 194)"><g class="deliver"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M-28-76h42l14 14V0h-56z"/><path fill="#d8cfbc" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M14-76v14h14z"/>
+<path fill="#f3cf5b" d="M-22-50h32v9h-32zM-22-22h24v9h-24z"/><path stroke="#5e584d" stroke-width="2.500" d="M-20-60h22M-20-45.500h28M-20-32h38M-20-17.500h20"/>
+<circle cx="24" cy="-6" r="13" fill="#1f6b4a"/><path fill="none" stroke="#fffcf5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="m18-6 4.500 4.500L31-11"/></g></g>
+<g transform="translate(354 194)"><g class="deliver f2"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M-28-76h42l14 14V0h-56z"/><path fill="#d8cfbc" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M14-76v14h14z"/>
+<path fill="#f3cf5b" d="M-22-50h32v9h-32zM-22-22h24v9h-24z"/><path stroke="#5e584d" stroke-width="2.500" d="M-20-60h22M-20-45.500h28M-20-32h38M-20-17.500h20"/>
+<circle cx="24" cy="-6" r="13" fill="#1f6b4a"/><path fill="none" stroke="#fffcf5" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="m18-6 4.500 4.500L31-11"/></g></g>
+<path fill="#1f6b4a" d="M158 92q0-10 10-10h74q10 0 10 10v102h-94z"/><path fill="#164f37" d="M158 150h94v44h-94z"/><path class="beam" fill="#e0a800" d="M168 160h74v8h-74z"/>
+<path fill="none" stroke="#fffcf5" stroke-width="2.500" d="m180 104 24 10 24-12M180 128l24-14 24 16M180 104l24 24M228 102l-24 26M180 128h48"/>
+<g fill="#fffcf5"><circle class="blink b0" cx="180" cy="104" r="5"/><circle class="blink b1" cx="180" cy="128" r="5"/><circle class="blink b2" cx="204" cy="114" r="5"/><circle class="blink b3" cx="204" cy="128" r="5"/><circle class="blink b4" cx="228" cy="102" r="5"/><circle class="blink b0" cx="228" cy="130" r="5"/></g>
+<path class="flow" fill="none" stroke="#a11c26" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" d="M204 78V56H72M208 78V56h110"/><circle cx="72" cy="56" r="6" fill="#a11c26"/><path fill="#a11c26" d="m334 56-14-8v16z"/>
+<rect x="14" y="194" width="372" height="15" rx="7.500" fill="#3d3830"/>
+<g class="flow" fill="none" stroke="#d8cfbc" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 22"><path d="M26 201.500h350"/></g>
+</svg>
+
+<div><p class="meta">2023, Rothesay Life</p><h3>London, UK</h3><p>The UK’s largest pensions insurance specialist. Pension payroll, document AI, and the security tooling around them.</p></div>
+</article>
+<article class="panel" id="stop-now" data-by="bike">
+<svg class="scene" viewBox="0 0 400 260" role="img" aria-label="A cyclist riding a kente-edged road towards the sunrise">
+<path fill="#f7dc94" d="M0 0h400v260H0z"/>
+<g class="rise"><circle class="turn" cx="296" cy="112" r="60" fill="none" stroke="#e0a800" stroke-width="8" stroke-dasharray="6 12.850"/><circle cx="296" cy="112" r="42" fill="#e0a800"/></g>
+<path fill="#6fa68b" d="M0 196v-46q70-52 150-8t128-14 122 6v62z"/><g class="hills"><path fill="#1f6b4a" d="M-40 200v-20q60-34 130 0t140-8 120 6 110-10v32z"/></g>
+<path fill="#3d3830" d="M0 198h400v62H0z"/><path fill="#a11c26" d="M0 194h400v4H0z"/><path fill="#e0a800" d="M0 198h400v4H0z"/><path fill="#1f6b4a" d="M0 202h400v4H0z"/>
+<path class="lane" fill="none" stroke="#fffcf5" stroke-width="5" stroke-dasharray="34 26" d="M-60 246h520"/>
+<g class="ride"><g fill="none" stroke="#1b1a17"><g class="wheel"><circle cx="124" cy="206" r="25" stroke="#f7f3ea" stroke-width="5"/><path stroke="#f7f3ea" stroke-width="1.500" d="M99 206h50M124 181v50M106.500 188.500l35 35M141.500 188.500l-35 35"/></g><g class="wheel"><circle cx="204" cy="206" r="25" stroke="#f7f3ea" stroke-width="5"/><path stroke="#f7f3ea" stroke-width="1.500" d="M179 206h50M204 181v50M186.500 188.500l35 35M221.500 188.500l-35 35"/></g></g>
+<path fill="none" stroke="#e0a800" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M124 206h36l30-40h-50zM160 206l-24-48M204 206l-18-52h12"/><path stroke="#1b1a17" stroke-width="6" stroke-linecap="round" d="M126 156h20"/>
+<path fill="none" stroke="#1b1a17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M138 150l30 18-8 36h10"/><path fill="none" stroke="#a11c26" stroke-width="21" stroke-linecap="round" d="m140 142 22-34"/><path fill="none" stroke="#7a4a2e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="m162 112 16 24 18 14"/>
+<circle cx="174" cy="82" r="13" fill="#7a4a2e"/><path fill="#1f6b4a" d="M158 80a17 17 0 0 1 33-4q-16 0-33 4z"/></g>
+</svg>
+
+<div><p class="meta">Now, in London, UK</p><h3>Still going</h3><p>Building document AI and pension systems at work. In my own time, writing Rust in docflow-rs and documenting system design through fun analogies.</p></div>
+</article>
+</div>
+</div>
+
 </section>
 </main>
 <footer class="site-footer">

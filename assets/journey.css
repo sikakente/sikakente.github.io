@@ -1,0 +1,126 @@
+/* The route on the About page. Without JavaScript it is a map of links above
+   nine illustrated stops; journey.js turns it into one stop at a time. */
+
+.route-lead { margin-top: .6rem; }
+.journey { margin-top: 1.5rem; }
+.journey-map { position: relative; }
+.diagram.route { overflow: visible; }
+
+.track, .band, .onward { fill: none; stroke-width: 9; }
+.track { stroke: var(--rule); }
+.band { stroke: var(--green); }
+.onward { stroke: var(--rule); stroke-width: 6; stroke-dasharray: 9 7; stroke-linejoin: round; }
+.onward.tip { stroke-dasharray: none; stroke-width: 5; }
+.stop { cursor: pointer; text-decoration: none; }
+.stop .hit { fill: transparent; }
+.stop circle { fill: var(--paper); stroke: var(--green); stroke-width: 4; transition: fill .2s, stroke .2s; }
+.stop .dot { fill: var(--green); stroke: none; }
+.diagram.route .s { font-size: 15px; }
+.stop:hover .h, .stop[aria-current] .h { fill: var(--green); }
+.stop:hover circle:not(.dot) { fill: #f6dc8c; }
+.stop:focus { outline: none; }
+.stop:focus-visible .hit { stroke: var(--ink); stroke-width: 2.5; }
+.live .stop.ahead circle { stroke: #a99f8b; }
+.live .stop.ahead .dot { fill: #a99f8b; }
+
+.traveller { display: none; pointer-events: none; }
+.live .traveller { display: block; }
+.traveller circle { fill: var(--gold); stroke: var(--green); stroke-width: 4; }
+.traveller .dot { fill: var(--ink); stroke: none; }
+.traveller path { display: none; fill: var(--ink); }
+.traveller .bike { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.traveller[data-by] .dot { display: none; }
+.traveller[data-by="plane"] .plane, .traveller[data-by="train"] .train, .traveller[data-by="bike"] .bike { display: block; }
+
+.scene { display: block; width: 100%; height: auto; border-radius: 6px; }
+.panels { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.panel { display: grid; grid-template-columns: 25rem 1fr; gap: 1.75rem; align-items: center; scroll-margin-top: 1rem; }
+.panel h3 { margin-top: .1rem; font-size: 2rem; }
+.panel h3 + p { margin-top: .5rem; }
+.live .panels { gap: 0; }
+.live .panel { grid-area: 1 / 1; visibility: hidden; }
+.live .panel.current { visibility: visible; }
+
+.journey-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.journey-controls .button { min-width: 11.5rem; justify-content: center; border: 0; font-family: inherit; cursor: pointer; }
+.journey-controls .step { width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--green); border-radius: 50%; background: none; color: var(--green); font: 1.25rem/1 var(--sans); cursor: pointer; }
+.journey-controls .step:hover:not(:disabled) { background: var(--green); color: var(--paper-light); }
+.journey-controls .step:disabled { border-color: var(--rule); color: #a99f8b; cursor: default; }
+.journey-controls p { margin: 0; color: var(--muted); font-size: .9375rem; }
+
+.peek { position: absolute; z-index: 2; width: 15rem; padding: .5rem .5rem .6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-light); box-shadow: 0 10px 28px rgb(27 26 23 / .18); pointer-events: none; }
+.peek[hidden] { display: none; }
+.peek p { margin: .5rem .25rem 0; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+.peek span { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+
+@media (max-width: 45rem) {
+  .panel { grid-template-columns: 1fr; gap: 1rem; align-content: start; align-items: start; }
+  .diagram.narrow.route { max-width: 27rem; }
+  .diagram.narrow.route .h { font-size: 20px; }
+  .diagram.narrow.route .s { font-size: 13.5px; }
+}
+@media (max-width: 26rem) {
+  .journey-controls .button { flex: 1; min-width: 0; }
+  .journey-controls p { flex-basis: 100%; text-align: center; }
+}
+@media print { .journey-controls, .peek { display: none; } }
+
+/* Every scene plays once, for five seconds at most, then rests as a picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .play :is(.turn, .wheel, .hand, .sway, .flag, .grow, .pop, .wave, .point) { transform-box: fill-box; }
+  .play .turn, .play .wheel { transform-origin: center; }
+  .play .turn { animation: j-turn 5s cubic-bezier(.2, .55, .35, 1); }
+  .play .wheel { animation: j-wheel 5s cubic-bezier(.2, .55, .35, 1); }
+  .play .hand { transform-origin: bottom; animation: j-wheel 4.5s cubic-bezier(.3, .3, .2, 1); }
+  .play .hand.hour { animation-name: j-turn; }
+  .play .sway { transform-origin: bottom; animation: j-sway 2.4s ease-in-out 2; }
+  .play .flag { transform-origin: left; animation: j-flag 1.2s ease-in-out 4; }
+  .play .bob { animation: j-bob 2.4s ease-in-out 2; }
+  .play .drift { animation: j-drift 5s ease-out; }
+  .play .hills { animation: j-hills 5s cubic-bezier(.2, .55, .35, 1); }
+  .play .lane { animation: j-lane 5s cubic-bezier(.2, .55, .35, 1); }
+  .play .ride { animation: j-bob 1.1s ease-in-out 4; }
+  .play .rise { animation: j-rise 2.2s cubic-bezier(.2, .7, .3, 1) both; }
+  .play .grow { transform-origin: bottom; animation: j-grow .8s cubic-bezier(.2, .9, .3, 1.15) both; }
+  .play .draw { stroke-dasharray: 1; animation: j-draw 1.6s ease-in-out .7s both; }
+  .play .pop { transform-origin: center; animation: j-pop .45s cubic-bezier(.2, .9, .3, 1.4) both; }
+  .play .late { animation-delay: 2.1s; }
+  .play .arrive { animation: j-arrive 2.4s ease-out both; }
+  .play .drive { animation: j-drive 4.8s cubic-bezier(.3, .3, .3, 1) both; }
+  .play .wave { transform-origin: bottom; animation: j-sway 1s ease-in-out 1.8s 3; }
+  .play .point { transform-origin: right bottom; animation: j-sway 1.2s ease-in-out 3; }
+  .play .flow { animation: j-flow 5s linear; }
+  .play .blink { animation: j-blink 1s steps(1) 5; }
+  .play .alarm { animation: j-alarm 2.2s steps(1) both; }
+  .play .fixed { animation-delay: 2.2s; }
+  .play .fly { animation: j-fly 4.6s cubic-bezier(.3, .2, .3, 1) both; }
+  .play .feed { animation: j-feed 2.2s ease-in-out both; }
+  .play .deliver { animation: j-deliver 1.3s ease-out 2.4s both; }
+  .play .deliver.f2 { animation-delay: 1.5s; }
+  .play .beam { animation: j-beam .8s ease-in-out .6s 5 alternate; }
+  .play .g2, .play .b1 { animation-delay: .15s; } .play .g3, .play .b2 { animation-delay: .3s; }
+  .play .g4, .play .b3 { animation-delay: .45s; } .play .g5, .play .b4 { animation-delay: .6s; } .play .g6 { animation-delay: .75s; }
+  .play .p1 { animation-delay: .4s; } .play .p2 { animation-delay: 1s; } .play .p3 { animation-delay: 1.2s; }
+  .play .p4 { animation-delay: 1.7s; } .play .p5 { animation-delay: 1.85s; } .play .p6 { animation-delay: 2s; } .play .p7 { animation-delay: 2.15s; }
+}
+@keyframes j-turn { from { transform: rotate(-150deg); } }
+@keyframes j-wheel { from { transform: rotate(-1440deg); } }
+@keyframes j-sway { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes j-flag { 50% { transform: scaleX(.8) skewY(8deg); } }
+@keyframes j-bob { 50% { transform: translateY(-4px); } }
+@keyframes j-drift { from { transform: translateX(-24px); } }
+@keyframes j-hills { from { transform: translateX(38px); } }
+@keyframes j-lane { from { stroke-dashoffset: -1500px; } }
+@keyframes j-rise { from { transform: translateY(90px); } }
+@keyframes j-grow { from { transform: scaleY(0); } }
+@keyframes j-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes j-pop { from { transform: scale(0); } }
+@keyframes j-arrive { from { transform: translateX(-190px); } 20%, 60% { translate: 0 -3px; } 40%, 80% { translate: 0; } }
+@keyframes j-drive { from { transform: translateX(-270px); } }
+@keyframes j-flow { from { stroke-dashoffset: 230px; } to { stroke-dashoffset: 0; } }
+@keyframes j-blink { 50% { opacity: .25; } }
+@keyframes j-alarm { 20%, 60% { opacity: .35; } 40%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes j-fly { from { transform: translate(-108px, 92px) rotate(-52deg); } 45% { transform: translate(-58px, 14px) rotate(-38deg); } to { transform: none; } }
+@keyframes j-feed { from { transform: translateX(-130px); } }
+@keyframes j-deliver { from { transform: translateX(-110px); } }
+@keyframes j-beam { from { transform: translateY(-6px); } to { transform: translateY(20px); } }

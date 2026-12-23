@@ -48,6 +48,12 @@ Save a portrait as `assets/img/kenneth.jpg` (4:5, about 960 by 1200 pixels) and
 run `python build.py`. It appears on the About page. The home page
 uses a square one, `assets/img/kenneth-home.jpg`.
 
+## Add a stop to the route on the About page
+
+Stops are listed in `src/pages/about.html`. Each one names a drawing from
+`src/diagrams/scenes.html`. The map itself, with one position per stop for wide
+and narrow screens, is in `src/diagrams/route.html`.
+
 ## Change something else
 
 | What | Where |
