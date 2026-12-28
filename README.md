@@ -31,7 +31,7 @@ they are and runs nothing. `python build.py --check` fails if they are out of da
 
    `topic` is one of `ai-infra`, `applied-ai`, `craft` or `how-ai-works`.
 3. Delete the `draft` line when it is ready, and run `python build.py`.
-4. If the title was on the plan, delete it from `planned` in `src/site.toml`.
+4. If the title was in `up_next` in `src/site.toml`, delete it there.
 5. Commit and push.
 
 The build makes the post's page, and adds it to the writing page, the home page,
@@ -40,7 +40,7 @@ language after the three backticks. Put images in `assets/img/` and link to them
 as `/assets/img/name.png`.
 
 For something published elsewhere, add an `external:` line with its full address
-and leave the body empty. The existing LinkedIn post is an example.
+and leave the body empty.
 
 ## Add a photo
 

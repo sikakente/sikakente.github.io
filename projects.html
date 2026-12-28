@@ -25,7 +25,7 @@
 <link rel="alternate" type="application/rss+xml" title="Kenneth Mensah: writing" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=9cc29874">
+<link rel="stylesheet" href="/assets/site.css?v=f928d6cd">
 <link rel="stylesheet" href="/assets/explainers.css?v=5ec50860">
 <script type="module" src="/assets/explainers.js?v=3c9be0a9"></script>
 </head>
@@ -59,6 +59,34 @@
 <section aria-labelledby="open">
 <h2 id="open">In the open</h2>
 <ul class="project-list">
+<li>
+<h3><a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a></h3>
+<p>Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
+<figure class="explainer" data-explainer>
+<svg class="scene" viewBox="0 0 500 262" role="img" aria-label="Requests queue for a model on one GPU. When the number waiting passes five, KEDA asks for another. A second GPU arrives and takes part of the queue.">
+<path fill="#f3e2b8" d="M0 0h500v262H0z"/>
+<text class="name mid" x="50" y="30">Waiting</text><rect x="30" y="42" width="40" height="142" rx="6" fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500"/>
+<rect class="pop d1" x="36" y="162" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="pop d2" x="36" y="143" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="pop d3" x="36" y="124" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d4" x="36" y="105" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d5" x="36" y="86" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d6" x="36" y="67" width="28" height="15" rx="2" fill="#a11c26"/><rect class="drain d7" x="36" y="48" width="28" height="15" rx="2" fill="#a11c26"/><path stroke="#a11c26" stroke-width="3" stroke-dasharray="5 4" d="M22 83.500h58"/><g class="shake d12"><path fill="#a11c26" d="M78 72h26v23H78z"/><text class="mark light" x="91" y="89">5</text></g>
+<g transform="translate(342 50)"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="#9fe0b8" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
+<circle cx="38" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="38" cy="33" r="19" fill="none"/><path fill="#9fe0b8" d="M38 33q-3-13 4-18 9 3 5 11zM38 33q13-3 18 4-3 9-11 5zM38 33q3 13-4 18-9-3-5-11zM38 33q-13 3-18-4 3-9 11-5z"/></g><circle cx="88" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="88" cy="33" r="19" fill="none"/><path fill="#9fe0b8" d="M88 33q-3-13 4-18 9 3 5 11zM88 33q13-3 18 4-3 9-11 5zM88 33q3 13-4 18-9-3-5-11zM88 33q-13 3-18-4 3-9 11-5z"/></g><path stroke="#9fe0b8" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">First GPU</text></g>
+
+<g class="slide d18"><g transform="translate(342 156)"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="#e0a800" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
+<circle cx="38" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="38" cy="33" r="19" fill="none"/><path fill="#e0a800" d="M38 33q-3-13 4-18 9 3 5 11zM38 33q13-3 18 4-3 9-11 5zM38 33q3 13-4 18-9-3-5-11zM38 33q-13 3-18-4 3-9 11-5z"/></g><circle cx="88" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="88" cy="33" r="19" fill="none"/><path fill="#e0a800" d="M88 33q-3-13 4-18 9 3 5 11zM88 33q13-3 18 4-3 9-11 5zM88 33q3 13-4 18-9-3-5-11zM88 33q-13 3-18-4 3-9 11-5z"/></g><path stroke="#e0a800" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">Second GPU</text></g>
+</g>
+<path stroke="#cdb98a" stroke-width="3" d="M116 100h218M206 206h128"/>
+<g class="serve"><g class="pop d1"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M302 72h24v17H314l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M307 78h14M307 83h9"/></g></g><g class="serve"><g class="pop d2"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M272 72h24v17H284l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M277 78h14M277 83h9"/></g></g><g class="shift"><g class="pop d3"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M242 72h24v17H254l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M247 78h14M247 83h9"/></g></g><g class="shift"><g class="pop d4"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M212 72h24v17H224l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M217 78h14M217 83h9"/></g></g><g class="serve"><g class="switch"><g class="pop d5"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M302 178h24v17H314l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M307 184h14M307 189h9"/></g></g></g><g class="serve"><g class="switch"><g class="pop d6"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M272 178h24v17H284l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M277 184h14M277 189h9"/></g></g></g><g class="shift"><g class="switch"><g class="pop d7"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M242 178h24v17H254l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M247 184h14M247 189h9"/></g></g></g><path class="draw d13" pathLength="1" fill="none" stroke="#1b1a17" stroke-width="3.500" stroke-linejoin="round" d="M50 186v58h363v-8"/><path class="pop d18" fill="#1b1a17" d="m413 226-7 11h14z"/>
+<g class="pop d14"><rect x="108" y="229" width="176" height="29" rx="14.500" fill="#e0a800"/><text class="name mid" x="196" y="250">KEDA adds another</text></g>
+</svg>
+<figcaption><ol>
+<li class="act act-1"><strong>A queue builds</strong> Requests wait for a model running on a single GPU.</li>
+<li class="act act-2"><strong>The queue asks for help</strong> Past five waiting for each copy, KEDA adds another, and the cluster finds it a GPU.</li>
+<li class="act act-3"><strong>The load is shared</strong> The queue drains. When things go quiet, the extra copy leaves and stops costing money.</li>
+</ol></figcaption>
+</figure>
+
+<p class="meta">vLLM, GKE, Helm, KEDA, Terraform</p>
+<p class="status">Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
+</li>
 <li>
 <h3><a href="/projects/docflow-rs.html">docflow-rs</a></h3>
 <p>Intelligent document processing in Rust: typed fields from receipts and forms, each linked to the place on the page it came from.</p>
@@ -133,34 +161,6 @@
 <p class="meta">Python, LangChain, LangGraph, AWS</p>
 <p class="status">Code, tests and AWS infrastructure are done. The first scored run is still to come.</p>
 </li>
-<li>
-<h3><a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a></h3>
-<p>Self-hosted LLM inference on Kubernetes: vLLM on spot GPUs, scaled by the length of the queue.</p>
-<figure class="explainer" data-explainer>
-<svg class="scene" viewBox="0 0 500 262" role="img" aria-label="Requests queue for a model on one GPU. When the number waiting passes five, KEDA asks for another. A second GPU arrives and takes part of the queue.">
-<path fill="#f3e2b8" d="M0 0h500v262H0z"/>
-<text class="name mid" x="50" y="30">Waiting</text><rect x="30" y="42" width="40" height="142" rx="6" fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500"/>
-<rect class="pop d1" x="36" y="162" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="pop d2" x="36" y="143" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="pop d3" x="36" y="124" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d4" x="36" y="105" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d5" x="36" y="86" width="28" height="15" rx="2" fill="#1f6b4a"/><rect class="drain d6" x="36" y="67" width="28" height="15" rx="2" fill="#a11c26"/><rect class="drain d7" x="36" y="48" width="28" height="15" rx="2" fill="#a11c26"/><path stroke="#a11c26" stroke-width="3" stroke-dasharray="5 4" d="M22 83.500h58"/><g class="shake d12"><path fill="#a11c26" d="M78 72h26v23H78z"/><text class="mark light" x="91" y="89">5</text></g>
-<g transform="translate(342 50)"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="#9fe0b8" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
-<circle cx="38" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="38" cy="33" r="19" fill="none"/><path fill="#9fe0b8" d="M38 33q-3-13 4-18 9 3 5 11zM38 33q13-3 18 4-3 9-11 5zM38 33q3 13-4 18-9-3-5-11zM38 33q-13 3-18-4 3-9 11-5z"/></g><circle cx="88" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="88" cy="33" r="19" fill="none"/><path fill="#9fe0b8" d="M88 33q-3-13 4-18 9 3 5 11zM88 33q13-3 18 4-3 9-11 5zM88 33q3 13-4 18-9-3-5-11zM88 33q-13 3-18-4 3-9 11-5z"/></g><path stroke="#9fe0b8" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">First GPU</text></g>
-
-<g class="slide d18"><g transform="translate(342 156)"><rect width="142" height="66" rx="7" fill="#0f3a28"/><rect x="5" y="5" width="132" height="56" rx="4" fill="none" stroke="#e0a800" stroke-width="2.500"/><path fill="#8c8371" d="M14 66h70v7H14z"/>
-<circle cx="38" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="38" cy="33" r="19" fill="none"/><path fill="#e0a800" d="M38 33q-3-13 4-18 9 3 5 11zM38 33q13-3 18 4-3 9-11 5zM38 33q3 13-4 18-9-3-5-11zM38 33q-13 3-18-4 3-9 11-5z"/></g><circle cx="88" cy="33" r="21" fill="#1f6b4a"/><g class="fan"><circle cx="88" cy="33" r="19" fill="none"/><path fill="#e0a800" d="M88 33q-3-13 4-18 9 3 5 11zM88 33q13-3 18 4-3 9-11 5zM88 33q3 13-4 18-9-3-5-11zM88 33q-13 3-18-4 3-9 11-5z"/></g><path stroke="#e0a800" stroke-width="3" stroke-linecap="round" d="M118 20h11M118 30h11M118 40h11"/><text class="name" x="0" y="-9">Second GPU</text></g>
-</g>
-<path stroke="#cdb98a" stroke-width="3" d="M116 100h218M206 206h128"/>
-<g class="serve"><g class="pop d1"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M302 72h24v17H314l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M307 78h14M307 83h9"/></g></g><g class="serve"><g class="pop d2"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M272 72h24v17H284l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M277 78h14M277 83h9"/></g></g><g class="shift"><g class="pop d3"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M242 72h24v17H254l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M247 78h14M247 83h9"/></g></g><g class="shift"><g class="pop d4"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M212 72h24v17H224l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M217 78h14M217 83h9"/></g></g><g class="serve"><g class="switch"><g class="pop d5"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M302 178h24v17H314l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M307 184h14M307 189h9"/></g></g></g><g class="serve"><g class="switch"><g class="pop d6"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M272 178h24v17H284l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M277 184h14M277 189h9"/></g></g></g><g class="shift"><g class="switch"><g class="pop d7"><path fill="#fffcf5" stroke="#1b1a17" stroke-width="2.500" stroke-linejoin="round" d="M242 178h24v17H254l-6 6v-6h-6z"/><path stroke="#1b1a17" stroke-width="2" d="M247 184h14M247 189h9"/></g></g></g><path class="draw d13" pathLength="1" fill="none" stroke="#1b1a17" stroke-width="3.500" stroke-linejoin="round" d="M50 186v58h363v-8"/><path class="pop d18" fill="#1b1a17" d="m413 226-7 11h14z"/>
-<g class="pop d14"><rect x="108" y="229" width="176" height="29" rx="14.500" fill="#e0a800"/><text class="name mid" x="196" y="250">KEDA adds another</text></g>
-</svg>
-<figcaption><ol>
-<li class="act act-1"><strong>A queue builds</strong> Requests wait for a model running on a single GPU.</li>
-<li class="act act-2"><strong>The queue asks for help</strong> Past five waiting for each copy, KEDA adds another, and the cluster finds it a GPU.</li>
-<li class="act act-3"><strong>The load is shared</strong> The queue drains. When things go quiet, the extra copy leaves and stops costing money.</li>
-</ol></figcaption>
-</figure>
-
-<p class="meta">vLLM, GKE, Helm, KEDA, Terraform</p>
-<p class="status">Infrastructure, autoscaling and the benchmark harness are done. No benchmark run is published yet.</p>
-</li>
 </ul>
 </section>
 
@@ -202,7 +202,7 @@
 </li>
 <li>
 <h4>GitOps across clusters</h4>
-<div><p>Argo CD, Atlantis and Terraform, plus a contribution to the open-source pgbouncer exporter in Go.</p></div>
+<div><p>Argo CD, Atlantis and Terraform, plus <a href="https://github.com/prometheus-community/pgbouncer_exporter/pull/93">config metrics</a> for the open-source pgbouncer exporter.</p></div>
 </li>
 <li>
 <h4>Airline integrations</h4>

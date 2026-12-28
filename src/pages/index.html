@@ -1,7 +1,7 @@
 {% extends "templates/base.html" %}
 {% import "templates/macros.html" as m %}
 {% block title %}Kenneth Mensah, senior software engineer in London, UK{% endblock %}
-{% block description %}I’m a senior software engineer in London, UK. I build applied AI, and the secure platforms it runs on, mostly for regulated finance.{% endblock %}
+{% block description %}I’m a senior software engineer in London, UK. I build AI infrastructure, and put applied AI into production for regulated finance.{% endblock %}
 {% block body_class %}home{% endblock %}
 {% block head %}
 <script type="application/ld+json">{{ {
@@ -29,8 +29,8 @@
 {% endif %}
 <h1>Hi, I’m Kenneth. <em lang="ak">Akwaaba.</em></h1>
 </div>
-<p class="lead">I’m a senior software engineer in London, UK. I build applied AI, and the secure platforms it runs on, mostly for regulated finance.</p>
-<p>At Rothesay Life I work forward-deployed with actuaries, pricing and operations teams, on document AI and on the systems behind £4bn+ a year in pension payments to about a million policyholders. Before that I built card-data infrastructure at Duffel Technology, and led engineers across EMEA and India at Bank of America Merrill Lynch.</p>
+<p class="lead">I’m a senior software engineer in London, UK. I build AI infrastructure, and put applied AI into production for regulated finance.</p>
+<p>At Rothesay Life I work forward-deployed with actuaries, pricing and operations teams, on document AI in production and on the systems behind £4bn+ a year in pension payments to about a million policyholders. Before that I built the Kubernetes platform for card data at Duffel Technology, and led engineers across EMEA and India at Bank of America Merrill Lynch.</p>
 <p>I grew up in Ghana. Away from the keyboard I cook Ghanaian and Chinese food, cycle, and volunteer with groups like Chester Coding Club, Magic Breakfast and the Canal &amp; River Trust.</p>
 <p class="actions"><a class="button" href="/cv.html">See my CV</a> <a href="mailto:{{ site.email }}">Email</a> <a href="{{ site.github }}">GitHub</a> <a href="{{ site.linkedin }}">LinkedIn</a></p>
 </section>
@@ -39,7 +39,7 @@
 <h2 id="start">What brings you here?</h2>
 <ul class="doors">
 <li><a href="/projects.html">{{ adinkra.symbol("ananse-ntontan", 44) }}<strong>What I’m building</strong> <span>Open-source AI systems, with diagrams and the decisions behind them</span></a></li>
-<li><a href="/writing.html">{{ adinkra.symbol("nea-onnim", 44) }}<strong>What I’m learning</strong> <span>Notes on running AI securely, and the topics I’m writing about next</span></a></li>
+<li><a href="/writing.html">{{ adinkra.symbol("nea-onnim", 44) }}<strong>What I’m learning</strong> <span>Notes on running AI securely, and what I’m writing next</span></a></li>
 <li><a href="/about.html">{{ adinkra.symbol("nkyinkyim", 44) }}<strong>Who I am</strong> <span>From Ghana to London, by the scenic route</span></a></li>
 </ul>
 </section>
@@ -56,8 +56,8 @@
 <div><p>I made the pension payroll engine faster, and added GMP equalisation to a payroll service that an external client also uses.</p><p class="meta">Rothesay Life Plc, London, UK</p></div>
 </li>
 <li>
-<h3>Secret scanning across 150+ repositories</h3>
-<div><p>I rolled it out as security champion, and built AI-agent skills that triage what it finds.</p><p class="meta">Rothesay Life Plc, London, UK</p></div>
+<h3>Secret scanning, with AI agents on triage</h3>
+<div><p>I rolled scanning out across 150+ repositories as security champion, then built AI-agent skills that help engineers triage what it finds.</p><p class="meta">Rothesay Life Plc, London, UK</p></div>
 </li>
 <li>
 <h3>PCI DSS Level 1 on Kubernetes</h3>
@@ -87,6 +87,7 @@
 <section aria-labelledby="now">
 <div class="section-head"><h2 id="now">Now</h2><span class="meta">December 2026</span></div>
 <ul class="now">
+<li>Preparing the first real GPU benchmark for <a href="/projects/vllm-on-k8s.html">vllm-on-k8s</a>.</li>
 <li>Writing Rust in <a href="/projects/docflow-rs.html">docflow-rs</a>, my newest project.</li>
 <li>Building document AI and pension systems at Rothesay Life.</li>
 <li>Documenting system design in a fun way, with analogies from everyday life.</li>

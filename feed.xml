@@ -8,10 +8,21 @@
 <atom:link href="https://kennethmensah.com/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
 <title>We put secret scanning into our devcontainer image. Then the agents walked out of the container.</title>
-<link>https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/</link>
-<guid>https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/</guid>
+<link>https://kennethmensah.com/writing/secret-scanning-devcontainers.html</link>
+<guid>https://kennethmensah.com/writing/secret-scanning-devcontainers.html</guid>
 <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
 <category>AI infrastructure and security</category>
-</item>
+<description>AI coding agents don’t stay where your guardrails live. Five places to put them instead.</description><content:encoded>&lt;p&gt;Baking gitleaks into a shared devcontainer used to be enough. Like fitting a smoke alarm in every house before anyone moves in. I rolled it out across 150+ repos.&lt;/p&gt;
+&lt;p&gt;AI workflows changed that. Tools like T3 Code run Claude Code, Codex and Cursor from one place, on any machine, with a fresh worktree per task. There’s no single house anymore.&lt;/p&gt;
+&lt;p&gt;And the agent can read your &lt;code&gt;.env&lt;/code&gt;, write your MCP configs, and run &lt;code&gt;--no-verify&lt;/code&gt; if you tell it to “just get the commit through”. That’s propping the fire door open because the alarm was annoying.&lt;/p&gt;
+&lt;p&gt;What works now:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Guardrails inside the agent: scan before every commit and push, block &lt;code&gt;--no-verify&lt;/code&gt;, keep it out of &lt;code&gt;.env&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Building regulations, not house rules: managed policy nobody can switch off&lt;/li&gt;
+&lt;li&gt;Pre-commit hooks are the seatbelt chime, not the seatbelt&lt;/li&gt;
+&lt;li&gt;Push protection and CI are the bouncer at the door&lt;/li&gt;
+&lt;li&gt;Short-lived credentials are hotel key cards: a lost one stops working at checkout&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;How’s your team handling this? &lt;a href=&#34;mailto:kenneth.mensah62@gmail.com&#34;&gt;Tell me by email&lt;/a&gt;, or join in &lt;a href=&#34;https://www.linkedin.com/feed/update/urn:li:activity:7539095533924044800/&#34;&gt;on LinkedIn&lt;/a&gt;.&lt;/p&gt;</content:encoded></item>
 </channel>
 </rss>

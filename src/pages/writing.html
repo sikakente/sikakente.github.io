@@ -23,30 +23,29 @@
 </section>
 {% endif %}
 
-<section aria-labelledby="contents">
-<h2 id="contents">Contents</h2>
-<p>Everything here falls under four topics. Linked titles are published; the rest are what I plan to write next.</p>
-<div class="contents">
-{% for topic in topics %}
-<section id="{{ topic.id }}" aria-labelledby="{{ topic.id }}-title">
-<h3 id="{{ topic.id }}-title">{{ topic.title }}</h3>
-<p class="meta">{{ topic.description }}</p>
-<ul>
-{% for post in posts if post.topic.id == topic.id %}
-<li class="published"><a href="{{ post.url }}">{{ post.title }}</a> <time datetime="{{ post.date }}">{{ post.date | day }}</time></li>
+{% if posts | length > 1 %}
+<section aria-labelledby="earlier">
+<h2 id="earlier">Earlier</h2>
+<ul class="rows posts">
+{% for post in posts[1:] %}
+{{ m.post_row(post) }}
 {% endfor %}
-{% for title in topic.planned %}
+</ul>
+</section>
+{% endif %}
+
+<section aria-labelledby="next">
+<h2 id="next">Up next</h2>
+<ul class="up-next">
+{% for title in up_next %}
 <li>{{ title }}</li>
 {% endfor %}
 </ul>
 </section>
-{% endfor %}
-</div>
-</section>
 
 <section class="follow" aria-labelledby="follow">
 <h2 id="follow">Follow along</h2>
-<p>I post on LinkedIn. You can also subscribe to the RSS feed, which lists every post wherever it is published.</p>
+<p>Posts appear here first, and I share them on LinkedIn. You can also subscribe to the RSS feed.</p>
 <p class="actions"><a class="button gold" href="{{ site.linkedin }}">Follow on LinkedIn</a> <a href="/feed.xml">RSS feed</a></p>
 </section>
 {% endblock %}
